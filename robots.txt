@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://qudrhs7788.github.io/my-brand-platform/sitemap.xml
+Sitemap: https://qudrhs7788.github.io/sitemap.xml

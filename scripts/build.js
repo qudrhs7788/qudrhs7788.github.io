@@ -7,7 +7,7 @@ const SUP = require("./suppliers.js");
 
 const ROOT = path.join(__dirname, "..");
 const SITE = "장사 도우미";
-const BASE_URL = "https://qudrhs7788.github.io/my-brand-platform/";
+const BASE_URL = "https://qudrhs7788.github.io/";
 const UPDATED = "2026년 11월";
 const won = (n) => Math.round(n).toLocaleString("ko-KR");
 
