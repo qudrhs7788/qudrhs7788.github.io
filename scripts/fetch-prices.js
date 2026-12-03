@@ -1,0 +1,85 @@
+/* KAMIS(농산물유통정보) 일별 부류별 도·소매 가격을 받아 data/prices.json에 저장합니다.
+   GitHub Actions가 매일 실행합니다. 인증 정보는 환경변수로만 받고 파일에 남기지 않습니다.
+   실행 결과는 data/prices-status.json에 기록합니다(키는 기록하지 않음). */
+const fs = require("fs");
+const path = require("path");
+
+const KEY = process.env.KAMIS_CERT_KEY || "";
+const ID = process.env.KAMIS_CERT_ID || "";
+const DATA = path.join(__dirname, "..", "data");
+const CATS = { 100: "식량작물", 200: "채소류", 300: "특용작물", 400: "과일류", 500: "축산물", 600: "수산물" };
+const CLS = { "02": "wholesale", "01": "retail" };
+const status = { ranAt: new Date().toISOString(), ok: false, date: null, message: "", calls: [] };
+
+function kstDate(daysBack) {
+  const d = new Date(Date.now() + 9 * 3600 * 1000 - daysBack * 86400 * 1000);
+  return d.toISOString().slice(0, 10);
+}
+function num(v) {
+  if (typeof v === "number") return v > 0 ? v : null;
+  if (typeof v !== "string") return null;
+  const n = Number(v.replace(/,/g, "").trim());
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+function text(v) { return typeof v === "string" ? v.trim() : (Array.isArray(v) || v == null ? "" : String(v)); }
+
+async function call(cls, cat, day) {
+  const q = new URLSearchParams({
+    action: "dailyPriceByCategoryList", p_product_cls_code: cls, p_item_category_code: String(cat),
+    p_regday: day, p_convert_kg_yn: "N", p_cert_key: KEY, p_cert_id: ID, p_returntype: "json"
+  });
+  const rec = { date: day, cls: CLS[cls], cat: Number(cat), http: null, errorCode: null, count: 0, note: "" };
+  status.calls.push(rec);
+  let body = null;
+  for (const scheme of ["https", "http"]) {
+    try {
+      const res = await fetch(scheme + "://www.kamis.or.kr/service/price/xml.do?" + q, { signal: AbortSignal.timeout(30000) });
+      rec.http = res.status;
+      const raw = await res.text();
+      try { body = JSON.parse(raw); } catch (e) { rec.note = "JSON 아님: " + raw.slice(0, 80).replace(/\s+/g, " "); }
+      if (body) break;
+    } catch (e) { rec.note = scheme + " 실패: " + String(e && e.message || e).slice(0, 80); }
+  }
+  if (!body) return [];
+  const data = body.data;
+  if (!data || Array.isArray(data)) { rec.errorCode = Array.isArray(data) ? String(data[0]) : "no-data"; return []; }
+  rec.errorCode = text(data.error_code);
+  let items = data.item || [];
+  if (!Array.isArray(items)) items = [items];
+  const out = items.map((it) => ({
+    cat: Number(cat), item: text(it.item_name), kind: text(it.kind_name), rank: text(it.rank), unit: text(it.unit),
+    today: num(it.dpr1), d1: num(it.dpr2), w1: num(it.dpr3), w2: num(it.dpr4), m1: num(it.dpr5), y1: num(it.dpr6), avg: num(it.dpr7)
+  })).filter((x) => x.item);
+  rec.count = out.length;
+  return out;
+}
+
+async function main() {
+  fs.mkdirSync(DATA, { recursive: true });
+  if (!KEY || !ID) { status.message = "KAMIS_CERT_KEY 또는 KAMIS_CERT_ID 시크릿이 없습니다."; return; }
+  let day = null;
+  for (let back = 1; back <= 7; back++) {
+    const d = kstDate(back);
+    const probe = await call("02", 200, d);
+    if (probe.some((x) => x.today)) { day = d; break; }
+  }
+  if (!day) { status.message = "최근 7일 안에 가격이 있는 날을 찾지 못했습니다. calls의 http와 errorCode를 확인하세요."; return; }
+  const result = { date: day, fetchedAt: status.ranAt, source: "한국농수산식품유통공사 KAMIS 농산물유통정보", categories: CATS, wholesale: [], retail: [] };
+  for (const cls of Object.keys(CLS)) {
+    for (const cat of Object.keys(CATS)) {
+      const rows = await call(cls, cat, day);
+      result[CLS[cls]].push(...rows.filter((x) => x.today));
+    }
+  }
+  if (!result.wholesale.length && !result.retail.length) { status.message = "가격 항목이 비어 있습니다."; return; }
+  fs.writeFileSync(path.join(DATA, "prices.json"), JSON.stringify(result));
+  status.ok = true; status.date = day;
+  status.message = "도매 " + result.wholesale.length + "건, 소매 " + result.retail.length + "건";
+}
+
+main().catch((e) => { status.message = "오류: " + String(e && e.message || e).slice(0, 200); })
+  .finally(() => {
+    fs.mkdirSync(DATA, { recursive: true });
+    fs.writeFileSync(path.join(DATA, "prices-status.json"), JSON.stringify(status, null, 1));
+    console.log(status.ok ? "OK" : "FAILED", status.date || "", status.message);
+  });

@@ -112,7 +112,7 @@ const pages = [
     <p class="lede">어디서 살지 비교하고, 메뉴 원가와 직원 급여를 바로 계산하세요. 가입 없이 무료입니다.</p>
   </section>
   <h2 class="section-title">식자재와 메뉴</h2>
-  <ul class="tiles">${tile("suppliers", "비교")}${tile("menu-cost", "계산기")}${tile("break-even", "계산기")}
+  <ul class="tiles">${pages.find((x) => x.slug === "prices") ? tile("prices", "시세") : ""}${tile("suppliers", "비교")}${tile("menu-cost", "계산기")}${tile("break-even", "계산기")}
   </ul>
   <h2 class="section-title">직원과 인건비</h2>
   <ul class="tiles">${tile("labor-cost", "계산기")}${tile("weekly-holiday-pay", "계산기")}${tile("minimum-wage-2027", "정보")}${tile("salary", "계산기")}${tile("insurance-rates", "정보")}${tile("severance", "계산기")}${tile("freelancer-tax", "계산기")}
@@ -779,6 +779,7 @@ UI.init(render);`
 ];
 
 pages.push(...require("./pages-owner.js")({ money, stepper, TAX, won, SITE }));
+pages.push(...require("./pages-prices.js")({ won }));
 
 for (const p of pages) {
   const html = layout({ ...p, body: p.body() });

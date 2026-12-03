@@ -192,3 +192,11 @@ section[id] { scroll-margin-top: 72px; }
 [hidden] { display: none !important; }
 .inputwrap select { min-width: 0; width: 100%; text-overflow: ellipsis; }
 .inputwrap input[type="number"], .inputwrap input[type="date"] { -moz-appearance: textfield; }
+/* 시세 등락 */
+:root { --up: #d92d20; --down: #1570ef; }
+@media (prefers-color-scheme: dark) { :root { --up: #ff8a80; --down: #84b9ff; } }
+td.up, .v.up { color: var(--up); font-weight: 700; }
+td.down, .v.down { color: var(--down); font-weight: 700; }
+.mut { color: var(--muted); font-weight: 500; }
+td small, .v small { font-weight: 500; color: var(--muted); }
+h2 small { font-size: 13px; }
