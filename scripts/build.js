@@ -8,12 +8,12 @@ const SUP = require("./suppliers.js");
 const ROOT = path.join(__dirname, "..");
 const SITE = "장사 도우미";
 const BASE_URL = "https://qudrhs7788.github.io/";
-const UPDATED = "2026년 11월";
+const UPDATED = "2026년 12월";
 const won = (n) => Math.round(n).toLocaleString("ko-KR");
 
 function layout(p) {
   const up = p.slug ? "../" : "";
-  const others = pages.filter((x) => x.slug && x.slug !== p.slug);
+  const others = pages.filter((x) => x.slug && x.slug !== p.slug && x.kind !== "site");
   const related = p.slug
     ? `<nav class="related" aria-label="다른 페이지">${others.map((x) => `<a href="../${x.slug}/">${x.short}</a>`).join("")}</nav>`
     : "";
@@ -47,6 +47,7 @@ ${related}
 <footer class="foot">
   <p>${p.foot || "계산 결과는 참고용 예상 금액이며 실제 금액과 다를 수 있습니다."}</p>
   <p>기준: ${UPDATED} 현재 시행 중인 요율과 세법 · <a href="${up || "./"}">${SITE} 전체 보기</a></p>
+  <p><a href="${up}about/">사이트 소개</a> · <a href="${up}privacy/">개인정보처리방침</a> · <a href="${up}contact/">문의</a></p>
 </footer>
 </main>
 ${p.script ? `<script src="${up}assets/tax.js"></script>\n<script src="${up}assets/ui.js"></script>\n<script>\n${p.script}\n</script>` : ""}${p.rawScript ? `<script>\n${p.rawScript}\n</script>` : ""}
@@ -110,14 +111,17 @@ const pages = [
     <h1>식자재부터 인건비까지,<br>가게 숫자를 한곳에서</h1>
     <p class="lede">어디서 살지 비교하고, 메뉴 원가와 직원 급여를 바로 계산하세요. 가입 없이 무료입니다.</p>
   </section>
-  <h2 class="section-title">식자재</h2>
-  <ul class="tiles">${tile("suppliers", "비교")}${tile("menu-cost", "계산기")}
+  <h2 class="section-title">식자재와 메뉴</h2>
+  <ul class="tiles">${tile("suppliers", "비교")}${tile("menu-cost", "계산기")}${tile("break-even", "계산기")}
   </ul>
-  <h2 class="section-title">직원 급여와 4대보험</h2>
-  <ul class="tiles">${tile("salary", "계산기")}${tile("insurance-rates", "정보")}${tile("freelancer-tax", "계산기")}${tile("salary-table", "정보")}${tile("salary-2027", "정보")}
+  <h2 class="section-title">직원과 인건비</h2>
+  <ul class="tiles">${tile("labor-cost", "계산기")}${tile("weekly-holiday-pay", "계산기")}${tile("minimum-wage-2027", "정보")}${tile("salary", "계산기")}${tile("insurance-rates", "정보")}${tile("severance", "계산기")}${tile("freelancer-tax", "계산기")}
   </ul>
-  <h2 class="section-title">그 밖의 계산기</h2>
-  <ul class="tiles">${tile("year-end-tax", "계산기")}${tile("parental-leave", "계산기")}
+  <h2 class="section-title">세금</h2>
+  <ul class="tiles">${tile("vat", "계산기")}${tile("year-end-tax", "계산기")}
+  </ul>
+  <h2 class="section-title">그 밖의 정보</h2>
+  <ul class="tiles">${tile("salary-table", "정보")}${tile("salary-2027", "정보")}${tile("parental-leave", "계산기")}
   </ul>`;
     }
   },
@@ -773,6 +777,8 @@ UI.init(render);`
   </section>`
   }
 ];
+
+pages.push(...require("./pages-owner.js")({ money, stepper, TAX, won, SITE }));
 
 for (const p of pages) {
   const html = layout({ ...p, body: p.body() });

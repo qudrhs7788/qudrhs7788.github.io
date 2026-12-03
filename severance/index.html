@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퇴직금 계산기 | 장사 도우미</title>
+<meta name="description" content="퇴직금 계산기. 입사일과 퇴사일, 퇴직 전 3개월 급여, 상여금, 연차수당으로 평균임금과 예상 퇴직금을 계산합니다.">
+<meta name="google-site-verification" content="2Y_k-1xH0o_hJFX5LqlXi3c5dYWXifCvO_8VsIPym78">
+<meta name="naver-site-verification" content="d7eef8fa942895db8be284f56f6bc8d4748539f9">
+<link rel="canonical" href="https://qudrhs7788.github.io/severance/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="퇴직금 계산기">
+<meta property="og:description" content="퇴직금 계산기. 입사일과 퇴사일, 퇴직 전 3개월 급여, 상여금, 연차수당으로 평균임금과 예상 퇴직금을 계산합니다.">
+<meta property="og:url" content="https://qudrhs7788.github.io/severance/">
+<meta property="og:site_name" content="장사 도우미">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../"><i></i>장사 도우미</a>
+  <nav><a href="../suppliers/">구매처</a><a href="../menu-cost/">원가</a><a href="../salary/">급여</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+    <span class="eyebrow">1년 이상 근무</span>
+    <h1>퇴직금 계산기</h1>
+    <p class="lede">1년 이상, 주 15시간 이상 일한 직원이 그만둘 때 받는 퇴직금을 계산합니다.</p>
+  </section>
+  <section class="card" aria-label="입력">
+    <div class="grid2">
+      <div class="field"><label for="start">입사일</label><div class="inputwrap"><input id="start" type="date" value="2023-03-02" style="text-align:left;font-size:17px"></div></div>
+      <div class="field"><label for="end">퇴사일 (마지막 근무 다음 날)</label><div class="inputwrap"><input id="end" type="date" value="2026-12-01" style="text-align:left;font-size:17px"></div></div>
+    </div>
+    <div class="field">
+      <label for="m3">퇴사 전 3개월 급여 합계 (세전)</label>
+      <div class="inputwrap"><input id="m3" data-money type="text" inputmode="numeric" autocomplete="off" value="9,000,000" placeholder="0"><span class="unit">원</span></div>
+      <p class="hint">기본급과 매달 받는 수당을 합친 금액</p>
+    </div>
+    <div class="grid2">
+    <div class="field">
+      <label for="bonus">최근 1년 상여금</label>
+      <div class="inputwrap"><input id="bonus" data-money type="text" inputmode="numeric" autocomplete="off" value="" placeholder="0"><span class="unit">원</span></div>
+    </div>
+    <div class="field">
+      <label for="leave">최근 1년 연차수당</label>
+      <div class="inputwrap"><input id="leave" data-money type="text" inputmode="numeric" autocomplete="off" value="" placeholder="0"><span class="unit">원</span></div>
+    </div>
+    </div>
+  </section>
+  <section class="result" id="box" aria-live="polite">
+    <span class="label">예상 퇴직금 (세전)</span>
+    <span class="big" id="sev">0원</span>
+    <span class="sub" id="sub"></span>
+  </section>
+  <section class="card">
+    <h2>계산 내역</h2>
+    <ul class="rows" id="rows"></ul>
+  </section>
+  <section class="card prose">
+    <h2>계산 방법</h2>
+    <p>퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365).</p>
+    <p>1일 평균임금은 퇴사 전 3개월 동안 받은 임금 총액을 그 기간의 날짜 수로 나눈 금액입니다. 상여금과 연차수당은 1년치의 12분의 3을 더합니다.</p>
+  </section>
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <div><h3>알바도 퇴직금을 받나요?</h3><p>네. 한 주 15시간 이상, 1년 이상 일했다면 고용 형태와 상관없이 받습니다. 5인 미만 사업장도 같습니다.</p></div>
+    <div><h3>언제까지 줘야 하나요?</h3><p>퇴사일로부터 14일 안에 지급해야 합니다. 서로 합의하면 늦출 수 있습니다.</p></div>
+    <div><h3>월급에 퇴직금을 포함해 주기로 했는데요?</h3><p>월급에 퇴직금을 나눠 넣는 약정은 효력이 없습니다. 퇴사할 때 따로 지급해야 합니다.</p></div>
+  </section>
+<nav class="related" aria-label="다른 페이지"><a href="../suppliers/">식자재 구매처 비교</a><a href="../menu-cost/">메뉴 원가·마진 계산기</a><a href="../salary/">연봉 실수령액 계산기</a><a href="../year-end-tax/">연말정산 환급액 계산기</a><a href="../freelancer-tax/">프리랜서 3.3% 세금 계산기</a><a href="../parental-leave/">육아휴직 급여 계산기</a><a href="../salary-table/">2026 연봉 실수령액 표</a><a href="../salary-2027/">2027 연봉 실수령액 예상</a><a href="../insurance-rates/">2026 4대보험 요율표</a><a href="../labor-cost/">알바 인건비 계산기</a><a href="../weekly-holiday-pay/">주휴수당 계산기</a><a href="../minimum-wage-2027/">2027년 최저임금 월급표</a><a href="../vat/">부가세 계산기</a><a href="../break-even/">손익분기점 계산기</a></nav>
+<footer class="foot">
+  <p>평균임금이 통상임금보다 적으면 통상임금으로 계산하며, 퇴직소득세는 반영하지 않았습니다. 정확한 금액은 고용노동부 퇴직금 계산기나 노무사를 통해 확인하세요.</p>
+  <p>기준: 2026년 12월 현재 시행 중인 요율과 세법 · <a href="../">장사 도우미 전체 보기</a></p>
+  <p><a href="../about/">사이트 소개</a> · <a href="../privacy/">개인정보처리방침</a> · <a href="../contact/">문의</a></p>
+</footer>
+</main>
+<script src="../assets/tax.js"></script>
+<script src="../assets/ui.js"></script>
+<script>
+function render() {
+  var w = TAX.won, s = new Date(document.getElementById("start").value), e = new Date(document.getElementById("end").value);
+  var box = document.getElementById("box"), ok = !isNaN(s) && !isNaN(e) && e > s;
+  if (!ok) { document.getElementById("sev").textContent = "날짜를 확인하세요"; document.getElementById("sub").textContent = "퇴사일이 입사일보다 뒤여야 합니다."; document.getElementById("rows").innerHTML = ""; return; }
+  var days = Math.round((e - s) / 86400000);
+  var p = new Date(e); p.setMonth(p.getMonth() - 3);
+  var d3 = Math.round((e - p) / 86400000);
+  var total3 = UI.num("m3") + (UI.num("bonus") + UI.num("leave")) * 3 / 12;
+  var avg = total3 / d3, sev = avg * 30 * days / 365;
+  box.className = "result" + (days < 365 ? " minus" : "");
+  document.getElementById("sev").textContent = days < 365 ? "대상 아님" : w(sev);
+  document.getElementById("sub").textContent = days < 365 ? "재직 기간이 1년 미만이면 퇴직금이 생기지 않습니다." : "재직 " + Math.floor(days / 365) + "년 " + (days % 365) + "일";
+  document.getElementById("rows").innerHTML =
+    '<li><span class="k">재직일수</span><span class="v">' + days.toLocaleString("ko-KR") + '일</span></li>' +
+    '<li><span class="k">3개월 임금 총액 <small>상여·연차수당 3/12 포함</small></span><span class="v">' + w(total3) + '</span></li>' +
+    '<li><span class="k">3개월 날짜 수</span><span class="v">' + d3 + '일</span></li>' +
+    '<li class="sum"><span class="k">1일 평균임금</span><span class="v">' + w(avg) + '</span></li>';
+}
+UI.init(render); document.addEventListener("input", render); document.addEventListener("change", render);
+</script>
+</body>
+</html>

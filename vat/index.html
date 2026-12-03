@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부가세 계산기 (일반과세·간이과세) | 장사 도우미</title>
+<meta name="description" content="부가가치세 계산기. 일반과세자는 매출세액에서 매입세액을 빼고, 간이과세자는 업종별 부가가치율을 적용해 납부세액을 계산합니다.">
+<meta name="google-site-verification" content="2Y_k-1xH0o_hJFX5LqlXi3c5dYWXifCvO_8VsIPym78">
+<meta name="naver-site-verification" content="d7eef8fa942895db8be284f56f6bc8d4748539f9">
+<link rel="canonical" href="https://qudrhs7788.github.io/vat/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="부가세 계산기 (일반과세·간이과세)">
+<meta property="og:description" content="부가가치세 계산기. 일반과세자는 매출세액에서 매입세액을 빼고, 간이과세자는 업종별 부가가치율을 적용해 납부세액을 계산합니다.">
+<meta property="og:url" content="https://qudrhs7788.github.io/vat/">
+<meta property="og:site_name" content="장사 도우미">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../"><i></i>장사 도우미</a>
+  <nav><a href="../suppliers/">구매처</a><a href="../menu-cost/">원가</a><a href="../salary/">급여</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+    <span class="eyebrow">개인사업자용</span>
+    <h1>부가세 계산기</h1>
+    <p class="lede">매출과 매입 금액으로 이번에 낼 부가가치세를 미리 어림해 봅니다.</p>
+  </section>
+  <section class="card" aria-label="입력">
+    <fieldset><legend>과세 유형</legend>
+      <div class="seg">
+        <label><input type="radio" name="type" value="g" checked><span>일반과세자</span></label>
+        <label><input type="radio" name="type" value="s"><span>간이과세자</span></label>
+      </div>
+      <p class="hint" id="typehint"></p>
+    </fieldset>
+    <div class="field">
+      <label for="sales">매출 (부가세 포함)</label>
+      <div class="inputwrap"><input id="sales" data-money type="text" inputmode="numeric" autocomplete="off" value="5,500" placeholder="0"><span class="unit">만원</span></div>
+    </div>
+    <div class="field">
+      <label for="buy">매입 (부가세 포함)</label>
+      <div class="inputwrap"><input id="buy" data-money type="text" inputmode="numeric" autocomplete="off" value="2,200" placeholder="0"><span class="unit">만원</span></div>
+      <p class="hint">세금계산서, 카드, 현금영수증으로 증빙을 받은 금액만 넣으세요.</p>
+    </div>
+    <div class="field" id="indwrap" hidden>
+      <label for="ind">업종</label>
+      <div class="inputwrap"><select id="ind" style="flex:1;font:inherit;font-size:17px;font-weight:700;border:0;background:transparent;color:inherit;padding:13px 0">
+        <option value="15">소매업·음식점업 (15%)</option>
+        <option value="20">제조업·농림어업 (20%)</option>
+        <option value="25">숙박업 (25%)</option>
+        <option value="30">건설업·운수창고업·정보통신업·기타 서비스업 (30%)</option>
+        <option value="40">금융보험·전문과학기술·부동산임대 등 (40%)</option>
+      </select></div>
+    </div>
+  </section>
+  <section class="result" id="box" aria-live="polite">
+    <span class="label" id="rlabel">납부할 부가세</span>
+    <span class="big" id="out">0원</span>
+    <span class="sub" id="sub"></span>
+  </section>
+  <section class="card">
+    <h2>계산 내역</h2>
+    <ul class="rows" id="rows"></ul>
+  </section>
+  <section class="card prose">
+    <h2>두 유형의 차이</h2>
+    <ul>
+      <li>일반과세자: 매출에 포함된 부가세(매출의 11분의 1)에서 매입에 포함된 부가세를 뺍니다. 매입이 더 많으면 환급받습니다.</li>
+      <li>간이과세자: 매출 × 업종별 부가가치율 × 10%에서 매입액의 0.5%를 뺍니다. 환급은 없습니다.</li>
+      <li>간이과세 기준은 직전 연도 매출 1억 400만원 미만이고, 한 해 매출이 4,800만원 미만이면 납부가 면제됩니다.</li>
+    </ul>
+  </section>
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <div><h3>신고는 언제 하나요?</h3><p>일반과세 개인사업자는 1월과 7월에 반기별로, 간이과세자는 다음 해 1월에 한 번 신고합니다.</p></div>
+    <div><h3>음식점은 더 공제받는 게 있나요?</h3><p>면세 농산물 같은 식재료 매입에 대해 의제매입세액공제를 받을 수 있습니다. 이 계산기에는 넣지 않았으니 실제 세금은 더 적을 수 있습니다.</p></div>
+    <div><h3>납부 면제면 신고도 안 해도 되나요?</h3><p>아닙니다. 낼 세금이 없어도 신고는 해야 합니다.</p></div>
+  </section>
+<nav class="related" aria-label="다른 페이지"><a href="../suppliers/">식자재 구매처 비교</a><a href="../menu-cost/">메뉴 원가·마진 계산기</a><a href="../salary/">연봉 실수령액 계산기</a><a href="../year-end-tax/">연말정산 환급액 계산기</a><a href="../freelancer-tax/">프리랜서 3.3% 세금 계산기</a><a href="../parental-leave/">육아휴직 급여 계산기</a><a href="../salary-table/">2026 연봉 실수령액 표</a><a href="../salary-2027/">2027 연봉 실수령액 예상</a><a href="../insurance-rates/">2026 4대보험 요율표</a><a href="../labor-cost/">알바 인건비 계산기</a><a href="../weekly-holiday-pay/">주휴수당 계산기</a><a href="../minimum-wage-2027/">2027년 최저임금 월급표</a><a href="../break-even/">손익분기점 계산기</a><a href="../severance/">퇴직금 계산기</a></nav>
+<footer class="foot">
+  <p>신용카드 매출 세액공제, 의제매입세액공제, 전자신고 공제 등은 반영하지 않은 어림 계산입니다. 실제 신고는 홈택스나 세무사를 통해 확인하세요.</p>
+  <p>기준: 2026년 12월 현재 시행 중인 요율과 세법 · <a href="../">장사 도우미 전체 보기</a></p>
+  <p><a href="../about/">사이트 소개</a> · <a href="../privacy/">개인정보처리방침</a> · <a href="../contact/">문의</a></p>
+</footer>
+</main>
+<script src="../assets/tax.js"></script>
+<script src="../assets/ui.js"></script>
+<script>
+function render() {
+  var M = 10000, w = TAX.won, simple = UI.radio("type") === "s";
+  var sales = UI.num("sales") * M, buy = UI.num("buy") * M;
+  document.getElementById("indwrap").hidden = !simple;
+  document.getElementById("typehint").textContent = simple ? "1년 매출과 매입을 넣으세요. 직전 연도 매출 1억 400만원 미만인 개인사업자입니다." : "신고 기간(6개월) 동안의 매출과 매입을 넣으세요.";
+  var box = document.getElementById("box"), rows, tax, sub;
+  if (!simple) {
+    var st = sales / 11, bt = buy / 11; tax = Math.round(st - bt);
+    rows = [["매출세액", "매출 ÷ 11", st], ["매입세액", "매입 ÷ 11", bt], ["공급가액 (부가세 뺀 매출)", "", sales - st]];
+    sub = tax >= 0 ? "매출세액에서 매입세액을 뺀 금액" : "매입세액이 더 커서 돌려받습니다";
+  } else {
+    var r = Number(document.getElementById("ind").value) / 100;
+    var a = sales * r * 0.1, b = buy * 0.005; tax = Math.max(0, Math.round(a - b));
+    rows = [["매출 × 부가가치율 × 10%", "부가가치율 " + Math.round(r * 100) + "%", a], ["매입 공제", "매입액의 0.5%", b]];
+    sub = sales > 0 && sales < 4800 * M ? "1년 매출 4,800만원 미만은 납부가 면제됩니다 (신고는 필요)" : "매출의 약 " + (r * 10).toFixed(1) + "%에서 매입 공제를 뺀 금액";
+    if (sales > 0 && sales < 4800 * M) tax = 0;
+  }
+  box.className = "result" + (tax < 0 ? " plus" : "");
+  document.getElementById("rlabel").textContent = tax < 0 ? "환급받을 부가세" : "납부할 부가세";
+  document.getElementById("out").textContent = w(Math.abs(tax));
+  document.getElementById("sub").textContent = sales > 0 ? sub : "매출을 입력하세요.";
+  document.getElementById("rows").innerHTML = rows.map(function (x) { return '<li><span class="k">' + x[0] + (x[1] ? ' <small>' + x[1] + '</small>' : '') + '</span><span class="v">' + w(x[2]) + '</span></li>'; }).join("");
+}
+UI.init(render); document.addEventListener("input", render); document.addEventListener("change", render);
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>알바 인건비 계산기 (주휴수당·4대보험 포함) | 장사 도우미</title>
+<meta name="description" content="알바 한 명에게 실제로 드는 돈은 얼마일까요? 시급, 근무시간으로 주휴수당과 사업주 부담 4대보험을 포함한 월 인건비를 계산합니다. 2026·2027년 기준.">
+<meta name="google-site-verification" content="2Y_k-1xH0o_hJFX5LqlXi3c5dYWXifCvO_8VsIPym78">
+<meta name="naver-site-verification" content="d7eef8fa942895db8be284f56f6bc8d4748539f9">
+<link rel="canonical" href="https://qudrhs7788.github.io/labor-cost/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="알바 인건비 계산기 (주휴수당·4대보험 포함)">
+<meta property="og:description" content="알바 한 명에게 실제로 드는 돈은 얼마일까요? 시급, 근무시간으로 주휴수당과 사업주 부담 4대보험을 포함한 월 인건비를 계산합니다. 2026·2027년 기준.">
+<meta property="og:url" content="https://qudrhs7788.github.io/labor-cost/">
+<meta property="og:site_name" content="장사 도우미">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../"><i></i>장사 도우미</a>
+  <nav><a href="../suppliers/">구매처</a><a href="../menu-cost/">원가</a><a href="../salary/">급여</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+    <span class="eyebrow">사장님용</span>
+    <h1>알바 인건비 계산기</h1>
+    <p class="lede">시급만 보면 놓치는 주휴수당과 4대보험 사업주 부담까지 더해, 한 명에게 실제로 드는 돈을 계산합니다.</p>
+  </section>
+  <section class="card" aria-label="입력">
+    <fieldset><legend>기준 연도</legend>
+      <div class="seg">
+        <label><input type="radio" name="yr" value="2026" checked><span>2026년</span></label>
+        <label><input type="radio" name="yr" value="2027"><span>2027년</span></label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="wage">시급</label>
+      <div class="inputwrap"><input id="wage" data-money type="text" inputmode="numeric" autocomplete="off" value="10,320" placeholder="0"><span class="unit">원</span></div>
+      <div class="quick"><button type="button" data-for="wage" data-v="10320">2026 최저 10,320</button><button type="button" data-for="wage" data-v="10700">2027 최저 10,700</button><button type="button" data-for="wage" data-v="12000">12,000</button></div>
+    </div>
+    <p class="note" id="minwarn" hidden></p>
+    <div class="grid2">
+    <div class="field">
+      <span class="label" id="days-l">주 근무일수</span>
+      <div class="stepper" data-min="1" data-max="7" role="group" aria-labelledby="days-l">
+        <button type="button" data-d="-1" aria-label="주 근무일수 줄이기">−</button>
+        <output id="days">5</output>
+        <button type="button" data-d="1" aria-label="주 근무일수 늘리기">+</button>
+      </div>
+    </div>
+    <div class="field">
+      <span class="label" id="hours-l">하루 근무시간</span>
+      <div class="stepper" data-min="1" data-max="12" role="group" aria-labelledby="hours-l">
+        <button type="button" data-d="-1" aria-label="하루 근무시간 줄이기">−</button>
+        <output id="hours">6</output>
+        <button type="button" data-d="1" aria-label="하루 근무시간 늘리기">+</button>
+      </div>
+      <p class="hint">휴게시간 제외</p>
+    </div>
+    </div>
+    <fieldset><legend>4대보험</legend>
+      <div class="seg">
+        <label><input type="radio" name="ins" value="y" checked><span>가입</span></label>
+        <label><input type="radio" name="ins" value="n"><span>산재보험만</span></label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="sanjae">산재보험 요율</label>
+      <div class="inputwrap"><input id="sanjae" type="number" inputmode="decimal" step="0.01" min="0" value="0.8"><span class="unit">%</span></div>
+      <p class="hint">예시 값입니다. 업종별로 다르며 사업주가 전액 부담합니다.</p>
+    </div>
+  </section>
+  <section class="result" aria-live="polite">
+    <span class="label">한 달 실제 인건비</span>
+    <span class="big" id="total">0원</span>
+    <span class="sub" id="sub"></span>
+  </section>
+  <section class="card">
+    <h2>계산 내역</h2>
+    <ul class="rows" id="rows"></ul>
+    <p class="hint" id="insnote"></p>
+  </section>
+  <section class="card prose">
+    <h2>어떻게 계산하나요</h2>
+    <ul>
+      <li>주휴수당: 한 주에 15시간 이상 일하면 하루치 임금을 더 줍니다. 주 40시간 미만이면 근무시간에 비례합니다.</li>
+      <li>월 급여: 주 근무시간과 주휴시간을 더해 월 평균 주 수(약 4.35주)를 곱합니다. 주 40시간이면 209시간입니다.</li>
+      <li>4대보험 사업주 부담: 국민연금, 건강보험, 장기요양보험은 직원과 같은 금액을, 고용보험은 실업급여 0.9%에 고용안정·직업능력개발 0.25%(150인 미만)를 더해 냅니다.</li>
+      <li>한 달 근무가 60시간 미만이면 국민연금, 건강보험, 고용보험 가입 대상이 아닌 경우가 많아 산재보험만 계산합니다.</li>
+    </ul>
+  </section>
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <div><h3>주 15시간 미만이면 주휴수당을 안 줘도 되나요?</h3><p>네. 한 주 소정근로시간이 15시간 미만이면 주휴수당과 퇴직금, 연차휴가가 적용되지 않습니다.</p></div>
+    <div><h3>3.3%만 떼고 주면 4대보험은 안 내도 되나요?</h3><p>실제로 지시를 받으며 일하는 직원이라면 3.3% 처리와 상관없이 4대보험 가입 대상입니다. 나중에 한꺼번에 추징될 수 있습니다.</p></div>
+    <div><h3>5인 미만 사업장도 같은가요?</h3><p>주휴수당과 최저임금, 4대보험은 5인 미만에도 똑같이 적용됩니다. 연장·야간·휴일 가산수당과 연차휴가는 5인 이상부터 적용됩니다.</p></div>
+  </section>
+<nav class="related" aria-label="다른 페이지"><a href="../suppliers/">식자재 구매처 비교</a><a href="../menu-cost/">메뉴 원가·마진 계산기</a><a href="../salary/">연봉 실수령액 계산기</a><a href="../year-end-tax/">연말정산 환급액 계산기</a><a href="../freelancer-tax/">프리랜서 3.3% 세금 계산기</a><a href="../parental-leave/">육아휴직 급여 계산기</a><a href="../salary-table/">2026 연봉 실수령액 표</a><a href="../salary-2027/">2027 연봉 실수령액 예상</a><a href="../insurance-rates/">2026 4대보험 요율표</a><a href="../weekly-holiday-pay/">주휴수당 계산기</a><a href="../minimum-wage-2027/">2027년 최저임금 월급표</a><a href="../vat/">부가세 계산기</a><a href="../break-even/">손익분기점 계산기</a><a href="../severance/">퇴직금 계산기</a></nav>
+<footer class="foot">
+  <p>연장·야간·휴일 가산수당, 퇴직금 적립, 두루누리 같은 보험료 지원은 반영하지 않았습니다. 산재보험 요율은 업종마다 다르니 고지서에서 확인하세요.</p>
+  <p>기준: 2026년 12월 현재 시행 중인 요율과 세법 · <a href="../">장사 도우미 전체 보기</a></p>
+  <p><a href="../about/">사이트 소개</a> · <a href="../privacy/">개인정보처리방침</a> · <a href="../contact/">문의</a></p>
+</footer>
+</main>
+<script src="../assets/tax.js"></script>
+<script src="../assets/ui.js"></script>
+<script>
+function render() {
+  var y27 = UI.radio("yr") === "2027", R = y27 ? TAX.RATES_2027 : TAX.RATES, min = y27 ? 10700 : 10320;
+  var wage = UI.num("wage"), d = UI.step("days"), hh = UI.step("hours"), w = TAX.won, f = TAX.floor10;
+  var weekly = d * hh, paidWeekly = Math.min(weekly, 40);
+  var juhyu = weekly >= 15 ? paidWeekly / 40 * 8 : 0;
+  var K = 209 / 48, workH = weekly * K, juH = juhyu * K;
+  var base = Math.round(wage * workH), ju = Math.round(wage * juH), pay = base + ju;
+  var warn = document.getElementById("minwarn");
+  warn.hidden = !(wage > 0 && wage < min);
+  warn.textContent = "입력한 시급이 " + (y27 ? 2027 : 2026) + "년 최저임금 " + min.toLocaleString("ko-KR") + "원보다 낮습니다.";
+  var full = UI.radio("ins") === "y" && workH >= 60;
+  var ins = TAX.insurance(pay, R), rate = Number(document.getElementById("sanjae").value) || 0;
+  var p = full ? ins.pension : 0, he = full ? ins.health : 0, c = full ? ins.care : 0, e = full ? f(pay * 0.0115) : 0, s = f(pay * rate / 100);
+  var boss = p + he + c + e + s, total = pay + boss;
+  document.getElementById("total").textContent = w(total);
+  document.getElementById("sub").textContent = wage > 0 ? "실제 일한 1시간당 약 " + w(total / workH) + " · 주 " + weekly + "시간 근무" : "시급을 입력하세요.";
+  var rows = [["기본 급여", "월 " + (Math.round(workH * 10) / 10) + "시간", base], ["주휴수당", juhyu > 0 ? "주 " + (Math.round(juhyu * 10) / 10) + "시간분" : "주 15시간 미만은 없음", ju],
+    ["국민연금", "사업주 " + (R.pension * 100) + "%", p], ["건강보험", "사업주 3.595%", he], ["장기요양보험", "", c], ["고용보험", "사업주 1.15%", e], ["산재보험", rate + "%", s]];
+  document.getElementById("rows").innerHTML = rows.map(function (x) { return '<li><span class="k">' + x[0] + (x[1] ? ' <small>' + x[1] + '</small>' : '') + '</span><span class="v">' + w(x[2]) + '</span></li>'; }).join("") +
+    '<li class="sum"><span class="k">직원에게 주는 급여 (세전)</span><span class="v">' + w(pay) + '</span></li>' +
+    '<li class="sum"><span class="k">사업주 부담 보험료</span><span class="v">' + w(boss) + '</span></li>';
+  document.getElementById("insnote").textContent = UI.radio("ins") === "y" && workH < 60 ? "한 달 근무가 60시간 미만이라 산재보험만 계산했습니다." : (y27 ? "2027년 고용보험 요율은 확정 전이라 2026년 값으로 계산했습니다." : "");
+}
+UI.init(render); document.addEventListener("input", render); document.addEventListener("change", render);
+</script>
+</body>
+</html>
