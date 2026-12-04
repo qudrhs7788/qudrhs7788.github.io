@@ -92,18 +92,20 @@ module.exports = function (h) {
       <div class="inputwrap"><input id="q" type="search" placeholder="예: 양파, 삼겹살, 고등어" autocomplete="off" style="text-align:left;font-size:17px;font-weight:600"></div>
     </div>
     <p class="hint" id="qnone" hidden>찾는 품목이 없습니다. 다른 이름으로 검색해 보세요.</p>
-    ${byCat.map(([c, list]) => `<div class="itemgroup"><h3>${esc(cats[c])}</h3><div class="chips">${list.map((it) => `<a href="${base}${hrefOf(it)}">${esc(it.item)}</a>${it.kinds.map((k) => `<a href="${base}${hrefOf(k)}" data-sub hidden>${esc(k.name)}</a>`).join("")}`).join("")}</div></div>`).join("\n    ")}`;
+    <div class="itemgroup" id="often"><h3>자주 찾는 품목</h3><div class="chips">${suggest.map((k) => `<a href="${base}${watchIndex[k][4].replace(/^prices\//, "")}">${esc(watchIndex[k][0])}</a>`).join("")}</div></div>
+    <div class="groups">${byCat.map(([c, list]) => `<details class="itemgroup"><summary>${esc(cats[c])} <small>${list.length}개</small></summary><div class="chips">${list.map((it) => `<a href="${base}${hrefOf(it)}">${esc(it.item)}</a>${it.kinds.map((k) => `<a href="${base}${hrefOf(k)}" data-sub hidden>${esc(k.name)}</a>`).join("")}`).join("")}</div></details>`).join("\n    ")}</div>`;
   const finderScript = `(function () {
   var q = document.getElementById("q"); if (!q) return;
   q.addEventListener("input", function () {
     var v = q.value.trim(), any = false;
-    Array.prototype.forEach.call(document.querySelectorAll(".itemgroup"), function (g) {
+    document.getElementById("often").hidden = !!v;
+    Array.prototype.forEach.call(document.querySelectorAll("details.itemgroup"), function (g) {
       var shown = 0;
       Array.prototype.forEach.call(g.querySelectorAll("a"), function (a) {
         var sub = a.hasAttribute("data-sub"), ok = v ? a.textContent.indexOf(v) >= 0 : !sub;
         a.hidden = !ok; if (ok) shown++;
       });
-      g.hidden = !shown; if (shown) any = true;
+      g.hidden = !shown; g.open = !!v && shown > 0; if (shown) any = true;
     });
     document.getElementById("qnone").hidden = any;
   });

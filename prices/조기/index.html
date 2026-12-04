@@ -20,11 +20,13 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../../assets/style.css">
+<script>try { if (localStorage.getItem("big-text") === "1") document.documentElement.classList.add("big"); } catch (e) {}</script>
 </head>
 <body>
 <header class="top"><div class="top-in">
   <a class="brand" href="../../"><i></i>장사 도우미</a>
   <nav><a href="../../prices/">시세</a><a href="../../menus/">메뉴</a><a href="../../suppliers/">구매처</a><a href="../../labor-cost/">인건비</a></nav>
+  <button type="button" class="fz" id="fz" aria-pressed="false">글자 크게</button>
 </div></header>
 <main class="wrap">
 <section class="hero">
@@ -88,6 +90,22 @@
   <p><a href="../../about/">사이트 소개</a> · <a href="../../privacy/">개인정보처리방침</a> · <a href="../../contact/">문의</a></p>
 </footer>
 </main>
+<nav class="tabbar" aria-label="주요 메뉴"><a href="../../"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>홈</a><a href="../../prices/" aria-current="page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 20V10h3v10zM10.500 20V4h3v16zM17 20v-7h3v7z"/></svg>시세</a><a href="../../menus/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11h18a9 8 0 0 1-18 0zM9 20h6v1.500H9zM8 8c-1-1 1-2 0-3.500M12 8c-1-1 1-2 0-3.500M16 8c-1-1 1-2 0-3.500" stroke="currentColor" stroke-width="1.200" stroke-linecap="round"/></svg>메뉴</a><a href="../../#calc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1.500 2.500v4h9v-4zM8 12.500v2h2v-2zm3 0v2h2v-2zm3 0v2h2v-2zM8 16v2h2v-2zm3 0v2h2v-2zm3 0v2h2v-2z" fill-rule="evenodd"/></svg>계산기</a><a href="../../suppliers/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>구매처</a></nav>
+<script>(function () {
+  var b = document.getElementById("fz"), h = document.documentElement;
+  function paint() { var on = h.classList.contains("big"); b.setAttribute("aria-pressed", on ? "true" : "false"); b.textContent = on ? "글자 보통" : "글자 크게"; }
+  b.addEventListener("click", function () { var on = h.classList.toggle("big"); try { localStorage.setItem("big-text", on ? "1" : "0"); } catch (e) {} paint(); });
+  paint();
+  /* 화면보다 넓은 표에는 옆으로 밀어 보라는 안내를 붙인다 */
+  function hints() {
+    Array.prototype.forEach.call(document.querySelectorAll(".tablewrap"), function (w) {
+      var wide = w.scrollWidth > w.clientWidth + 4, prev = w.previousElementSibling, has = prev && prev.className === "hint swipe";
+      if (wide && !has) { var n = document.createElement("p"); n.className = "hint swipe"; n.textContent = "표를 옆으로 밀면 나머지 칸이 보입니다 →"; w.parentNode.insertBefore(n, w); }
+      if (!wide && has) prev.parentNode.removeChild(prev);
+    });
+  }
+  hints(); window.addEventListener("resize", hints); b.addEventListener("click", hints);
+})();</script>
 <script>
 (function () {
   var b = document.querySelector(".watch"); if (!b) return;

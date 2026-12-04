@@ -79,11 +79,13 @@ function layout(p) {
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="${up}assets/style.css">
+<script>try { if (localStorage.getItem("big-text") === "1") document.documentElement.classList.add("big"); } catch (e) {}</script>
 </head>
 <body>
 <header class="top"><div class="top-in">
   <a class="brand" href="${up || "./"}"><i></i>${SITE}</a>
   <nav><a href="${up}prices/">시세</a><a href="${up}menus/">메뉴</a><a href="${up}suppliers/">구매처</a><a href="${up}labor-cost/">인건비</a></nav>
+  <button type="button" class="fz" id="fz" aria-pressed="false">글자 크게</button>
 </div></header>
 <main class="wrap">
 ${p.body}
@@ -94,6 +96,31 @@ ${related}
   <p><a href="${up}about/">사이트 소개</a> · <a href="${up}privacy/">개인정보처리방침</a> · <a href="${up}contact/">문의</a></p>
 </footer>
 </main>
+<nav class="tabbar" aria-label="주요 메뉴">${[
+  ["", "홈", '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>'],
+  ["prices/", "시세", '<path d="M4 20V10h3v10zM10.500 20V4h3v16zM17 20v-7h3v7z"/>'],
+  ["menus/", "메뉴", '<path d="M3 11h18a9 8 0 0 1-18 0zM9 20h6v1.500H9zM8 8c-1-1 1-2 0-3.500M12 8c-1-1 1-2 0-3.500M16 8c-1-1 1-2 0-3.500" stroke="currentColor" stroke-width="1.200" stroke-linecap="round"/>'],
+  ["#calc", "계산기", '<path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1.500 2.500v4h9v-4zM8 12.500v2h2v-2zm3 0v2h2v-2zm3 0v2h2v-2zM8 16v2h2v-2zm3 0v2h2v-2zm3 0v2h2v-2z" fill-rule="evenodd"/>'],
+  ["suppliers/", "구매처", '<path d="M3 6h11v9H3zM14 9h4l3 3v3h-7zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>']
+].map(([h, t, d]) => {
+  const here = h === "" ? !p.slug : h === "#calc" ? ["calc"].includes(p.kind) : p.slug === h.slice(0, -1) || p.slug.startsWith(h);
+  return `<a href="${h === "#calc" ? (up || "./") + "#calc" : (up + h) || "./"}"${here ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${d}</svg>${t}</a>`;
+}).join("")}</nav>
+<script>(function () {
+  var b = document.getElementById("fz"), h = document.documentElement;
+  function paint() { var on = h.classList.contains("big"); b.setAttribute("aria-pressed", on ? "true" : "false"); b.textContent = on ? "글자 보통" : "글자 크게"; }
+  b.addEventListener("click", function () { var on = h.classList.toggle("big"); try { localStorage.setItem("big-text", on ? "1" : "0"); } catch (e) {} paint(); });
+  paint();
+  /* 화면보다 넓은 표에는 옆으로 밀어 보라는 안내를 붙인다 */
+  function hints() {
+    Array.prototype.forEach.call(document.querySelectorAll(".tablewrap"), function (w) {
+      var wide = w.scrollWidth > w.clientWidth + 4, prev = w.previousElementSibling, has = prev && prev.className === "hint swipe";
+      if (wide && !has) { var n = document.createElement("p"); n.className = "hint swipe"; n.textContent = "표를 옆으로 밀면 나머지 칸이 보입니다 →"; w.parentNode.insertBefore(n, w); }
+      if (!wide && has) prev.parentNode.removeChild(prev);
+    });
+  }
+  hints(); window.addEventListener("resize", hints); b.addEventListener("click", hints);
+})();</script>
 ${p.script ? `<script src="${up}assets/tax.js"></script>\n<script src="${up}assets/ui.js"></script>\n<script>\n${p.script}\n</script>` : ""}${p.rawScript ? `<script>\n${p.rawScript}\n</script>` : ""}
 <script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("${up}sw.js").catch(function () {}); }</script>
 </body>
@@ -158,6 +185,12 @@ const pages = [
     <h1>오늘 식자재 시세,<br>오른 것과 내린 것</h1>
     <p class="lede">농수축산물 ${pp.home.count}개 품목의 도매·소매 가격을 매일 아침 정리합니다. 가게 운영에 필요한 계산기도 함께 쓰세요.</p>
   </section>
+  <nav class="bigbtns" aria-label="바로 가기">
+    <a href="prices/"><b>오늘 시세</b><span>품목별 가격과 등락</span></a>
+    <a href="menus/"><b>메뉴별 원가</b><span>오늘 시세로 계산</span></a>
+    <a href="menu-cost/"><b>원가 계산기</b><span>내 메뉴 원가율</span></a>
+    <a href="labor-cost/"><b>인건비 계산기</b><span>직원 한 명 비용</span></a>
+  </nav>
   ${INSTALL_HTML}
   ${pp.home.mine}
   <section class="card">
@@ -175,7 +208,7 @@ const pages = [
     <p class="lede">어디서 살지 비교하고, 메뉴 원가와 직원 급여를 바로 계산하세요. 가입 없이 무료입니다.</p>
   </section>`;
       return `${top}
-  <h2 class="section-title">식자재와 메뉴</h2>
+  <h2 class="section-title" id="calc">식자재와 메뉴</h2>
   <ul class="tiles">${pages.find((x) => x.slug === "menus") ? tile("menus", "메뉴") : ""}${pages.find((x) => x.slug === "briefing") ? tile("briefing", "브리핑") : ""}${pages.find((x) => x.slug === "prices/regions") ? tile("prices/regions", "시세") : ""}${tile("suppliers", "비교")}${tile("menu-cost", "계산기")}${tile("break-even", "계산기")}
   </ul>
   <h2 class="section-title">직원과 인건비</h2>
@@ -274,7 +307,7 @@ ${SUP.list.map((x) => `  <section class="card" id="${x.id}">
   </section>
   <section class="card" aria-label="재료">
     <h2>재료</h2>
-    <p class="hint">구매 단위와 사용량은 g, ml, 개 중 같은 단위의 숫자로 넣으세요. 예: 10kg 한 박스는 10000, 1인분 150g은 150.</p>
+    <p class="hint">구매량과 1인분 사용량은 같은 단위(g, ml, 개)의 숫자로 넣으세요. 예: 10kg 한 박스를 샀다면 구매량 10000, 1인분에 150g을 쓰면 사용량 150.</p>
     <div id="ings" class="ings"></div>
     <button type="button" class="btn ghost" id="add">재료 추가</button>
     ${(() => { const pp = pages.find((x) => x.slug === "prices"); return pp ? `<div class="field" id="pickwrap">
@@ -338,7 +371,7 @@ ${SUP.list.map((x) => `  <section class="card" id="${x.id}">
       '<div class="ing-head"><input class="nm" type="text" aria-label="재료 이름" placeholder="재료 이름" value="' + esc(r[0]) + '">' + (ref ? '<span class="linked">시세 연동</span>' : '') + '<button type="button" class="del" aria-label="이 재료 삭제">삭제</button></div>' +
       '<div class="ing-grid">' +
       '<label>구매 가격<span class="inputwrap sm"><input class="mny pc" type="text" inputmode="numeric" value="' + comma(r[1]) + '"><span class="unit">원</span></span></label>' +
-      '<label>구매 단위<span class="inputwrap sm"><input class="mny pu" type="text" inputmode="decimal" value="' + comma(r[2]) + '"></span></label>' +
+      '<label>구매량<span class="inputwrap sm"><input class="mny pu" type="text" inputmode="decimal" value="' + comma(r[2]) + '"></span></label>' +
       '<label>1인분 사용량<span class="inputwrap sm"><input class="mny us" type="text" inputmode="decimal" value="' + comma(r[3]) + '"></span></label>' +
       '</div><p class="ing-cost"></p></div>';
   }
