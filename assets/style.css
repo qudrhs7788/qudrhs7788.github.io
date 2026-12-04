@@ -230,3 +230,10 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 .btn.watch[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 .linked { font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
 #mine h2 + .rows { margin-top: -6px; }
+/* 홈 화면에 추가 */
+.install { gap: 14px; border: 1.5px solid var(--accent-soft); }
+.install-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.install-row img { border-radius: 11px; flex: none; }
+.install-row > div { flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 2px; }
+.install .btn { align-self: auto; }
+.install .btn.ghost { background: var(--field); color: var(--muted); }

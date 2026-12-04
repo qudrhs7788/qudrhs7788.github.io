@@ -11,6 +11,45 @@ const BASE_URL = "https://qudrhs7788.github.io/";
 const UPDATED = "2026년 12월";
 const won = (n) => Math.round(n).toLocaleString("ko-KR");
 
+/* 첫 화면의 "홈 화면에 추가" 안내. 설치할 수 있는 환경에서만 보인다. */
+const INSTALL_HTML = `<section class="card install" id="install" hidden>
+    <div class="install-row">
+      <img src="assets/icon-192.png" alt="" width="44" height="44">
+      <div><h2>홈 화면에 추가</h2><p class="hint" id="installtext">앱처럼 아이콘을 눌러 바로 열 수 있습니다. 설치 파일을 받지 않습니다.</p></div>
+    </div>
+    <div class="install-row">
+      <button type="button" class="btn" id="installbtn" hidden>홈 화면에 추가</button>
+      <button type="button" class="btn ghost" id="installclose">다음에</button>
+    </div>
+  </section>`;
+const INSTALL_JS = `(function () {
+  var card = document.getElementById("install"); if (!card) return;
+  var btn = document.getElementById("installbtn"), text = document.getElementById("installtext"), saved = null;
+  var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+  var off = false; try { off = localStorage.getItem("install-off") === "1"; } catch (e) {}
+  if (standalone || off) return;
+  var ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/.test(ua), mobile = ios || /Android/.test(ua);
+  var inapp = /KAKAOTALK|NAVER\\(|Instagram|FBAN|FBAV|Line\\//.test(ua);
+  function show(msg, withBtn) { if (msg) text.textContent = msg; btn.hidden = !withBtn; card.hidden = false; }
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault(); saved = e;
+    show("앱처럼 아이콘을 눌러 바로 열 수 있습니다. 설치 파일을 받지 않습니다.", true);
+  });
+  btn.addEventListener("click", function () {
+    if (!saved) return;
+    saved.prompt();
+    if (saved.userChoice && saved.userChoice.then) saved.userChoice.then(function (r) { if (r && r.outcome === "accepted") card.hidden = true; });
+    saved = null; btn.hidden = true;
+  });
+  window.addEventListener("appinstalled", function () { card.hidden = true; });
+  document.getElementById("installclose").addEventListener("click", function () {
+    card.hidden = true; try { localStorage.setItem("install-off", "1"); } catch (e) {}
+  });
+  if (inapp) show("카카오톡이나 네이버 앱 안에서는 추가할 수 없습니다. 오른쪽 위 메뉴에서 '다른 브라우저로 열기'를 눌러 Chrome, 삼성 인터넷, Safari로 연 뒤 추가하세요.", false);
+  else if (ios) show("Safari 아래쪽의 공유 버튼을 누른 뒤 '홈 화면에 추가'를 선택하세요. 앱처럼 아이콘이 생깁니다.", false);
+  else if (mobile) setTimeout(function () { if (!saved && card.hidden) show("브라우저 오른쪽 위 메뉴(⋮)에서 '홈 화면에 추가' 또는 '앱 설치'를 누르세요. 앱처럼 아이콘이 생깁니다.", false); }, 2500);
+})();`;
+
 function layout(p) {
   const up = p.slug ? "../".repeat(p.slug.split("/").length) : "";
   const url = BASE_URL + (p.slug ? encodeURI(p.slug) + "/" : "");
@@ -109,7 +148,7 @@ const pages = [
   {
     slug: "", title: SITE + " | 오늘의 식자재 시세와 가게 운영 계산기", short: "홈",
     desc: "매일 갱신되는 식자재 도매·소매 시세, 구매처 비교, 메뉴 원가와 인건비 계산까지. 가게 운영에 필요한 숫자를 한곳에서 확인하세요.",
-    get rawScript() { const pp = pages.find((x) => x.slug === "prices"); return pp ? pp.home.script : ""; },
+    get rawScript() { const pp = pages.find((x) => x.slug === "prices"); return (pp ? pp.home.script + "\n" : "") + INSTALL_JS; },
     body: () => {
       const tile = (slug, tag) => { const p = pages.find((x) => x.slug === slug); return `
     <li><a class="tile" href="${p.slug}/"><span class="tag">${tag}</span><strong>${p.short}</strong><span class="d">${p.tile}</span></a></li>`; };
@@ -119,6 +158,7 @@ const pages = [
     <h1>오늘 식자재 시세,<br>오른 것과 내린 것</h1>
     <p class="lede">농수축산물 ${pp.home.count}개 품목의 도매·소매 가격을 매일 아침 정리합니다. 가게 운영에 필요한 계산기도 함께 쓰세요.</p>
   </section>
+  ${INSTALL_HTML}
   ${pp.home.mine}
   <section class="card">
     <h2>이번 주 가격 변동 <small class="mut">도매</small></h2>
