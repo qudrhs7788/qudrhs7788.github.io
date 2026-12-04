@@ -73,6 +73,19 @@ async function main() {
   }
   if (!result.wholesale.length && !result.retail.length) { status.message = "가격 항목이 비어 있습니다."; return; }
   fs.writeFileSync(path.join(DATA, "prices.json"), JSON.stringify(result));
+  // 날짜별 가격을 쌓아 둔다 (품목|품종|등급별 최근 200일). 나중에 긴 기간 그래프에 쓴다.
+  const hf = path.join(DATA, "price-history.json");
+  let hist = {};
+  try { hist = JSON.parse(fs.readFileSync(hf, "utf8")); } catch (e) { hist = {}; }
+  for (const [tag, list] of [["W", result.wholesale], ["R", result.retail]]) {
+    for (const x of list) {
+      const key = [tag, x.item, x.kind, x.rank].join("|");
+      const arr = hist[key] || (hist[key] = []);
+      if (!arr.length || arr[arr.length - 1][0] !== day) arr.push([day, x.today]);
+      if (arr.length > 200) arr.splice(0, arr.length - 200);
+    }
+  }
+  fs.writeFileSync(hf, JSON.stringify(hist));
   status.ok = true; status.date = day;
   status.message = "도매 " + result.wholesale.length + "건, 소매 " + result.retail.length + "건";
 }

@@ -202,3 +202,22 @@ td small, .v small { font-weight: 500; color: var(--muted); }
 h2 small { font-size: 13px; }
 td.pn { white-space: normal; min-width: 96px; line-height: 1.35; }
 td.pn span { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+/* 품목 찾기, 차트 */
+.itemgroup { display: flex; flex-direction: column; gap: 8px; }
+.itemgroup h3 { font-size: 13px; font-weight: 700; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips a { font-size: 14px; font-weight: 600; color: var(--ink); background: var(--field); border-radius: 999px; padding: 7px 12px; }
+.chips a:hover { color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+h3.mini { font-size: 14px; margin-bottom: 8px; }
+h3.mini.up { color: var(--up); } h3.mini.down { color: var(--down); }
+.rows .k a { color: var(--ink); font-weight: 700; }
+.rows .k a:hover { color: var(--accent); }
+td.pn a { color: var(--ink); }
+.chart { width: 100%; height: auto; display: block; }
+.ch-line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.ch-area { fill: var(--accent-soft); }
+.ch-dot { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+.ch-dot.last { fill: var(--accent); }
+.ch-val { font-size: 10px; font-weight: 700; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.ch-lab { font-size: 10px; fill: var(--muted); }
+input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }

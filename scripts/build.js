@@ -12,10 +12,11 @@ const UPDATED = "2026년 12월";
 const won = (n) => Math.round(n).toLocaleString("ko-KR");
 
 function layout(p) {
-  const up = p.slug ? "../" : "";
-  const others = pages.filter((x) => x.slug && x.slug !== p.slug && x.kind !== "site");
+  const up = p.slug ? "../".repeat(p.slug.split("/").length) : "";
+  const url = BASE_URL + (p.slug ? encodeURI(p.slug) + "/" : "");
+  const others = pages.filter((x) => x.slug && x.slug !== p.slug && x.kind !== "site" && x.kind !== "item");
   const related = p.slug
-    ? `<nav class="related" aria-label="다른 페이지">${others.map((x) => `<a href="../${x.slug}/">${x.short}</a>`).join("")}</nav>`
+    ? `<nav class="related" aria-label="다른 페이지">${others.map((x) => `<a href="${up}${x.slug}/">${x.short}</a>`).join("")}</nav>`
     : "";
   return `<!DOCTYPE html>
 <html lang="ko">
@@ -26,11 +27,11 @@ function layout(p) {
 <meta name="description" content="${p.desc}">
 <meta name="google-site-verification" content="2Y_k-1xH0o_hJFX5LqlXi3c5dYWXifCvO_8VsIPym78">
 <meta name="naver-site-verification" content="d7eef8fa942895db8be284f56f6bc8d4748539f9">
-<link rel="canonical" href="${BASE_URL}${p.slug ? p.slug + "/" : ""}">
+<link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${p.title}">
 <meta property="og:description" content="${p.desc}">
-<meta property="og:url" content="${BASE_URL}${p.slug ? p.slug + "/" : ""}">
+<meta property="og:url" content="${url}">
 <meta property="og:site_name" content="${SITE}">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -39,7 +40,7 @@ function layout(p) {
 <body>
 <header class="top"><div class="top-in">
   <a class="brand" href="${up || "./"}"><i></i>${SITE}</a>
-  <nav><a href="${up}suppliers/">구매처</a><a href="${up}menu-cost/">원가</a><a href="${up}salary/">급여</a></nav>
+  <nav><a href="${up}prices/">시세</a><a href="${up}suppliers/">구매처</a><a href="${up}menu-cost/">원가</a><a href="${up}labor-cost/">인건비</a></nav>
 </div></header>
 <main class="wrap">
 ${p.body}
@@ -101,18 +102,33 @@ const insRow = (m) => { const i = ex(m * 10000); return `<tr><td>${won(m)}만원
 const pages = [
   /* ---------- 첫 화면 ---------- */
   {
-    slug: "", title: SITE + " | 식자재 구매처 비교와 가게 운영 계산기", short: "홈",
-    desc: "식자재 구매처 비교, 메뉴 원가·마진 계산, 직원 급여와 4대보험 계산까지. 가게 운영에 필요한 숫자를 한곳에서 확인하세요.",
+    slug: "", title: SITE + " | 오늘의 식자재 시세와 가게 운영 계산기", short: "홈",
+    desc: "매일 갱신되는 식자재 도매·소매 시세, 구매처 비교, 메뉴 원가와 인건비 계산까지. 가게 운영에 필요한 숫자를 한곳에서 확인하세요.",
+    get rawScript() { const pp = pages.find((x) => x.slug === "prices"); return pp ? pp.home.script : ""; },
     body: () => {
       const tile = (slug, tag) => { const p = pages.find((x) => x.slug === slug); return `
     <li><a class="tile" href="${p.slug}/"><span class="tag">${tag}</span><strong>${p.short}</strong><span class="d">${p.tile}</span></a></li>`; };
-      return `<section class="hero">
+      const pp = pages.find((x) => x.slug === "prices");
+      const top = pp ? `<section class="hero">
+    <span class="eyebrow">${pp.home.dateK} 조사 · 매일 갱신</span>
+    <h1>오늘 식자재 시세,<br>오른 것과 내린 것</h1>
+    <p class="lede">농수축산물 ${pp.home.count}개 품목의 도매·소매 가격을 매일 아침 정리합니다. 가게 운영에 필요한 계산기도 함께 쓰세요.</p>
+  </section>
+  <section class="card">
+    <h2>이번 주 가격 변동 <small class="mut">도매</small></h2>
+    ${pp.home.movers}
+    <a class="btn" href="prices/">전체 시세 보기</a>
+  </section>
+  <section class="card">
+    ${pp.home.finder}
+  </section>` : `<section class="hero">
     <span class="eyebrow">식당·카페 사장님을 위한</span>
     <h1>식자재부터 인건비까지,<br>가게 숫자를 한곳에서</h1>
     <p class="lede">어디서 살지 비교하고, 메뉴 원가와 직원 급여를 바로 계산하세요. 가입 없이 무료입니다.</p>
-  </section>
+  </section>`;
+      return `${top}
   <h2 class="section-title">식자재와 메뉴</h2>
-  <ul class="tiles">${pages.find((x) => x.slug === "prices") ? tile("prices", "시세") : ""}${tile("suppliers", "비교")}${tile("menu-cost", "계산기")}${tile("break-even", "계산기")}
+  <ul class="tiles">${tile("suppliers", "비교")}${tile("menu-cost", "계산기")}${tile("break-even", "계산기")}
   </ul>
   <h2 class="section-title">직원과 인건비</h2>
   <ul class="tiles">${tile("labor-cost", "계산기")}${tile("weekly-holiday-pay", "계산기")}${tile("minimum-wage-2027", "정보")}${tile("salary", "계산기")}${tile("insurance-rates", "정보")}${tile("severance", "계산기")}${tile("freelancer-tax", "계산기")}
@@ -779,7 +795,9 @@ UI.init(render);`
 ];
 
 pages.push(...require("./pages-owner.js")({ money, stepper, TAX, won, SITE }));
-pages.push(...require("./pages-prices.js")({ won }));
+pages.push(...require("./pages-market.js")({ won }));
+// 시세가 있으면 예전 품목 폴더를 지우고 새로 만든다
+if (pages.some((x) => x.slug === "prices")) fs.rmSync(path.join(ROOT, "prices"), { recursive: true, force: true });
 
 for (const p of pages) {
   const html = layout({ ...p, body: p.body() });
@@ -790,7 +808,7 @@ for (const p of pages) {
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  pages.map((p) => `  <url><loc>${BASE_URL}${p.slug ? p.slug + "/" : ""}</loc><lastmod>${today}</lastmod></url>`).join("\n") +
+  pages.map((p) => `  <url><loc>${BASE_URL}${p.slug ? encodeURI(p.slug) + "/" : ""}</loc><lastmod>${today}</lastmod></url>`).join("\n") +
   `\n</urlset>\n`);
 fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${BASE_URL}sitemap.xml\n`);
 console.log("built", pages.length, "pages");

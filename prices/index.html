@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>식자재 도매 시세 (12월 3일 조사) | 장사 도우미</title>
-<meta name="description" content="2026년 12월 3일 조사 기준 채소, 과일, 축산물, 수산물 도매가격과 소매가격. 1주 전, 1년 전, 평년 대비 등락률을 함께 봅니다.">
+<meta name="description" content="2026년 12월 3일 조사 기준 채소, 과일, 축산물, 수산물 등 98개 품목의 도매가격과 소매가격. 1주 전, 1년 전, 평년 대비 등락률을 함께 봅니다.">
 <meta name="google-site-verification" content="2Y_k-1xH0o_hJFX5LqlXi3c5dYWXifCvO_8VsIPym78">
 <meta name="naver-site-verification" content="d7eef8fa942895db8be284f56f6bc8d4748539f9">
 <link rel="canonical" href="https://qudrhs7788.github.io/prices/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="식자재 도매 시세 (12월 3일 조사)">
-<meta property="og:description" content="2026년 12월 3일 조사 기준 채소, 과일, 축산물, 수산물 도매가격과 소매가격. 1주 전, 1년 전, 평년 대비 등락률을 함께 봅니다.">
+<meta property="og:description" content="2026년 12월 3일 조사 기준 채소, 과일, 축산물, 수산물 등 98개 품목의 도매가격과 소매가격. 1주 전, 1년 전, 평년 대비 등락률을 함께 봅니다.">
 <meta property="og:url" content="https://qudrhs7788.github.io/prices/">
 <meta property="og:site_name" content="장사 도우미">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -20,481 +20,201 @@
 <body>
 <header class="top"><div class="top-in">
   <a class="brand" href="../"><i></i>장사 도우미</a>
-  <nav><a href="../suppliers/">구매처</a><a href="../menu-cost/">원가</a><a href="../salary/">급여</a></nav>
+  <nav><a href="../prices/">시세</a><a href="../suppliers/">구매처</a><a href="../menu-cost/">원가</a><a href="../labor-cost/">인건비</a></nav>
 </div></header>
 <main class="wrap">
 <section class="hero">
     <span class="eyebrow">2026년 12월 3일 조사</span>
     <h1>오늘의 식자재 시세</h1>
-    <p class="lede">전국 도매시장과 소매점 조사가격입니다. 지난주, 작년과 비교해 지금 비싼지 싼지 확인하세요.</p>
+    <p class="lede">전국 도매시장과 소매점 조사가격입니다. 품목을 누르면 품종·등급별 가격과 최근 흐름을 볼 수 있습니다.</p>
+  </section>
+  <section class="card">
+    <div class="field">
+      <label for="q">품목 찾기</label>
+      <div class="inputwrap"><input id="q" type="search" placeholder="예: 양파, 배추, 돼지고기" autocomplete="off" style="text-align:left;font-size:17px;font-weight:600"></div>
+    </div>
+    <p class="hint" id="qnone" hidden>찾는 품목이 없습니다. 다른 이름으로 검색해 보세요.</p>
+    <div class="itemgroup"><h3>식량작물</h3><div class="chips"><a href="%EC%8C%80/">쌀</a><a href="%EC%B0%B9%EC%8C%80/">찹쌀</a><a href="%ED%98%84%EB%AF%B8/">현미</a><a href="%EB%B3%B4%EB%A6%AC%EC%8C%80/">보리쌀</a><a href="%EC%BD%A9/">콩</a><a href="%ED%8C%A5/">팥</a><a href="%EB%85%B9%EB%91%90/">녹두</a><a href="%EB%A9%94%EB%B0%80/">메밀</a><a href="%EA%B3%A0%EA%B5%AC%EB%A7%88/">고구마</a><a href="%EA%B0%90%EC%9E%90/">감자</a><a href="%ED%98%BC%EC%8B%9D%EA%B3%A1/">혼식곡</a></div></div>
+    <div class="itemgroup"><h3>채소류</h3><div class="chips"><a href="%EB%B0%B0%EC%B6%94/">배추</a><a href="%EC%96%91%EB%B0%B0%EC%B6%94/">양배추</a><a href="%EC%8B%9C%EA%B8%88%EC%B9%98/">시금치</a><a href="%EC%83%81%EC%B6%94/">상추</a><a href="%EC%96%BC%EA%B0%88%EC%9D%B4%EB%B0%B0%EC%B6%94/">얼갈이배추</a><a href="%EC%88%98%EB%B0%95/">수박</a><a href="%EC%98%A4%EC%9D%B4/">오이</a><a href="%ED%98%B8%EB%B0%95/">호박</a><a href="%ED%86%A0%EB%A7%88%ED%86%A0/">토마토</a><a href="%EB%94%B8%EA%B8%B0/">딸기</a><a href="%EB%AC%B4/">무</a><a href="%EB%8B%B9%EA%B7%BC/">당근</a><a href="%EC%97%B4%EB%AC%B4/">열무</a><a href="%EA%B1%B4%EA%B3%A0%EC%B6%94/">건고추</a><a href="%ED%92%8B%EA%B3%A0%EC%B6%94/">풋고추</a><a href="%EB%B6%89%EC%9D%80%EA%B3%A0%EC%B6%94/">붉은고추</a><a href="%ED%94%BC%EB%A7%88%EB%8A%98/">피마늘</a><a href="%EC%96%91%ED%8C%8C/">양파</a><a href="%ED%8C%8C/">파</a><a href="%EC%83%9D%EA%B0%95/">생강</a><a href="%EA%B0%80%EC%A7%80/">가지</a><a href="%EB%AF%B8%EB%82%98%EB%A6%AC/">미나리</a><a href="%EA%B9%BB%EC%9E%8E/">깻잎</a><a href="%EB%B6%80%EC%B6%94/">부추</a><a href="%ED%94%BC%EB%A7%9D/">피망</a><a href="%ED%8C%8C%ED%94%84%EB%A6%AC%EC%B9%B4/">파프리카</a><a href="%EB%A9%9C%EB%A1%A0/">멜론</a><a href="%EA%B9%90%EB%A7%88%EB%8A%98(%EA%B5%AD%EC%82%B0)/">깐마늘(국산)</a><a href="%EC%95%8C%EB%B0%B0%EA%B8%B0%EB%B0%B0%EC%B6%94/">알배기배추</a><a href="%EB%B8%8C%EB%A1%9C%EC%BD%9C%EB%A6%AC/">브로콜리</a><a href="%EB%B0%A9%EC%9A%B8%ED%86%A0%EB%A7%88%ED%86%A0/">방울토마토</a><a href="%EA%B0%93/">갓</a><a href="%EA%B3%A0%EC%B6%A7%EA%B0%80%EB%A3%A8/">고춧가루</a></div></div>
+    <div class="itemgroup"><h3>특용작물</h3><div class="chips"><a href="%EC%B0%B8%EA%B9%A8/">참깨</a><a href="%EB%93%A4%EA%B9%A8/">들깨</a><a href="%EB%95%85%EC%BD%A9/">땅콩</a><a href="%EB%8A%90%ED%83%80%EB%A6%AC%EB%B2%84%EC%84%AF/">느타리버섯</a><a href="%ED%8C%BD%EC%9D%B4%EB%B2%84%EC%84%AF/">팽이버섯</a><a href="%EC%83%88%EC%86%A1%EC%9D%B4%EB%B2%84%EC%84%AF/">새송이버섯</a><a href="%ED%98%B8%EB%91%90/">호두</a><a href="%EC%95%84%EB%AA%AC%EB%93%9C/">아몬드</a></div></div>
+    <div class="itemgroup"><h3>과일류</h3><div class="chips"><a href="%EC%82%AC%EA%B3%BC/">사과</a><a href="%EB%B0%B0/">배</a><a href="%ED%8F%AC%EB%8F%84/">포도</a><a href="%EA%B0%90%EA%B7%A4/">감귤</a><a href="%EB%8B%A8%EA%B0%90/">단감</a><a href="%EB%B0%94%EB%82%98%EB%82%98/">바나나</a><a href="%ED%8C%8C%EC%9D%B8%EC%95%A0%ED%94%8C/">파인애플</a><a href="%EB%A0%88%EB%AA%AC/">레몬</a><a href="%EB%A7%9D%EA%B3%A0/">망고</a><a href="%ED%82%A4%EC%9C%84/">키위</a><a href="%EB%B8%94%EB%A3%A8%EB%B2%A0%EB%A6%AC/">블루베리</a><a href="%EC%95%84%EB%B3%B4%EC%B9%B4%EB%8F%84/">아보카도</a></div></div>
+    <div class="itemgroup"><h3>축산물</h3><div class="chips"><a href="%EC%86%8C/">소</a><a href="%EB%8F%BC%EC%A7%80/">돼지</a><a href="%EC%88%98%EC%9E%85-%EC%86%8C%EA%B3%A0%EA%B8%B0/">수입 소고기</a><a href="%EC%88%98%EC%9E%85-%EB%8F%BC%EC%A7%80%EA%B3%A0%EA%B8%B0/">수입 돼지고기</a><a href="%EB%8B%AD/">닭</a><a href="%EA%B3%84%EB%9E%80/">계란</a><a href="%EC%9A%B0%EC%9C%A0/">우유</a></div></div>
+    <div class="itemgroup"><h3>수산물</h3><div class="chips"><a href="%EA%B3%A0%EB%93%B1%EC%96%B4/">고등어</a><a href="%EA%B0%88%EC%B9%98/">갈치</a><a href="%EB%AA%85%ED%83%9C/">명태</a><a href="%EC%82%BC%EC%B9%98/">삼치</a><a href="%EB%AC%BC%EC%98%A4%EC%A7%95%EC%96%B4/">물오징어</a><a href="%EB%A7%88%EB%A5%B8%EB%A9%B8%EC%B9%98/">마른멸치</a><a href="%EB%B6%81%EC%96%B4/">북어</a><a href="%EB%A7%88%EB%A5%B8%EC%98%A4%EC%A7%95%EC%96%B4/">마른오징어</a><a href="%EA%B9%80/">김</a><a href="%EB%A7%88%EB%A5%B8%EB%AF%B8%EC%97%AD/">마른미역</a><a href="%EA%B5%B4/">굴</a><a href="%EC%A0%84%EB%B3%B5/">전복</a><a href="%EC%83%88%EC%9A%B0/">새우</a><a href="%ED%99%8D%ED%95%A9/">홍합</a><a href="%EA%B0%80%EB%A6%AC%EB%B9%84/">가리비</a><a href="%EA%B1%B4%EB%8B%A4%EC%8B%9C%EB%A7%88/">건다시마</a><a href="%EA%BD%81%EC%B9%98/">꽁치</a><a href="%EC%A1%B0%EA%B8%B0/">조기</a><a href="%EC%88%98%EC%9E%85%EC%A1%B0%EA%B8%B0/">수입조기</a><a href="%EC%83%88%EC%9A%B0%EC%A0%93/">새우젓</a><a href="%EB%A9%B8%EC%B9%98%EC%95%A1%EC%A0%93/">멸치액젓</a><a href="%EC%B2%9C%EC%9D%BC%EC%97%BC/">천일염</a><a href="%EA%BD%83%EA%B2%8C/">꽃게</a><a href="%EB%B0%94%EC%A7%80%EB%9D%BD/">바지락</a><a href="%EA%B3%A0%EB%93%B1%EC%96%B4%ED%95%84%EB%A0%9B/">고등어필렛</a><a href="%EB%82%99%EC%A7%80/">낙지</a><a href="%EA%BC%AC%EB%A7%89/">꼬막</a></div></div>
   </section>
   <section class="card">
     <h2>1주 전보다 많이 오른 품목 <small class="mut">도매</small></h2>
     <ul class="rows">
-      <li><span class="k">부추 <small>4kg · 상품</small></span><span class="v up">+23.6% <small>25,000원</small></span></li>
-      <li><span class="k">오이 <small>다다기계통</small> <small>50개 · 상품</small></span><span class="v up">+23.1% <small>49,200원</small></span></li>
-      <li><span class="k">오이 <small>가시계통</small> <small>10kg · 상품</small></span><span class="v up">+16.8% <small>44,150원</small></span></li>
-      <li><span class="k">열무 <small>4kg · 상품</small></span><span class="v up">+12.8% <small>12,475원</small></span></li>
-      <li><span class="k">느타리버섯 <small>2kg · 상품</small></span><span class="v up">+5.2% <small>19,100원</small></span></li>
+      <li><span class="k"><a href="%EB%B6%80%EC%B6%94/">부추</a> <small>4kg · 상품</small></span><span class="v up">+23.6% <small>25,000원</small></span></li>
+      <li><span class="k"><a href="%EC%98%A4%EC%9D%B4/">오이</a> 가시계통 <small>10kg · 상품</small></span><span class="v up">+16.8% <small>44,150원</small></span></li>
+      <li><span class="k"><a href="%EC%97%B4%EB%AC%B4/">열무</a> <small>4kg · 상품</small></span><span class="v up">+12.8% <small>12,475원</small></span></li>
+      <li><span class="k"><a href="%EB%8A%90%ED%83%80%EB%A6%AC%EB%B2%84%EC%84%AF/">느타리버섯</a> <small>2kg · 상품</small></span><span class="v up">+5.2% <small>19,100원</small></span></li>
+      <li><span class="k"><a href="%EB%B8%8C%EB%A1%9C%EC%BD%9C%EB%A6%AC/">브로콜리</a> 브로콜리(국산) <small>8kg · 상품</small></span><span class="v up">+4.5% <small>29,080원</small></span></li>
+      <li><span class="k"><a href="%EB%8F%BC%EC%A7%80/">돼지</a> 앞다리 <small>100g</small></span><span class="v up">+3.9% <small>1,588원</small></span></li>
+      <li><span class="k"><a href="%EC%8B%9C%EA%B8%88%EC%B9%98/">시금치</a> <small>4kg · 상품</small></span><span class="v up">+3.6% <small>19,000원</small></span></li>
     </ul>
   </section>
   <section class="card">
     <h2>1주 전보다 많이 내린 품목 <small class="mut">도매</small></h2>
     <ul class="rows">
-      <li><span class="k">호박 <small>쥬키니</small> <small>10kg · 상품</small></span><span class="v down">-26.0% <small>28,360원</small></span></li>
-      <li><span class="k">딸기 <small>설향</small> <small>2kg · 상품</small></span><span class="v down">-17.0% <small>45,280원</small></span></li>
-      <li><span class="k">무 <small>가을</small> <small>20kg · 상품</small></span><span class="v down">-16.6% <small>11,025원</small></span></li>
-      <li><span class="k">멜론 <small>8kg · 상품</small></span><span class="v down">-14.1% <small>30,350원</small></span></li>
-      <li><span class="k">알배기배추 <small>8kg · 상품</small></span><span class="v down">-12.4% <small>17,440원</small></span></li>
+      <li><span class="k"><a href="%EB%94%B8%EA%B8%B0/">딸기</a> 설향 <small>2kg · 상품</small></span><span class="v down">-17.0% <small>45,280원</small></span></li>
+      <li><span class="k"><a href="%EB%AC%B4/">무</a> 가을 <small>20kg · 상품</small></span><span class="v down">-16.6% <small>11,025원</small></span></li>
+      <li><span class="k"><a href="%EB%A9%9C%EB%A1%A0/">멜론</a> <small>8kg · 상품</small></span><span class="v down">-14.1% <small>30,350원</small></span></li>
+      <li><span class="k"><a href="%EC%95%8C%EB%B0%B0%EA%B8%B0%EB%B0%B0%EC%B6%94/">알배기배추</a> <small>8kg · 상품</small></span><span class="v down">-12.4% <small>17,440원</small></span></li>
+      <li><span class="k"><a href="%EA%B9%BB%EC%9E%8E/">깻잎</a> <small>2kg · 상품</small></span><span class="v down">-11.4% <small>27,260원</small></span></li>
+      <li><span class="k"><a href="%ED%92%8B%EA%B3%A0%EC%B6%94/">풋고추</a> 풋고추(녹광 등) <small>10kg · 상품</small></span><span class="v down">-11.4% <small>50,100원</small></span></li>
+      <li><span class="k"><a href="%EB%B0%B0%EC%B6%94/">배추</a> 가을(10kg(그물망 3포기)) <small>10kg(그물망 3포기) · 상품</small></span><span class="v down">-11.1% <small>7,915원</small></span></li>
     </ul>
   </section>
-  <section class="card" id="w100">
-    <h2>식량작물 도매가격</h2>
+  <section class="card" id="c100">
+    <h2>식량작물</h2>
     <div class="tablewrap"><table>
       <thead><tr><th>품목</th><th>가격</th><th>1주 전</th><th>1년 전</th><th>평년</th></tr></thead>
       <tbody>
-        <tr><td class="pn">쌀<span>20kg · 상품</span></td><td class="em">59,520</td><td class="down">-0.2%</td><td class="down">-1.1%</td><td class="up">+10.1%</td></tr>
-        <tr><td class="pn">쌀<span>20kg · 중품</span></td><td class="em">54,800</td><td class="mut">0.0%</td><td class="up">+0.9%</td><td class="up">+13.8%</td></tr>
-        <tr><td class="pn">찹쌀 <small>일반계</small><span>40kg · 상품</span></td><td class="em">127,200</td><td class="down">-1.2%</td><td class="down">-16.4%</td><td class="down">-14.1%</td></tr>
-        <tr><td class="pn">찹쌀 <small>일반계</small><span>40kg · 중품</span></td><td class="em">117,000</td><td class="mut">0.0%</td><td class="down">-17.6%</td><td class="down">-9.5%</td></tr>
-        <tr><td class="pn">현미 <small>찰현미</small><span>20kg · 상품</span></td><td class="em">62,220</td><td class="mut">0.0%</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">보리쌀 <small>찰보리</small><span>20kg · 상품</span></td><td class="em">38,960</td><td class="down">-0.1%</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">콩 <small>흰 콩(국산)</small><span>40kg · 상품</span></td><td class="em">223,600</td><td class="mut">0.0%</td><td class="down">-2.7%</td><td class="down">-2.8%</td></tr>
-        <tr><td class="pn">콩 <small>흰 콩(국산)</small><span>40kg · 중품</span></td><td class="em">200,000</td><td class="mut">0.0%</td><td class="mut">0.0%</td><td class="down">-2.9%</td></tr>
-        <tr><td class="pn">콩 <small>흰 콩(수입)</small><span>35kg · 중품</span></td><td class="em">126,800</td><td class="down">-0.2%</td><td class="up">+3.8%</td><td class="up">+4.1%</td></tr>
-        <tr><td class="pn">팥 <small>붉은 팥(국산)</small><span>40kg · 상품</span></td><td class="em">602,000</td><td class="down">-4.2%</td><td class="down">-16.6%</td><td class="down">-16.7%</td></tr>
-        <tr><td class="pn">팥 <small>붉은 팥(수입)</small><span>40kg · 중품</span></td><td class="em">259,000</td><td class="mut">0.0%</td><td class="down">-0.8%</td><td class="down">-2.6%</td></tr>
-        <tr><td class="pn">녹두 <small>국산</small><span>40kg · 상품</span></td><td class="em">543,600</td><td class="mut">0.0%</td><td class="up">+1.6%</td><td class="down">-2.7%</td></tr>
-        <tr><td class="pn">녹두 <small>국산</small><span>40kg · 중품</span></td><td class="em">426,000</td><td class="mut">0.0%</td><td class="mut">0.0%</td><td class="down">-12.8%</td></tr>
-        <tr><td class="pn">녹두 <small>중국</small><span>40kg · 중품</span></td><td class="em">252,200</td><td class="mut">0.0%</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">녹두 <small>페루</small><span>40kg · 중품</span></td><td class="em">176,800</td><td class="mut">0.0%</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">메밀 <small>메밀(수입)</small><span>1kg · 중품</span></td><td class="em">3,025</td><td class="mut">0.0%</td><td class="down">-1.9%</td><td class="down">-7.3%</td></tr>
-        <tr><td class="pn">고구마 <small>밤</small><span>10kg · 상품</span></td><td class="em">34,120</td><td class="up">+1.4%</td><td class="up">+2.5%</td><td class="up">+0.3%</td></tr>
-        <tr><td class="pn">고구마 <small>밤</small><span>10kg · 중품</span></td><td class="em">27,760</td><td class="up">+1.5%</td><td class="up">+3.6%</td><td class="up">+5.8%</td></tr>
-        <tr><td class="pn">감자 <small>수미(노지)</small><span>20kg · 상품</span></td><td class="em">34,960</td><td class="up">+2.0%</td><td class="down">-28.0%</td><td class="down">-19.5%</td></tr>
-        <tr><td class="pn">감자 <small>수미(노지)</small><span>20kg · 중품</span></td><td class="em">27,600</td><td class="up">+2.1%</td><td class="down">-29.7%</td><td class="down">-18.0%</td></tr>
+        <tr><td class="pn"><a href="%EC%8C%80/">쌀</a><span>20kg · 상품</span></td><td class="em">59,520</td><td class="down">-0.2%</td><td class="down">-1.1%</td><td class="up">+10.1%</td></tr>
+        <tr><td class="pn"><a href="%EC%B0%B9%EC%8C%80/">찹쌀</a> <small>일반계</small><span>40kg · 상품</span></td><td class="em">127,200</td><td class="down">-1.2%</td><td class="down">-16.4%</td><td class="down">-14.1%</td></tr>
+        <tr><td class="pn"><a href="%ED%98%84%EB%AF%B8/">현미</a> <small>찰현미</small><span>20kg · 상품</span></td><td class="em">62,220</td><td class="mut">0.0%</td><td class="mut">-</td><td class="mut">-</td></tr>
+        <tr><td class="pn"><a href="%EB%B3%B4%EB%A6%AC%EC%8C%80/">보리쌀</a> <small>찰보리</small><span>20kg · 상품</span></td><td class="em">38,960</td><td class="down">-0.1%</td><td class="mut">-</td><td class="mut">-</td></tr>
+        <tr><td class="pn"><a href="%EC%BD%A9/">콩</a> <small>흰 콩(국산)</small><span>40kg · 상품</span></td><td class="em">223,600</td><td class="mut">0.0%</td><td class="down">-2.7%</td><td class="down">-2.8%</td></tr>
+        <tr><td class="pn"><a href="%ED%8C%A5/">팥</a> <small>붉은 팥(국산)</small><span>40kg · 상품</span></td><td class="em">602,000</td><td class="down">-4.2%</td><td class="down">-16.6%</td><td class="down">-16.7%</td></tr>
+        <tr><td class="pn"><a href="%EB%85%B9%EB%91%90/">녹두</a> <small>국산</small><span>40kg · 상품</span></td><td class="em">543,600</td><td class="mut">0.0%</td><td class="up">+1.6%</td><td class="down">-2.7%</td></tr>
+        <tr><td class="pn"><a href="%EB%A9%94%EB%B0%80/">메밀</a> <small>메밀(수입)</small><span>1kg · 중품</span></td><td class="em">3,025</td><td class="mut">0.0%</td><td class="down">-1.9%</td><td class="down">-7.3%</td></tr>
+        <tr><td class="pn"><a href="%EA%B3%A0%EA%B5%AC%EB%A7%88/">고구마</a> <small>밤</small><span>10kg · 상품</span></td><td class="em">34,120</td><td class="up">+1.4%</td><td class="up">+2.5%</td><td class="up">+0.3%</td></tr>
+        <tr><td class="pn"><a href="%EA%B0%90%EC%9E%90/">감자</a> <small>수미(노지)</small><span>20kg · 상품</span></td><td class="em">34,960</td><td class="up">+2.0%</td><td class="down">-28.0%</td><td class="down">-19.5%</td></tr>
+        <tr><td class="pn"><a href="%ED%98%BC%EC%8B%9D%EA%B3%A1/">혼식곡</a> <small>국산</small><span>1kg · 상품</span></td><td class="em">7,817</td><td class="down">-1.0%</td><td class="mut">-</td><td class="mut">-</td></tr>
       </tbody>
     </table></div>
   </section>
-  <section class="card" id="w200">
-    <h2>채소류 도매가격</h2>
+  <section class="card" id="c200">
+    <h2>채소류</h2>
     <div class="tablewrap"><table>
       <thead><tr><th>품목</th><th>가격</th><th>1주 전</th><th>1년 전</th><th>평년</th></tr></thead>
       <tbody>
-        <tr><td class="pn">배추 <small>가을(10kg(그물망 3포기))</small><span>10kg(그물망 3포기) · 상품</span></td><td class="em">7,915</td><td class="down">-11.1%</td><td class="down">-46.6%</td><td class="down">-38.7%</td></tr>
-        <tr><td class="pn">배추 <small>가을(10kg(그물망 3포기))</small><span>10kg(그물망 3포기) · 중품</span></td><td class="em">5,965</td><td class="down">-14.2%</td><td class="down">-50.5%</td><td class="down">-41.4%</td></tr>
-        <tr><td class="pn">배추 <small>월동(10kg(그물망 3포기))</small><span>10kg(그물망 3포기) · 상품</span></td><td class="em">8,285</td><td class="mut">-</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">배추 <small>월동(10kg(그물망 3포기))</small><span>10kg(그물망 3포기) · 중품</span></td><td class="em">6,435</td><td class="mut">-</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">양배추<span>8kg · 상품</span></td><td class="em">6,966</td><td class="down">-4.3%</td><td class="down">-38.6%</td><td class="down">-41.9%</td></tr>
-        <tr><td class="pn">양배추<span>8kg · 중품</span></td><td class="em">5,158</td><td class="down">-2.4%</td><td class="down">-30.3%</td><td class="down">-38.9%</td></tr>
-        <tr><td class="pn">시금치<span>4kg · 상품</span></td><td class="em">19,000</td><td class="up">+3.6%</td><td class="up">+6.1%</td><td class="up">+25.8%</td></tr>
-        <tr><td class="pn">시금치<span>4kg · 중품</span></td><td class="em">14,400</td><td class="up">+5.5%</td><td class="up">+21.0%</td><td class="up">+39.3%</td></tr>
-        <tr><td class="pn">상추 <small>적</small><span>4kg · 상품</span></td><td class="em">25,720</td><td class="down">-8.7%</td><td class="up">+40.1%</td><td class="up">+61.0%</td></tr>
-        <tr><td class="pn">상추 <small>적</small><span>4kg · 중품</span></td><td class="em">20,875</td><td class="down">-2.8%</td><td class="up">+61.6%</td><td class="up">+82.5%</td></tr>
-        <tr><td class="pn">상추 <small>청</small><span>4kg · 상품</span></td><td class="em">22,125</td><td class="down">-0.8%</td><td class="up">+32.3%</td><td class="up">+57.6%</td></tr>
-        <tr><td class="pn">상추 <small>청</small><span>4kg · 중품</span></td><td class="em">17,200</td><td class="up">+4.2%</td><td class="up">+43.9%</td><td class="up">+66.6%</td></tr>
-        <tr><td class="pn">얼갈이배추<span>4kg · 상품</span></td><td class="em">10,246</td><td class="down">-2.5%</td><td class="up">+58.9%</td><td class="up">+69.2%</td></tr>
-        <tr><td class="pn">얼갈이배추<span>4kg · 중품</span></td><td class="em">7,498</td><td class="down">-1.7%</td><td class="up">+59.1%</td><td class="up">+75.1%</td></tr>
-        <tr><td class="pn">수박<span>1개 · 상품</span></td><td class="em">15,620</td><td class="up">+3.0%</td><td class="down">-19.4%</td><td class="down">-26.7%</td></tr>
-        <tr><td class="pn">수박<span>1개 · 중품</span></td><td class="em">12,325</td><td class="up">+5.5%</td><td class="down">-18.9%</td><td class="down">-26.5%</td></tr>
-        <tr><td class="pn">오이 <small>가시계통</small><span>10kg · 상품</span></td><td class="em">44,150</td><td class="up">+16.8%</td><td class="up">+80.2%</td><td class="up">+21.8%</td></tr>
-        <tr><td class="pn">오이 <small>가시계통</small><span>10kg · 중품</span></td><td class="em">34,800</td><td class="up">+16.0%</td><td class="up">+117.5%</td><td class="up">+21.0%</td></tr>
-        <tr><td class="pn">오이 <small>다다기계통</small><span>50개 · 상품</span></td><td class="em">49,200</td><td class="up">+23.1%</td><td class="up">+26.8%</td><td class="up">+10.6%</td></tr>
-        <tr><td class="pn">오이 <small>다다기계통</small><span>50개 · 중품</span></td><td class="em">36,540</td><td class="up">+25.2%</td><td class="up">+32.3%</td><td class="up">+13.6%</td></tr>
-        <tr><td class="pn">오이 <small>취청</small><span>50개 · 상품</span></td><td class="em">50,200</td><td class="up">+4.0%</td><td class="up">+9.0%</td><td class="up">+1.3%</td></tr>
-        <tr><td class="pn">오이 <small>취청</small><span>50개 · 중품</span></td><td class="em">36,533</td><td class="up">+1.9%</td><td class="up">+11.5%</td><td class="up">+3.9%</td></tr>
-        <tr><td class="pn">호박 <small>애호박</small><span>20개 · 상품</span></td><td class="em">25,720</td><td class="down">-3.2%</td><td class="up">+19.4%</td><td class="up">+10.4%</td></tr>
-        <tr><td class="pn">호박 <small>애호박</small><span>20개 · 중품</span></td><td class="em">18,880</td><td class="up">+4.5%</td><td class="up">+12.8%</td><td class="up">+4.0%</td></tr>
-        <tr><td class="pn">호박 <small>쥬키니</small><span>10kg · 상품</span></td><td class="em">28,360</td><td class="down">-26.0%</td><td class="up">+24.6%</td><td class="up">+43.0%</td></tr>
-        <tr><td class="pn">호박 <small>쥬키니</small><span>10kg · 중품</span></td><td class="em">21,140</td><td class="down">-29.3%</td><td class="up">+32.6%</td><td class="up">+46.5%</td></tr>
-        <tr><td class="pn">토마토<span>5kg · 상품</span></td><td class="em">15,840</td><td class="down">-5.7%</td><td class="down">-20.9%</td><td class="down">-35.8%</td></tr>
-        <tr><td class="pn">토마토<span>5kg · 중품</span></td><td class="em">12,600</td><td class="down">-6.3%</td><td class="down">-26.2%</td><td class="down">-41.7%</td></tr>
-        <tr><td class="pn">딸기 <small>설향</small><span>2kg · 상품</span></td><td class="em">45,280</td><td class="down">-17.0%</td><td class="up">+10.2%</td><td class="up">+10.2%</td></tr>
-        <tr><td class="pn">딸기 <small>설향</small><span>2kg · 중품</span></td><td class="em">39,120</td><td class="down">-15.8%</td><td class="up">+17.8%</td><td class="up">+17.8%</td></tr>
-        <tr><td class="pn">무 <small>가을</small><span>20kg · 상품</span></td><td class="em">11,025</td><td class="down">-16.6%</td><td class="down">-29.8%</td><td class="down">-57.5%</td></tr>
-        <tr><td class="pn">무 <small>가을</small><span>20kg · 중품</span></td><td class="em">8,030</td><td class="down">-19.3%</td><td class="down">-30.9%</td><td class="down">-62.2%</td></tr>
-        <tr><td class="pn">무 <small>월동</small><span>20kg · 상품</span></td><td class="em">13,080</td><td class="mut">-</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">무 <small>월동</small><span>20kg · 중품</span></td><td class="em">10,338</td><td class="mut">-</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">당근 <small>무세척(국산)</small><span>20kg · 상품</span></td><td class="em">46,240</td><td class="down">-5.1%</td><td class="up">+79.4%</td><td class="down">-20.2%</td></tr>
-        <tr><td class="pn">당근 <small>무세척(국산)</small><span>20kg · 중품</span></td><td class="em">40,840</td><td class="down">-2.6%</td><td class="up">+94.1%</td><td class="down">-12.9%</td></tr>
-        <tr><td class="pn">당근 <small>세척(수입)</small><span>10kg · 중품</span></td><td class="em">8,298</td><td class="up">+0.4%</td><td class="down">-9.5%</td><td class="down">-13.4%</td></tr>
-        <tr><td class="pn">열무<span>4kg · 상품</span></td><td class="em">12,475</td><td class="up">+12.8%</td><td class="up">+10.4%</td><td class="up">+36.3%</td></tr>
-        <tr><td class="pn">열무<span>4kg · 중품</span></td><td class="em">8,740</td><td class="up">+3.9%</td><td class="up">+20.0%</td><td class="up">+46.0%</td></tr>
-        <tr><td class="pn">건고추 <small>화건</small><span>30kg · 상품</span></td><td class="em">678,200</td><td class="up">+0.7%</td><td class="up">+2.7%</td><td class="up">+4.2%</td></tr>
-        <tr><td class="pn">건고추 <small>화건</small><span>30kg · 중품</span></td><td class="em">643,667</td><td class="mut">0.0%</td><td class="up">+7.7%</td><td class="up">+8.7%</td></tr>
-        <tr><td class="pn">풋고추 <small>풋고추(녹광 등)</small><span>10kg · 상품</span></td><td class="em">50,100</td><td class="down">-11.4%</td><td class="down">-10.9%</td><td class="down">-2.3%</td></tr>
-        <tr><td class="pn">풋고추 <small>풋고추(녹광 등)</small><span>10kg · 중품</span></td><td class="em">25,833</td><td class="down">-17.8%</td><td class="up">+2.5%</td><td class="down">-3.1%</td></tr>
-        <tr><td class="pn">풋고추 <small>꽈리고추</small><span>4kg · 상품</span></td><td class="em">23,940</td><td class="down">-5.5%</td><td class="down">-1.3%</td><td class="up">+6.5%</td></tr>
-        <tr><td class="pn">풋고추 <small>꽈리고추</small><span>4kg · 중품</span></td><td class="em">16,360</td><td class="down">-10.3%</td><td class="up">+9.4%</td><td class="up">+12.0%</td></tr>
-        <tr><td class="pn">풋고추 <small>청양고추</small><span>10kg · 상품</span></td><td class="em">59,580</td><td class="up">+4.5%</td><td class="up">+17.6%</td><td class="up">+19.1%</td></tr>
-        <tr><td class="pn">풋고추 <small>청양고추</small><span>10kg · 중품</span></td><td class="em">48,220</td><td class="up">+7.0%</td><td class="up">+13.2%</td><td class="up">+19.3%</td></tr>
-        <tr><td class="pn">풋고추 <small>오이맛고추</small><span>10kg · 상품</span></td><td class="em">43,880</td><td class="down">-9.5%</td><td class="up">+6.8%</td><td class="up">+2.4%</td></tr>
-        <tr><td class="pn">풋고추 <small>오이맛고추</small><span>10kg · 중품</span></td><td class="em">28,700</td><td class="down">-16.7%</td><td class="up">+5.1%</td><td class="up">+1.0%</td></tr>
-        <tr><td class="pn">붉은고추<span>10kg · 상품</span></td><td class="em">66,020</td><td class="down">-7.4%</td><td class="down">-65.7%</td><td class="down">-61.0%</td></tr>
-        <tr><td class="pn">붉은고추<span>10kg · 중품</span></td><td class="em">41,420</td><td class="down">-1.9%</td><td class="down">-63.3%</td><td class="down">-56.1%</td></tr>
-        <tr><td class="pn">피마늘 <small>한지</small><span>10kg · 상품</span></td><td class="em">126,000</td><td class="mut">0.0%</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">피마늘 <small>한지</small><span>10kg · 중품</span></td><td class="em">80,000</td><td class="mut">0.0%</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">피마늘 <small>난지(대서)</small><span>10kg · 상품</span></td><td class="em">59,620</td><td class="up">+2.3%</td><td class="up">+14.8%</td><td class="up">+14.8%</td></tr>
-        <tr><td class="pn">피마늘 <small>난지(대서)</small><span>10kg · 중품</span></td><td class="em">44,000</td><td class="mut">0.0%</td><td class="up">+9.6%</td><td class="up">+9.6%</td></tr>
-        <tr><td class="pn">양파<span>15kg · 상품</span></td><td class="em">21,580</td><td class="up">+1.8%</td><td class="up">+20.6%</td><td class="up">+13.6%</td></tr>
-        <tr><td class="pn">양파<span>15kg · 중품</span></td><td class="em">17,740</td><td class="up">+4.5%</td><td class="up">+19.7%</td><td class="up">+12.2%</td></tr>
-        <tr><td class="pn">파 <small>대파</small><span>1kg · 상품</span></td><td class="em">2,066</td><td class="down">-4.3%</td><td class="down">-18.5%</td><td class="down">-25.4%</td></tr>
-        <tr><td class="pn">파 <small>대파</small><span>1kg · 중품</span></td><td class="em">1,614</td><td class="down">-9.0%</td><td class="down">-19.8%</td><td class="down">-28.5%</td></tr>
-        <tr><td class="pn">파 <small>쪽파</small><span>1kg · 상품</span></td><td class="em">4,614</td><td class="down">-1.3%</td><td class="down">-43.7%</td><td class="down">-48.7%</td></tr>
-        <tr><td class="pn">파 <small>쪽파</small><span>1kg · 중품</span></td><td class="em">3,222</td><td class="down">-0.2%</td><td class="down">-41.3%</td><td class="down">-51.0%</td></tr>
-        <tr><td class="pn">생강 <small>국산</small><span>10kg · 상품</span></td><td class="em">68,100</td><td class="up">+1.6%</td><td class="up">+12.4%</td><td class="up">+12.4%</td></tr>
-        <tr><td class="pn">생강 <small>국산</small><span>10kg · 중품</span></td><td class="em">56,075</td><td class="up">+3.7%</td><td class="up">+18.4%</td><td class="up">+15.7%</td></tr>
-        <tr><td class="pn">생강 <small>수입</small><span>10kg · 중품</span></td><td class="em">75,867</td><td class="down">-2.1%</td><td class="down">-9.9%</td><td class="down">-25.5%</td></tr>
-        <tr><td class="pn">가지<span>5kg · 상품</span></td><td class="em">19,780</td><td class="down">-3.2%</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">가지<span>5kg · 중품</span></td><td class="em">13,938</td><td class="down">-6.2%</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">미나리<span>8kg · 상품</span></td><td class="em">75,860</td><td class="up">+2.2%</td><td class="down">-2.8%</td><td class="down">-10.6%</td></tr>
-        <tr><td class="pn">미나리<span>8kg · 중품</span></td><td class="em">53,900</td><td class="up">+0.6%</td><td class="down">-7.7%</td><td class="down">-15.4%</td></tr>
-        <tr><td class="pn">깻잎<span>2kg · 상품</span></td><td class="em">27,260</td><td class="down">-11.4%</td><td class="up">+22.8%</td><td class="up">+18.5%</td></tr>
-        <tr><td class="pn">깻잎<span>2kg · 중품</span></td><td class="em">20,600</td><td class="down">-6.8%</td><td class="up">+21.5%</td><td class="up">+14.9%</td></tr>
-        <tr><td class="pn">부추<span>4kg · 상품</span></td><td class="em">25,000</td><td class="up">+23.6%</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">피망 <small>청</small><span>10kg · 상품</span></td><td class="em">69,220</td><td class="up">+3.5%</td><td class="up">+119.1%</td><td class="up">+74.8%</td></tr>
-        <tr><td class="pn">피망 <small>청</small><span>10kg · 중품</span></td><td class="em">47,440</td><td class="up">+11.0%</td><td class="up">+122.7%</td><td class="up">+71.8%</td></tr>
-        <tr><td class="pn">파프리카<span>5kg · 상품</span></td><td class="em">22,200</td><td class="down">-3.9%</td><td class="down">-18.8%</td><td class="down">-18.7%</td></tr>
-        <tr><td class="pn">파프리카<span>5kg · 중품</span></td><td class="em">16,380</td><td class="down">-0.6%</td><td class="down">-14.3%</td><td class="down">-15.0%</td></tr>
-        <tr><td class="pn">멜론<span>8kg · 상품</span></td><td class="em">30,350</td><td class="down">-14.1%</td><td class="down">-0.8%</td><td class="down">-20.8%</td></tr>
-        <tr><td class="pn">멜론<span>8kg · 중품</span></td><td class="em">25,000</td><td class="down">-10.7%</td><td class="up">+4.1%</td><td class="down">-20.6%</td></tr>
-        <tr><td class="pn">깐마늘(국산) <small>깐마늘(대서)</small><span>20kg · 상품</span></td><td class="em">183,600</td><td class="up">+0.5%</td><td class="up">+13.2%</td><td class="up">+21.8%</td></tr>
-        <tr><td class="pn">깐마늘(국산) <small>깐마늘(대서)</small><span>20kg · 중품</span></td><td class="em">158,000</td><td class="up">+0.5%</td><td class="up">+9.6%</td><td class="up">+18.1%</td></tr>
-        <tr><td class="pn">깐마늘(국산) <small>깐마늘(남도)</small><span>20kg · 상품</span></td><td class="em">173,000</td><td class="mut">0.0%</td><td class="up">+7.8%</td><td class="up">+10.7%</td></tr>
-        <tr><td class="pn">깐마늘(국산) <small>깐마늘(남도)</small><span>20kg · 중품</span></td><td class="em">155,000</td><td class="mut">0.0%</td><td class="up">+11.5%</td><td class="up">+16.5%</td></tr>
-        <tr><td class="pn">알배기배추<span>8kg · 상품</span></td><td class="em">17,440</td><td class="down">-12.4%</td><td class="down">-19.9%</td><td class="down">-17.4%</td></tr>
-        <tr><td class="pn">알배기배추<span>8kg · 중품</span></td><td class="em">12,044</td><td class="down">-12.1%</td><td class="down">-15.8%</td><td class="down">-15.4%</td></tr>
-        <tr><td class="pn">브로콜리 <small>브로콜리(국산)</small><span>8kg · 상품</span></td><td class="em">29,080</td><td class="up">+4.5%</td><td class="down">-23.6%</td><td class="down">-18.9%</td></tr>
-        <tr><td class="pn">브로콜리 <small>브로콜리(국산)</small><span>8kg · 중품</span></td><td class="em">20,520</td><td class="up">+0.5%</td><td class="down">-28.9%</td><td class="down">-24.0%</td></tr>
-        <tr><td class="pn">방울토마토 <small>대추방울토마토</small><span>3kg · 상품</span></td><td class="em">14,580</td><td class="down">-5.8%</td><td class="down">-28.5%</td><td class="down">-34.0%</td></tr>
-        <tr><td class="pn">방울토마토 <small>대추방울토마토</small><span>3kg · 중품</span></td><td class="em">11,240</td><td class="down">-5.7%</td><td class="down">-36.5%</td><td class="down">-41.9%</td></tr>
+        <tr><td class="pn"><a href="%EB%B0%B0%EC%B6%94/">배추</a> <small>가을(10kg(그물망 3포기))</small><span>10kg(그물망 3포기) · 상품</span></td><td class="em">7,915</td><td class="down">-11.1%</td><td class="down">-46.6%</td><td class="down">-38.7%</td></tr>
+        <tr><td class="pn"><a href="%EC%96%91%EB%B0%B0%EC%B6%94/">양배추</a><span>8kg · 상품</span></td><td class="em">6,966</td><td class="down">-4.3%</td><td class="down">-38.6%</td><td class="down">-41.9%</td></tr>
+        <tr><td class="pn"><a href="%EC%8B%9C%EA%B8%88%EC%B9%98/">시금치</a><span>4kg · 상품</span></td><td class="em">19,000</td><td class="up">+3.6%</td><td class="up">+6.1%</td><td class="up">+25.8%</td></tr>
+        <tr><td class="pn"><a href="%EC%83%81%EC%B6%94/">상추</a> <small>적</small><span>4kg · 상품</span></td><td class="em">25,720</td><td class="down">-8.7%</td><td class="up">+40.1%</td><td class="up">+61.0%</td></tr>
+        <tr><td class="pn"><a href="%EC%96%BC%EA%B0%88%EC%9D%B4%EB%B0%B0%EC%B6%94/">얼갈이배추</a><span>4kg · 상품</span></td><td class="em">10,246</td><td class="down">-2.5%</td><td class="up">+58.9%</td><td class="up">+69.2%</td></tr>
+        <tr><td class="pn"><a href="%EC%88%98%EB%B0%95/">수박</a><span>1개 · 상품</span></td><td class="em">15,620</td><td class="up">+3.0%</td><td class="down">-19.4%</td><td class="down">-26.7%</td></tr>
+        <tr><td class="pn"><a href="%EC%98%A4%EC%9D%B4/">오이</a> <small>가시계통</small><span>10kg · 상품</span></td><td class="em">44,150</td><td class="up">+16.8%</td><td class="up">+80.2%</td><td class="up">+21.8%</td></tr>
+        <tr><td class="pn"><a href="%ED%98%B8%EB%B0%95/">호박</a> <small>애호박</small><span>20개 · 상품</span></td><td class="em">25,720</td><td class="down">-3.2%</td><td class="up">+19.4%</td><td class="up">+10.4%</td></tr>
+        <tr><td class="pn"><a href="%ED%86%A0%EB%A7%88%ED%86%A0/">토마토</a><span>5kg · 상품</span></td><td class="em">15,840</td><td class="down">-5.7%</td><td class="down">-20.9%</td><td class="down">-35.8%</td></tr>
+        <tr><td class="pn"><a href="%EB%94%B8%EA%B8%B0/">딸기</a> <small>설향</small><span>2kg · 상품</span></td><td class="em">45,280</td><td class="down">-17.0%</td><td class="up">+10.2%</td><td class="up">+10.2%</td></tr>
+        <tr><td class="pn"><a href="%EB%AC%B4/">무</a> <small>가을</small><span>20kg · 상품</span></td><td class="em">11,025</td><td class="down">-16.6%</td><td class="down">-29.8%</td><td class="down">-57.5%</td></tr>
+        <tr><td class="pn"><a href="%EB%8B%B9%EA%B7%BC/">당근</a> <small>무세척(국산)</small><span>20kg · 상품</span></td><td class="em">46,240</td><td class="down">-5.1%</td><td class="up">+79.4%</td><td class="down">-20.2%</td></tr>
+        <tr><td class="pn"><a href="%EC%97%B4%EB%AC%B4/">열무</a><span>4kg · 상품</span></td><td class="em">12,475</td><td class="up">+12.8%</td><td class="up">+10.4%</td><td class="up">+36.3%</td></tr>
+        <tr><td class="pn"><a href="%EA%B1%B4%EA%B3%A0%EC%B6%94/">건고추</a> <small>화건</small><span>30kg · 상품</span></td><td class="em">678,200</td><td class="up">+0.7%</td><td class="up">+2.7%</td><td class="up">+4.2%</td></tr>
+        <tr><td class="pn"><a href="%ED%92%8B%EA%B3%A0%EC%B6%94/">풋고추</a> <small>풋고추(녹광 등)</small><span>10kg · 상품</span></td><td class="em">50,100</td><td class="down">-11.4%</td><td class="down">-10.9%</td><td class="down">-2.3%</td></tr>
+        <tr><td class="pn"><a href="%EB%B6%89%EC%9D%80%EA%B3%A0%EC%B6%94/">붉은고추</a><span>10kg · 상품</span></td><td class="em">66,020</td><td class="down">-7.4%</td><td class="down">-65.7%</td><td class="down">-61.0%</td></tr>
+        <tr><td class="pn"><a href="%ED%94%BC%EB%A7%88%EB%8A%98/">피마늘</a> <small>한지</small><span>10kg · 상품</span></td><td class="em">126,000</td><td class="mut">0.0%</td><td class="mut">-</td><td class="mut">-</td></tr>
+        <tr><td class="pn"><a href="%EC%96%91%ED%8C%8C/">양파</a><span>15kg · 상품</span></td><td class="em">21,580</td><td class="up">+1.8%</td><td class="up">+20.6%</td><td class="up">+13.6%</td></tr>
+        <tr><td class="pn"><a href="%ED%8C%8C/">파</a> <small>대파</small><span>1kg · 상품</span></td><td class="em">2,066</td><td class="down">-4.3%</td><td class="down">-18.5%</td><td class="down">-25.4%</td></tr>
+        <tr><td class="pn"><a href="%EC%83%9D%EA%B0%95/">생강</a> <small>국산</small><span>10kg · 상품</span></td><td class="em">68,100</td><td class="up">+1.6%</td><td class="up">+12.4%</td><td class="up">+12.4%</td></tr>
+        <tr><td class="pn"><a href="%EA%B0%80%EC%A7%80/">가지</a><span>5kg · 상품</span></td><td class="em">19,780</td><td class="down">-3.2%</td><td class="mut">-</td><td class="mut">-</td></tr>
+        <tr><td class="pn"><a href="%EB%AF%B8%EB%82%98%EB%A6%AC/">미나리</a><span>8kg · 상품</span></td><td class="em">75,860</td><td class="up">+2.2%</td><td class="down">-2.8%</td><td class="down">-10.6%</td></tr>
+        <tr><td class="pn"><a href="%EA%B9%BB%EC%9E%8E/">깻잎</a><span>2kg · 상품</span></td><td class="em">27,260</td><td class="down">-11.4%</td><td class="up">+22.8%</td><td class="up">+18.5%</td></tr>
+        <tr><td class="pn"><a href="%EB%B6%80%EC%B6%94/">부추</a><span>4kg · 상품</span></td><td class="em">25,000</td><td class="up">+23.6%</td><td class="mut">-</td><td class="mut">-</td></tr>
+        <tr><td class="pn"><a href="%ED%94%BC%EB%A7%9D/">피망</a> <small>청</small><span>10kg · 상품</span></td><td class="em">69,220</td><td class="up">+3.5%</td><td class="up">+119.1%</td><td class="up">+74.8%</td></tr>
+        <tr><td class="pn"><a href="%ED%8C%8C%ED%94%84%EB%A6%AC%EC%B9%B4/">파프리카</a><span>5kg · 상품</span></td><td class="em">22,200</td><td class="down">-3.9%</td><td class="down">-18.8%</td><td class="down">-18.7%</td></tr>
+        <tr><td class="pn"><a href="%EB%A9%9C%EB%A1%A0/">멜론</a><span>8kg · 상품</span></td><td class="em">30,350</td><td class="down">-14.1%</td><td class="down">-0.8%</td><td class="down">-20.8%</td></tr>
+        <tr><td class="pn"><a href="%EA%B9%90%EB%A7%88%EB%8A%98(%EA%B5%AD%EC%82%B0)/">깐마늘(국산)</a> <small>깐마늘(대서)</small><span>20kg · 상품</span></td><td class="em">183,600</td><td class="up">+0.5%</td><td class="up">+13.2%</td><td class="up">+21.8%</td></tr>
+        <tr><td class="pn"><a href="%EC%95%8C%EB%B0%B0%EA%B8%B0%EB%B0%B0%EC%B6%94/">알배기배추</a><span>8kg · 상품</span></td><td class="em">17,440</td><td class="down">-12.4%</td><td class="down">-19.9%</td><td class="down">-17.4%</td></tr>
+        <tr><td class="pn"><a href="%EB%B8%8C%EB%A1%9C%EC%BD%9C%EB%A6%AC/">브로콜리</a> <small>브로콜리(국산)</small><span>8kg · 상품</span></td><td class="em">29,080</td><td class="up">+4.5%</td><td class="down">-23.6%</td><td class="down">-18.9%</td></tr>
+        <tr><td class="pn"><a href="%EB%B0%A9%EC%9A%B8%ED%86%A0%EB%A7%88%ED%86%A0/">방울토마토</a> <small>대추방울토마토</small><span>3kg · 상품</span></td><td class="em">14,580</td><td class="down">-5.8%</td><td class="down">-28.5%</td><td class="down">-34.0%</td></tr>
+        <tr><td class="pn"><a href="%EA%B0%93/">갓</a><span>1kg · 상품</span></td><td class="em">3,889</td><td class="up">+1.9%</td><td class="down">-48.6%</td><td class="down">-34.5%</td></tr>
+        <tr><td class="pn"><a href="%EA%B3%A0%EC%B6%A7%EA%B0%80%EB%A3%A8/">고춧가루</a> <small>국산</small><span>1kg · 상품</span></td><td class="em">30,668</td><td class="up">+0.2%</td><td class="up">+8.3%</td><td class="up">+6.6%</td></tr>
       </tbody>
     </table></div>
   </section>
-  <section class="card" id="w300">
-    <h2>특용작물 도매가격</h2>
+  <section class="card" id="c300">
+    <h2>특용작물</h2>
     <div class="tablewrap"><table>
       <thead><tr><th>품목</th><th>가격</th><th>1주 전</th><th>1년 전</th><th>평년</th></tr></thead>
       <tbody>
-        <tr><td class="pn">참깨 <small>백색(국산)</small><span>30kg · 상품</span></td><td class="em">666,400</td><td class="down">-3.2%</td><td class="down">-15.7%</td><td class="down">-15.4%</td></tr>
-        <tr><td class="pn">참깨 <small>백색(국산)</small><span>30kg · 중품</span></td><td class="em">613,000</td><td class="down">-2.6%</td><td class="down">-15.4%</td><td class="down">-15.4%</td></tr>
-        <tr><td class="pn">참깨 <small>중국</small><span>30kg · 중품</span></td><td class="em">210,600</td><td class="down">-0.2%</td><td class="down">-4.9%</td><td class="down">-1.4%</td></tr>
-        <tr><td class="pn">참깨 <small>인도</small><span>30kg · 중품</span></td><td class="em">158,750</td><td class="up">+0.3%</td><td class="up">+5.8%</td><td class="up">+0.6%</td></tr>
-        <tr><td class="pn">들깨 <small>국산</small><span>22.5kg · 상품</span></td><td class="em">339,400</td><td class="down">-2.5%</td><td class="down">-5.1%</td><td class="up">+3.4%</td></tr>
-        <tr><td class="pn">들깨 <small>국산</small><span>22.5kg · 중품</span></td><td class="em">315,000</td><td class="mut">0.0%</td><td class="up">+16.7%</td><td class="up">+7.0%</td></tr>
-        <tr><td class="pn">들깨 <small>수입</small><span>45kg · 중품</span></td><td class="em">277,800</td><td class="down">-2.1%</td><td class="up">+4.0%</td><td class="up">+1.1%</td></tr>
-        <tr><td class="pn">땅콩 <small>국산</small><span>30kg · 상품</span></td><td class="em">493,000</td><td class="mut">0.0%</td><td class="down">-11.2%</td><td class="down">-11.5%</td></tr>
-        <tr><td class="pn">느타리버섯<span>2kg · 상품</span></td><td class="em">19,100</td><td class="up">+5.2%</td><td class="up">+15.8%</td><td class="up">+13.1%</td></tr>
-        <tr><td class="pn">느타리버섯<span>2kg · 중품</span></td><td class="em">11,213</td><td class="up">+3.0%</td><td class="up">+17.8%</td><td class="up">+4.3%</td></tr>
-        <tr><td class="pn">느타리버섯 <small>애느타리버섯</small><span>2kg · 상품</span></td><td class="em">7,564</td><td class="down">-1.5%</td><td class="up">+8.0%</td><td class="up">+2.1%</td></tr>
-        <tr><td class="pn">느타리버섯 <small>애느타리버섯</small><span>2kg · 중품</span></td><td class="em">5,636</td><td class="down">-3.9%</td><td class="down">-2.8%</td><td class="down">-3.6%</td></tr>
-        <tr><td class="pn">팽이버섯<span>5kg · 상품</span></td><td class="em">9,306</td><td class="up">+2.2%</td><td class="down">-6.9%</td><td class="down">-14.8%</td></tr>
-        <tr><td class="pn">팽이버섯<span>5kg · 중품</span></td><td class="em">7,316</td><td class="down">-2.2%</td><td class="down">-12.9%</td><td class="down">-19.6%</td></tr>
-        <tr><td class="pn">새송이버섯<span>2kg · 상품</span></td><td class="em">8,648</td><td class="down">-0.2%</td><td class="down">-2.1%</td><td class="down">-0.7%</td></tr>
-        <tr><td class="pn">새송이버섯<span>2kg · 중품</span></td><td class="em">7,082</td><td class="up">+1.4%</td><td class="down">-3.2%</td><td class="up">+0.6%</td></tr>
+        <tr><td class="pn"><a href="%EC%B0%B8%EA%B9%A8/">참깨</a> <small>백색(국산)</small><span>30kg · 상품</span></td><td class="em">666,400</td><td class="down">-3.2%</td><td class="down">-15.7%</td><td class="down">-15.4%</td></tr>
+        <tr><td class="pn"><a href="%EB%93%A4%EA%B9%A8/">들깨</a> <small>국산</small><span>22.5kg · 상품</span></td><td class="em">339,400</td><td class="down">-2.5%</td><td class="down">-5.1%</td><td class="up">+3.4%</td></tr>
+        <tr><td class="pn"><a href="%EB%95%85%EC%BD%A9/">땅콩</a> <small>국산</small><span>30kg · 상품</span></td><td class="em">493,000</td><td class="mut">0.0%</td><td class="down">-11.2%</td><td class="down">-11.5%</td></tr>
+        <tr><td class="pn"><a href="%EB%8A%90%ED%83%80%EB%A6%AC%EB%B2%84%EC%84%AF/">느타리버섯</a><span>2kg · 상품</span></td><td class="em">19,100</td><td class="up">+5.2%</td><td class="up">+15.8%</td><td class="up">+13.1%</td></tr>
+        <tr><td class="pn"><a href="%ED%8C%BD%EC%9D%B4%EB%B2%84%EC%84%AF/">팽이버섯</a><span>5kg · 상품</span></td><td class="em">9,306</td><td class="up">+2.2%</td><td class="down">-6.9%</td><td class="down">-14.8%</td></tr>
+        <tr><td class="pn"><a href="%EC%83%88%EC%86%A1%EC%9D%B4%EB%B2%84%EC%84%AF/">새송이버섯</a><span>2kg · 상품</span></td><td class="em">8,648</td><td class="down">-0.2%</td><td class="down">-2.1%</td><td class="down">-0.7%</td></tr>
+        <tr><td class="pn"><a href="%ED%98%B8%EB%91%90/">호두</a> <small>수입</small><span>100g · 중품</span></td><td class="em">2,105</td><td class="up">+10.6%</td><td class="down">-7.1%</td><td class="up">+4.5%</td></tr>
+        <tr><td class="pn"><a href="%EC%95%84%EB%AA%AC%EB%93%9C/">아몬드</a> <small>수입</small><span>100g · 중품</span></td><td class="em">2,059</td><td class="down">-4.0%</td><td class="up">+5.0%</td><td class="up">+16.4%</td></tr>
       </tbody>
     </table></div>
   </section>
-  <section class="card" id="w400">
-    <h2>과일류 도매가격</h2>
+  <section class="card" id="c400">
+    <h2>과일류</h2>
     <div class="tablewrap"><table>
       <thead><tr><th>품목</th><th>가격</th><th>1주 전</th><th>1년 전</th><th>평년</th></tr></thead>
       <tbody>
-        <tr><td class="pn">사과 <small>후지</small><span>10kg · 상품</span></td><td class="em">56,440</td><td class="up">+1.5%</td><td class="down">-40.2%</td><td class="down">-31.8%</td></tr>
-        <tr><td class="pn">사과 <small>후지</small><span>10kg · 중품</span></td><td class="em">47,020</td><td class="up">+2.2%</td><td class="down">-38.7%</td><td class="down">-32.9%</td></tr>
-        <tr><td class="pn">배 <small>신고</small><span>15kg · 상품</span></td><td class="em">65,180</td><td class="up">+0.6%</td><td class="down">-4.4%</td><td class="down">-14.8%</td></tr>
-        <tr><td class="pn">배 <small>신고</small><span>15kg · 중품</span></td><td class="em">51,140</td><td class="up">+3.9%</td><td class="up">+7.4%</td><td class="down">-15.7%</td></tr>
-        <tr><td class="pn">포도 <small>샤인머스켓</small><span>2kg · L과</span></td><td class="em">9,872</td><td class="up">+2.7%</td><td class="up">+12.6%</td><td class="down">-9.6%</td></tr>
-        <tr><td class="pn">포도 <small>샤인머스켓</small><span>2kg · M과</span></td><td class="em">7,648</td><td class="up">+3.1%</td><td class="up">+6.3%</td><td class="down">-12.2%</td></tr>
-        <tr><td class="pn">감귤 <small>노지</small><span>5kg · S과</span></td><td class="em">19,680</td><td class="down">-0.4%</td><td class="down">-10.8%</td><td class="down">-6.0%</td></tr>
-        <tr><td class="pn">감귤 <small>노지</small><span>5kg · M과</span></td><td class="em">15,900</td><td class="down">-3.9%</td><td class="down">-12.2%</td><td class="down">-9.3%</td></tr>
-        <tr><td class="pn">단감 <small>부유</small><span>10kg · 상품</span></td><td class="em">35,120</td><td class="up">+2.8%</td><td class="up">+1.4%</td><td class="up">+0.8%</td></tr>
-        <tr><td class="pn">단감 <small>부유</small><span>10kg · 중품</span></td><td class="em">27,340</td><td class="up">+7.0%</td><td class="down">-4.5%</td><td class="down">-4.7%</td></tr>
-        <tr><td class="pn">바나나 <small>수입</small><span>13kg · 상품</span></td><td class="em">23,700</td><td class="down">-1.2%</td><td class="down">-15.3%</td><td class="down">-10.9%</td></tr>
-        <tr><td class="pn">바나나 <small>수입</small><span>13kg · 중품</span></td><td class="em">20,400</td><td class="down">-3.8%</td><td class="down">-20.4%</td><td class="down">-13.6%</td></tr>
-        <tr><td class="pn">파인애플 <small>수입</small><span>12kg · 상품</span></td><td class="em">33,620</td><td class="down">-6.2%</td><td class="up">+10.4%</td><td class="up">+21.3%</td></tr>
-        <tr><td class="pn">파인애플 <small>수입</small><span>12kg · 중품</span></td><td class="em">27,433</td><td class="down">-7.5%</td><td class="down">-1.6%</td><td class="up">+15.0%</td></tr>
-        <tr><td class="pn">레몬 <small>수입</small><span>17kg · 상품</span></td><td class="em">54,940</td><td class="down">-2.5%</td><td class="down">-17.8%</td><td class="down">-20.7%</td></tr>
-        <tr><td class="pn">레몬 <small>수입</small><span>17kg · 중품</span></td><td class="em">48,775</td><td class="down">-2.0%</td><td class="down">-8.3%</td><td class="down">-17.6%</td></tr>
-        <tr><td class="pn">망고 <small>수입</small><span>5kg · 상품</span></td><td class="em">59,150</td><td class="down">-0.3%</td><td class="down">-9.6%</td><td class="up">+1.7%</td></tr>
-        <tr><td class="pn">키위 <small>골드</small><span>5.7kg · 상품</span></td><td class="em">41,800</td><td class="up">+1.6%</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">키위 <small>골드</small><span>5.7kg · 중품</span></td><td class="em">39,300</td><td class="up">+1.8%</td><td class="mut">-</td><td class="mut">-</td></tr>
+        <tr><td class="pn"><a href="%EC%82%AC%EA%B3%BC/">사과</a> <small>후지</small><span>10kg · 상품</span></td><td class="em">56,440</td><td class="up">+1.5%</td><td class="down">-40.2%</td><td class="down">-31.8%</td></tr>
+        <tr><td class="pn"><a href="%EB%B0%B0/">배</a> <small>신고</small><span>15kg · 상품</span></td><td class="em">65,180</td><td class="up">+0.6%</td><td class="down">-4.4%</td><td class="down">-14.8%</td></tr>
+        <tr><td class="pn"><a href="%ED%8F%AC%EB%8F%84/">포도</a> <small>샤인머스켓</small><span>2kg · L과</span></td><td class="em">9,872</td><td class="up">+2.7%</td><td class="up">+12.6%</td><td class="down">-9.6%</td></tr>
+        <tr><td class="pn"><a href="%EA%B0%90%EA%B7%A4/">감귤</a> <small>노지</small><span>5kg · S과</span></td><td class="em">19,680</td><td class="down">-0.4%</td><td class="down">-10.8%</td><td class="down">-6.0%</td></tr>
+        <tr><td class="pn"><a href="%EB%8B%A8%EA%B0%90/">단감</a> <small>부유</small><span>10kg · 상품</span></td><td class="em">35,120</td><td class="up">+2.8%</td><td class="up">+1.4%</td><td class="up">+0.8%</td></tr>
+        <tr><td class="pn"><a href="%EB%B0%94%EB%82%98%EB%82%98/">바나나</a> <small>수입</small><span>13kg · 상품</span></td><td class="em">23,700</td><td class="down">-1.2%</td><td class="down">-15.3%</td><td class="down">-10.9%</td></tr>
+        <tr><td class="pn"><a href="%ED%8C%8C%EC%9D%B8%EC%95%A0%ED%94%8C/">파인애플</a> <small>수입</small><span>12kg · 상품</span></td><td class="em">33,620</td><td class="down">-6.2%</td><td class="up">+10.4%</td><td class="up">+21.3%</td></tr>
+        <tr><td class="pn"><a href="%EB%A0%88%EB%AA%AC/">레몬</a> <small>수입</small><span>17kg · 상품</span></td><td class="em">54,940</td><td class="down">-2.5%</td><td class="down">-17.8%</td><td class="down">-20.7%</td></tr>
+        <tr><td class="pn"><a href="%EB%A7%9D%EA%B3%A0/">망고</a> <small>수입</small><span>5kg · 상품</span></td><td class="em">59,150</td><td class="down">-0.3%</td><td class="down">-9.6%</td><td class="up">+1.7%</td></tr>
+        <tr><td class="pn"><a href="%ED%82%A4%EC%9C%84/">키위</a> <small>골드</small><span>5.7kg · 상품</span></td><td class="em">41,800</td><td class="up">+1.6%</td><td class="mut">-</td><td class="mut">-</td></tr>
+        <tr><td class="pn"><a href="%EB%B8%94%EB%A3%A8%EB%B2%A0%EB%A6%AC/">블루베리</a> <small>수입(냉동)</small><span>1kg · 상품</span></td><td class="em">11,981</td><td class="down">-5.7%</td><td class="mut">-</td><td class="mut">-</td></tr>
+        <tr><td class="pn"><a href="%EC%95%84%EB%B3%B4%EC%B9%B4%EB%8F%84/">아보카도</a> <small>수입</small><span>1개 · 상품</span></td><td class="em">1,820</td><td class="down">-0.5%</td><td class="down">-9.0%</td><td class="down">-12.9%</td></tr>
       </tbody>
     </table></div>
   </section>
-  <section class="card" id="w500">
-    <h2>축산물 도매가격</h2>
+  <section class="card" id="c500">
+    <h2>축산물</h2>
     <div class="tablewrap"><table>
       <thead><tr><th>품목</th><th>가격</th><th>1주 전</th><th>1년 전</th><th>평년</th></tr></thead>
       <tbody>
-        <tr><td class="pn">소 <small>안심</small><span>100g · 1++등급</span></td><td class="em">20,081</td><td class="down">-0.8%</td><td class="up">+32.3%</td><td class="up">+36.6%</td></tr>
-        <tr><td class="pn">소 <small>안심</small><span>100g · 1+등급</span></td><td class="em">17,979</td><td class="up">+5.8%</td><td class="up">+31.1%</td><td class="up">+28.7%</td></tr>
-        <tr><td class="pn">소 <small>안심</small><span>100g · 1등급</span></td><td class="em">16,412</td><td class="down">-0.4%</td><td class="up">+27.6%</td><td class="up">+28.1%</td></tr>
-        <tr><td class="pn">소 <small>등심</small><span>100g · 1++등급</span></td><td class="em">16,622</td><td class="down">-0.5%</td><td class="up">+31.3%</td><td class="up">+27.7%</td></tr>
-        <tr><td class="pn">소 <small>등심</small><span>100g · 1+등급</span></td><td class="em">14,245</td><td class="up">+6.5%</td><td class="up">+11.2%</td><td class="up">+22.9%</td></tr>
-        <tr><td class="pn">소 <small>등심</small><span>100g · 1등급</span></td><td class="em">11,923</td><td class="up">+3.0%</td><td class="up">+27.5%</td><td class="up">+30.7%</td></tr>
-        <tr><td class="pn">소 <small>설도</small><span>100g · 1++등급</span></td><td class="em">6,486</td><td class="up">+4.5%</td><td class="up">+40.0%</td><td class="up">+43.4%</td></tr>
-        <tr><td class="pn">소 <small>설도</small><span>100g · 1+등급</span></td><td class="em">5,686</td><td class="up">+15.8%</td><td class="up">+29.9%</td><td class="up">+24.2%</td></tr>
-        <tr><td class="pn">소 <small>설도</small><span>100g · 1등급</span></td><td class="em">5,211</td><td class="up">+13.3%</td><td class="up">+20.5%</td><td class="up">+24.5%</td></tr>
-        <tr><td class="pn">소 <small>양지</small><span>100g · 1++등급</span></td><td class="em">8,081</td><td class="down">-0.2%</td><td class="up">+33.6%</td><td class="up">+37.7%</td></tr>
-        <tr><td class="pn">소 <small>양지</small><span>100g · 1+등급</span></td><td class="em">7,305</td><td class="up">+6.1%</td><td class="up">+11.8%</td><td class="up">+18.7%</td></tr>
-        <tr><td class="pn">소 <small>양지</small><span>100g · 1등급</span></td><td class="em">6,898</td><td class="up">+0.1%</td><td class="up">+22.6%</td><td class="up">+23.6%</td></tr>
-        <tr><td class="pn">소 <small>갈비</small><span>100g · 1++등급</span></td><td class="em">8,528</td><td class="down">-5.5%</td><td class="up">+7.1%</td><td class="down">-6.5%</td></tr>
-        <tr><td class="pn">소 <small>갈비</small><span>100g · 1+등급</span></td><td class="em">7,700</td><td class="up">+4.0%</td><td class="up">+10.6%</td><td class="up">+6.8%</td></tr>
-        <tr><td class="pn">소 <small>갈비</small><span>100g · 1등급</span></td><td class="em">7,093</td><td class="up">+1.3%</td><td class="up">+8.3%</td><td class="up">+6.7%</td></tr>
-        <tr><td class="pn">돼지 <small>앞다리</small><span>100g · 앞다리</span></td><td class="em">1,588</td><td class="up">+3.9%</td><td class="up">+4.1%</td><td class="up">+11.0%</td></tr>
-        <tr><td class="pn">돼지 <small>삼겹살</small><span>100g · 삼겹살</span></td><td class="em">2,777</td><td class="down">-0.2%</td><td class="up">+5.4%</td><td class="up">+8.8%</td></tr>
-        <tr><td class="pn">돼지 <small>갈비</small><span>100g · 갈비</span></td><td class="em">1,497</td><td class="down">-0.9%</td><td class="down">-1.4%</td><td class="up">+5.7%</td></tr>
-        <tr><td class="pn">돼지 <small>목심</small><span>100g · 목심</span></td><td class="em">2,609</td><td class="up">+0.7%</td><td class="up">+6.3%</td><td class="up">+10.9%</td></tr>
-        <tr><td class="pn">수입 소고기 <small>갈비</small><span>100g · 미국산</span></td><td class="em">4,910</td><td class="up">+3.4%</td><td class="up">+9.2%</td><td class="up">+14.8%</td></tr>
-        <tr><td class="pn">수입 소고기 <small>갈비</small><span>100g · 호주산</span></td><td class="em">4,252</td><td class="up">+4.9%</td><td class="down">-2.1%</td><td class="down">-1.2%</td></tr>
-        <tr><td class="pn">수입 소고기 <small>갈비살</small><span>100g · 미국산</span></td><td class="em">5,813</td><td class="down">-4.1%</td><td class="up">+17.6%</td><td class="up">+29.8%</td></tr>
-        <tr><td class="pn">수입 소고기 <small>갈비살</small><span>100g · 호주산</span></td><td class="em">5,680</td><td class="up">+7.0%</td><td class="down">-1.3%</td><td class="up">+28.9%</td></tr>
-        <tr><td class="pn">수입 돼지고기 <small>삼겹살</small><span>100g · 삼겹살</span></td><td class="em">1,565</td><td class="up">+2.8%</td><td class="up">+4.9%</td><td class="up">+2.8%</td></tr>
-        <tr><td class="pn">닭 <small>육계</small><span>1kg · 육계(kg)</span></td><td class="em">5,117</td><td class="down">-1.7%</td><td class="down">-8.9%</td><td class="down">-5.9%</td></tr>
-        <tr><td class="pn">계란 <small>XL10구</small><span>10구 · 일반란</span></td><td class="em">4,003</td><td class="down">-0.2%</td><td class="up">+6.6%</td><td class="up">+14.5%</td></tr>
-        <tr><td class="pn">계란 <small>XL30구</small><span>30구 · 일반란</span></td><td class="em">6,892</td><td class="down">-2.5%</td><td class="up">+5.9%</td><td class="up">+2.5%</td></tr>
-        <tr><td class="pn">우유 <small>흰우유</small><span>1L · 흰우유</span></td><td class="em">2,945</td><td class="down">-1.3%</td><td class="up">+1.6%</td><td class="down">-0.1%</td></tr>
+        <tr><td class="pn"><a href="%EC%86%8C/">소</a> <small>안심</small><span>100g · 1++등급</span></td><td class="em">20,081</td><td class="down">-0.8%</td><td class="up">+32.3%</td><td class="up">+36.6%</td></tr>
+        <tr><td class="pn"><a href="%EB%8F%BC%EC%A7%80/">돼지</a> <small>앞다리</small><span>100g</span></td><td class="em">1,588</td><td class="up">+3.9%</td><td class="up">+4.1%</td><td class="up">+11.0%</td></tr>
+        <tr><td class="pn"><a href="%EC%88%98%EC%9E%85-%EC%86%8C%EA%B3%A0%EA%B8%B0/">수입 소고기</a> <small>갈비</small><span>100g · 미국산</span></td><td class="em">4,910</td><td class="up">+3.4%</td><td class="up">+9.2%</td><td class="up">+14.8%</td></tr>
+        <tr><td class="pn"><a href="%EC%88%98%EC%9E%85-%EB%8F%BC%EC%A7%80%EA%B3%A0%EA%B8%B0/">수입 돼지고기</a> <small>삼겹살</small><span>100g</span></td><td class="em">1,565</td><td class="up">+2.8%</td><td class="up">+4.9%</td><td class="up">+2.8%</td></tr>
+        <tr><td class="pn"><a href="%EB%8B%AD/">닭</a> <small>육계</small><span>1kg · 육계(kg)</span></td><td class="em">5,117</td><td class="down">-1.7%</td><td class="down">-8.9%</td><td class="down">-5.9%</td></tr>
+        <tr><td class="pn"><a href="%EA%B3%84%EB%9E%80/">계란</a> <small>XL10구</small><span>10구 · 일반란</span></td><td class="em">4,003</td><td class="down">-0.2%</td><td class="up">+6.6%</td><td class="up">+14.5%</td></tr>
+        <tr><td class="pn"><a href="%EC%9A%B0%EC%9C%A0/">우유</a> <small>흰우유</small><span>1L</span></td><td class="em">2,945</td><td class="down">-1.3%</td><td class="up">+1.6%</td><td class="down">-0.1%</td></tr>
       </tbody>
     </table></div>
   </section>
-  <section class="card" id="w600">
-    <h2>수산물 도매가격</h2>
+  <section class="card" id="c600">
+    <h2>수산물</h2>
     <div class="tablewrap"><table>
       <thead><tr><th>품목</th><th>가격</th><th>1주 전</th><th>1년 전</th><th>평년</th></tr></thead>
       <tbody>
-        <tr><td class="pn">고등어 <small>생선</small><span>10kg · 중품</span></td><td class="em">61,020</td><td class="up">+2.0%</td><td class="down">-5.3%</td><td class="down">-7.2%</td></tr>
-        <tr><td class="pn">고등어 <small>냉동</small><span>10kg · 중품</span></td><td class="em">43,580</td><td class="mut">+0.0%</td><td class="up">+0.2%</td><td class="down">-11.8%</td></tr>
-        <tr><td class="pn">고등어 <small>냉동(수입)</small><span>20kg · 중품</span></td><td class="em">182,800</td><td class="down">-0.2%</td><td class="up">+12.7%</td><td class="up">+42.5%</td></tr>
-        <tr><td class="pn">갈치 <small>생선</small><span>1kg · 大</span></td><td class="em">28,900</td><td class="up">+3.0%</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">갈치 <small>생선</small><span>1kg · 中</span></td><td class="em">23,900</td><td class="up">+3.9%</td><td class="up">+11.9%</td><td class="up">+24.7%</td></tr>
-        <tr><td class="pn">갈치 <small>냉동</small><span>1kg · 大</span></td><td class="em">20,525</td><td class="down">-0.4%</td><td class="down">-4.4%</td><td class="down">-6.0%</td></tr>
-        <tr><td class="pn">갈치 <small>냉동</small><span>1kg · 中</span></td><td class="em">13,725</td><td class="up">+0.5%</td><td class="down">-4.3%</td><td class="down">-5.1%</td></tr>
-        <tr><td class="pn">명태 <small>냉동</small><span>20kg · 大</span></td><td class="em">55,740</td><td class="up">+1.9%</td><td class="up">+17.6%</td><td class="up">+17.4%</td></tr>
-        <tr><td class="pn">명태 <small>냉동</small><span>20kg · 中</span></td><td class="em">52,540</td><td class="up">+3.4%</td><td class="up">+22.1%</td><td class="up">+24.1%</td></tr>
-        <tr><td class="pn">삼치 <small>냉동</small><span>1kg · 中</span></td><td class="em">6,016</td><td class="down">-0.2%</td><td class="down">-11.0%</td><td class="down">-11.0%</td></tr>
-        <tr><td class="pn">물오징어 <small>연근해(냉동)</small><span>1kg · 중품</span></td><td class="em">14,520</td><td class="down">-0.5%</td><td class="up">+35.8%</td><td class="up">+35.8%</td></tr>
-        <tr><td class="pn">물오징어 <small>원양(냉동)</small><span>1kg · 중품</span></td><td class="em">11,140</td><td class="up">+0.2%</td><td class="up">+6.7%</td><td class="up">+6.7%</td></tr>
-        <tr><td class="pn">마른멸치<span>1.5kg · 대멸</span></td><td class="em">14,400</td><td class="up">+2.1%</td><td class="down">-9.3%</td><td class="down">-21.6%</td></tr>
-        <tr><td class="pn">마른멸치<span>1.5kg · 중멸</span></td><td class="em">17,220</td><td class="up">+3.6%</td><td class="down">-9.8%</td><td class="down">-10.2%</td></tr>
-        <tr><td class="pn">마른멸치<span>1.5kg · 세멸</span></td><td class="em">26,420</td><td class="up">+2.2%</td><td class="up">+18.2%</td><td class="up">+15.7%</td></tr>
-        <tr><td class="pn">북어 <small>황태</small><span>10마리 · 중품</span></td><td class="em">54,640</td><td class="down">-0.8%</td><td class="up">+0.4%</td><td class="up">+3.2%</td></tr>
-        <tr><td class="pn">마른오징어<span>20마리 · 중품</span></td><td class="em">106,260</td><td class="mut">0.0%</td><td class="up">+3.3%</td><td class="up">+8.3%</td></tr>
-        <tr><td class="pn">김 <small>마른김</small><span>1속 · 중품</span></td><td class="em">11,080</td><td class="up">+0.5%</td><td class="down">-3.3%</td><td class="down">-2.0%</td></tr>
-        <tr><td class="pn">마른미역<span>1kg · 상품</span></td><td class="em">14,700</td><td class="mut">0.0%</td><td class="down">-1.3%</td><td class="up">+1.9%</td></tr>
-        <tr><td class="pn">굴<span>1kg · 상품</span></td><td class="em">17,060</td><td class="up">+3.1%</td><td class="up">+13.6%</td><td class="down">-4.4%</td></tr>
-        <tr><td class="pn">전복 <small>냉장</small><span>1kg · 중품</span></td><td class="em">35,780</td><td class="down">-2.4%</td><td class="up">+31.7%</td><td class="up">+29.0%</td></tr>
-        <tr><td class="pn">새우 <small>흰다리(수입)</small><span>2kg · 중품</span></td><td class="em">27,620</td><td class="down">-0.5%</td><td class="down">-3.1%</td><td class="up">+0.6%</td></tr>
-        <tr><td class="pn">홍합 <small>안깐홍합(냉장)</small><span>1kg · 상품</span></td><td class="em">1,792</td><td class="down">-0.3%</td><td class="down">-17.7%</td><td class="down">-18.5%</td></tr>
-        <tr><td class="pn">가리비 <small>해만가리비(홍가리비)</small><span>1kg · 상품</span></td><td class="em">4,634</td><td class="up">+1.0%</td><td class="down">-4.0%</td><td class="down">-4.1%</td></tr>
-        <tr><td class="pn">건다시마 <small>완도산</small><span>1kg · 상품</span></td><td class="em">13,380</td><td class="mut">0.0%</td><td class="up">+6.4%</td><td class="up">+4.0%</td></tr>
+        <tr><td class="pn"><a href="%EA%B3%A0%EB%93%B1%EC%96%B4/">고등어</a> <small>생선</small><span>10kg · 중품</span></td><td class="em">61,020</td><td class="up">+2.0%</td><td class="down">-5.3%</td><td class="down">-7.2%</td></tr>
+        <tr><td class="pn"><a href="%EA%B0%88%EC%B9%98/">갈치</a> <small>생선</small><span>1kg · 大</span></td><td class="em">28,900</td><td class="up">+3.0%</td><td class="mut">-</td><td class="mut">-</td></tr>
+        <tr><td class="pn"><a href="%EB%AA%85%ED%83%9C/">명태</a> <small>냉동</small><span>20kg · 大</span></td><td class="em">55,740</td><td class="up">+1.9%</td><td class="up">+17.6%</td><td class="up">+17.4%</td></tr>
+        <tr><td class="pn"><a href="%EC%82%BC%EC%B9%98/">삼치</a> <small>냉동</small><span>1kg · 中</span></td><td class="em">6,016</td><td class="down">-0.2%</td><td class="down">-11.0%</td><td class="down">-11.0%</td></tr>
+        <tr><td class="pn"><a href="%EB%AC%BC%EC%98%A4%EC%A7%95%EC%96%B4/">물오징어</a> <small>연근해(냉동)</small><span>1kg · 중품</span></td><td class="em">14,520</td><td class="down">-0.5%</td><td class="up">+35.8%</td><td class="up">+35.8%</td></tr>
+        <tr><td class="pn"><a href="%EB%A7%88%EB%A5%B8%EB%A9%B8%EC%B9%98/">마른멸치</a><span>1.5kg · 대멸</span></td><td class="em">14,400</td><td class="up">+2.1%</td><td class="down">-9.3%</td><td class="down">-21.6%</td></tr>
+        <tr><td class="pn"><a href="%EB%B6%81%EC%96%B4/">북어</a> <small>황태</small><span>10마리 · 중품</span></td><td class="em">54,640</td><td class="down">-0.8%</td><td class="up">+0.4%</td><td class="up">+3.2%</td></tr>
+        <tr><td class="pn"><a href="%EB%A7%88%EB%A5%B8%EC%98%A4%EC%A7%95%EC%96%B4/">마른오징어</a><span>20마리 · 중품</span></td><td class="em">106,260</td><td class="mut">0.0%</td><td class="up">+3.3%</td><td class="up">+8.3%</td></tr>
+        <tr><td class="pn"><a href="%EA%B9%80/">김</a> <small>마른김</small><span>1속 · 중품</span></td><td class="em">11,080</td><td class="up">+0.5%</td><td class="down">-3.3%</td><td class="down">-2.0%</td></tr>
+        <tr><td class="pn"><a href="%EB%A7%88%EB%A5%B8%EB%AF%B8%EC%97%AD/">마른미역</a><span>1kg · 상품</span></td><td class="em">14,700</td><td class="mut">0.0%</td><td class="down">-1.3%</td><td class="up">+1.9%</td></tr>
+        <tr><td class="pn"><a href="%EA%B5%B4/">굴</a><span>1kg · 상품</span></td><td class="em">17,060</td><td class="up">+3.1%</td><td class="up">+13.6%</td><td class="down">-4.4%</td></tr>
+        <tr><td class="pn"><a href="%EC%A0%84%EB%B3%B5/">전복</a> <small>냉장</small><span>1kg · 중품</span></td><td class="em">35,780</td><td class="down">-2.4%</td><td class="up">+31.7%</td><td class="up">+29.0%</td></tr>
+        <tr><td class="pn"><a href="%EC%83%88%EC%9A%B0/">새우</a> <small>흰다리(수입)</small><span>2kg · 중품</span></td><td class="em">27,620</td><td class="down">-0.5%</td><td class="down">-3.1%</td><td class="up">+0.6%</td></tr>
+        <tr><td class="pn"><a href="%ED%99%8D%ED%95%A9/">홍합</a> <small>안깐홍합(냉장)</small><span>1kg · 상품</span></td><td class="em">1,792</td><td class="down">-0.3%</td><td class="down">-17.7%</td><td class="down">-18.5%</td></tr>
+        <tr><td class="pn"><a href="%EA%B0%80%EB%A6%AC%EB%B9%84/">가리비</a> <small>해만가리비(홍가리비)</small><span>1kg · 상품</span></td><td class="em">4,634</td><td class="up">+1.0%</td><td class="down">-4.0%</td><td class="down">-4.1%</td></tr>
+        <tr><td class="pn"><a href="%EA%B1%B4%EB%8B%A4%EC%8B%9C%EB%A7%88/">건다시마</a> <small>완도산</small><span>1kg · 상품</span></td><td class="em">13,380</td><td class="mut">0.0%</td><td class="up">+6.4%</td><td class="up">+4.0%</td></tr>
+        <tr><td class="pn"><a href="%EA%BD%81%EC%B9%98/">꽁치</a> <small>냉동(수입)</small><span>5마리 · -</span></td><td class="em">7,717</td><td class="down">-1.1%</td><td class="up">+11.2%</td><td class="up">+11.1%</td></tr>
+        <tr><td class="pn"><a href="%EC%A1%B0%EA%B8%B0/">조기</a> <small>참조기(신선 냉장)</small><span>1마리 · 中</span></td><td class="em">1,698</td><td class="up">+9.8%</td><td class="up">+6.9%</td><td class="up">+6.9%</td></tr>
+        <tr><td class="pn"><a href="%EC%88%98%EC%9E%85%EC%A1%B0%EA%B8%B0/">수입조기</a> <small>부세수입(냉동)</small><span>1마리 · -</span></td><td class="em">4,668</td><td class="up">+0.3%</td><td class="up">+2.3%</td><td class="up">+12.2%</td></tr>
+        <tr><td class="pn"><a href="%EC%83%88%EC%9A%B0%EC%A0%93/">새우젓</a><span>1kg · -</span></td><td class="em">20,885</td><td class="mut">+0.0%</td><td class="up">+48.6%</td><td class="up">+45.6%</td></tr>
+        <tr><td class="pn"><a href="%EB%A9%B8%EC%B9%98%EC%95%A1%EC%A0%93/">멸치액젓</a><span>1kg · -</span></td><td class="em">5,697</td><td class="up">+0.6%</td><td class="up">+4.1%</td><td class="up">+6.7%</td></tr>
+        <tr><td class="pn"><a href="%EC%B2%9C%EC%9D%BC%EC%97%BC/">천일염</a><span>5kg · -</span></td><td class="em">10,712</td><td class="down">-2.8%</td><td class="up">+27.4%</td><td class="up">+10.2%</td></tr>
+        <tr><td class="pn"><a href="%EA%BD%83%EA%B2%8C/">꽃게</a> <small>냉동</small><span>1kg · -</span></td><td class="em">16,341</td><td class="down">-1.2%</td><td class="down">-28.9%</td><td class="down">-28.9%</td></tr>
+        <tr><td class="pn"><a href="%EB%B0%94%EC%A7%80%EB%9D%BD/">바지락</a> <small>냉장</small><span>1kg · -</span></td><td class="em">10,985</td><td class="up">+7.3%</td><td class="up">+0.4%</td><td class="up">+0.4%</td></tr>
+        <tr><td class="pn"><a href="%EA%B3%A0%EB%93%B1%EC%96%B4%ED%95%84%EB%A0%9B/">고등어필렛</a> <small>수입</small><span>1kg · -</span></td><td class="em">20,693</td><td class="down">-15.2%</td><td class="up">+11.0%</td><td class="up">+11.0%</td></tr>
+        <tr><td class="pn"><a href="%EB%82%99%EC%A7%80/">낙지</a> <small>수입(냉동)</small><span>100g · -</span></td><td class="em">2,334</td><td class="down">-0.1%</td><td class="mut">-</td><td class="mut">-</td></tr>
+        <tr><td class="pn"><a href="%EA%BC%AC%EB%A7%89/">꼬막</a> <small>국산(새꼬막)</small><span>1kg · -</span></td><td class="em">8,369</td><td class="down">-12.9%</td><td class="mut">-</td><td class="mut">-</td></tr>
       </tbody>
     </table></div>
-  </section>
-  <section class="card">
-    <h2>소매가격</h2>
-    <p class="hint">마트와 전통시장에서 조사한 소비자 가격입니다. 부류를 눌러 펼쳐 보세요.</p>
-    <details class="more"><summary>식량작물 소매가격 (13개)</summary><div class="inner"><div class="tablewrap"><table>
-      <thead><tr><th>품목</th><th>가격</th><th>1주 전</th><th>1년 전</th><th>평년</th></tr></thead>
-      <tbody>
-        <tr><td class="pn">쌀<span>20kg · 상품</span></td><td class="em">63,292</td><td class="down">-0.3%</td><td class="up">+2.0%</td><td class="up">+8.5%</td></tr>
-        <tr><td class="pn">쌀<span>10kg · 상품</span></td><td class="em">34,392</td><td class="down">-1.4%</td><td class="down">-2.0%</td><td class="up">+7.2%</td></tr>
-        <tr><td class="pn">찹쌀 <small>일반계</small><span>1kg · 상품</span></td><td class="em">5,137</td><td class="down">-1.4%</td><td class="down">-4.7%</td><td class="up">+3.3%</td></tr>
-        <tr><td class="pn">혼식곡 <small>국산</small><span>1kg · 상품</span></td><td class="em">7,817</td><td class="down">-1.0%</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">현미 <small>찰현미</small><span>1kg · 상품</span></td><td class="em">5,596</td><td class="down">-1.8%</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">보리쌀 <small>찰보리</small><span>1kg · 상품</span></td><td class="em">5,009</td><td class="down">-0.7%</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">콩 <small>흰 콩(국산)</small><span>500g · 상품</span></td><td class="em">4,865</td><td class="down">-4.0%</td><td class="down">-4.9%</td><td class="down">-4.2%</td></tr>
-        <tr><td class="pn">팥 <small>붉은 팥(국산)</small><span>500g · 상품</span></td><td class="em">11,878</td><td class="down">-10.3%</td><td class="down">-12.3%</td><td class="down">-2.7%</td></tr>
-        <tr><td class="pn">녹두 <small>국산</small><span>500g · 상품</span></td><td class="em">12,214</td><td class="down">-0.5%</td><td class="up">+3.8%</td><td class="up">+5.2%</td></tr>
-        <tr><td class="pn">고구마 <small>밤</small><span>1kg · 상품</span></td><td class="em">4,933</td><td class="down">-0.5%</td><td class="up">+4.6%</td><td class="down">-1.7%</td></tr>
-        <tr><td class="pn">고구마 <small>밤</small><span>1kg · 중품</span></td><td class="em">3,885</td><td class="mut">-</td><td class="down">-2.7%</td><td class="down">-9.1%</td></tr>
-        <tr><td class="pn">감자 <small>수미(노지)</small><span>100g · 상품</span></td><td class="em">360</td><td class="up">+9.1%</td><td class="down">-8.9%</td><td class="down">-3.5%</td></tr>
-        <tr><td class="pn">감자 <small>수미(노지)</small><span>100g · 중품</span></td><td class="em">316</td><td class="up">+3.3%</td><td class="up">+0.3%</td><td class="up">+11.7%</td></tr>
-      </tbody>
-    </table></div></div></details>
-    <details class="more"><summary>채소류 소매가격 (48개)</summary><div class="inner"><div class="tablewrap"><table>
-      <thead><tr><th>품목</th><th>가격</th><th>1주 전</th><th>1년 전</th><th>평년</th></tr></thead>
-      <tbody>
-        <tr><td class="pn">배추 <small>가을</small><span>1포기 · 상품</span></td><td class="em">2,708</td><td class="up">+2.2%</td><td class="down">-41.3%</td><td class="down">-32.2%</td></tr>
-        <tr><td class="pn">양배추<span>1포기 · 상품</span></td><td class="em">3,851</td><td class="down">-3.1%</td><td class="down">-3.1%</td><td class="down">-10.7%</td></tr>
-        <tr><td class="pn">양배추<span>1포기 · 중품</span></td><td class="em">3,127</td><td class="down">-4.2%</td><td class="up">+1.8%</td><td class="down">-8.1%</td></tr>
-        <tr><td class="pn">시금치<span>100g · 상품</span></td><td class="em">1,085</td><td class="down">-0.7%</td><td class="up">+4.3%</td><td class="up">+8.6%</td></tr>
-        <tr><td class="pn">상추 <small>적</small><span>100g · 상품</span></td><td class="em">1,164</td><td class="mut">0.0%</td><td class="up">+10.2%</td><td class="up">+9.0%</td></tr>
-        <tr><td class="pn">상추 <small>청</small><span>100g · 상품</span></td><td class="em">1,138</td><td class="up">+1.9%</td><td class="down">-4.5%</td><td class="down">-5.2%</td></tr>
-        <tr><td class="pn">얼갈이배추<span>1kg · 상품</span></td><td class="em">2,787</td><td class="up">+10.2%</td><td class="down">-23.5%</td><td class="down">-19.8%</td></tr>
-        <tr><td class="pn">갓<span>1kg · 상품</span></td><td class="em">3,889</td><td class="up">+1.9%</td><td class="down">-48.6%</td><td class="down">-34.5%</td></tr>
-        <tr><td class="pn">수박<span>1개 · 상품</span></td><td class="em">21,311</td><td class="up">+0.9%</td><td class="down">-18.4%</td><td class="down">-16.4%</td></tr>
-        <tr><td class="pn">수박<span>1개 · 중품</span></td><td class="em">17,087</td><td class="down">-9.6%</td><td class="down">-29.9%</td><td class="down">-24.5%</td></tr>
-        <tr><td class="pn">오이 <small>가시계통</small><span>10개 · 상품</span></td><td class="em">15,567</td><td class="up">+14.0%</td><td class="up">+12.8%</td><td class="down">-1.1%</td></tr>
-        <tr><td class="pn">오이 <small>다다기계통</small><span>10개 · 상품</span></td><td class="em">11,957</td><td class="up">+14.4%</td><td class="down">-5.1%</td><td class="down">-9.9%</td></tr>
-        <tr><td class="pn">오이 <small>취청</small><span>10개 · 상품</span></td><td class="em">16,217</td><td class="down">-2.5%</td><td class="up">+3.5%</td><td class="down">-4.1%</td></tr>
-        <tr><td class="pn">호박 <small>애호박</small><span>1개 · 상품</span></td><td class="em">1,837</td><td class="up">+13.0%</td><td class="up">+24.2%</td><td class="up">+13.4%</td></tr>
-        <tr><td class="pn">호박 <small>쥬키니</small><span>1개 · 상품</span></td><td class="em">2,547</td><td class="up">+3.0%</td><td class="up">+45.9%</td><td class="up">+52.2%</td></tr>
-        <tr><td class="pn">토마토<span>1kg · 상품</span></td><td class="em">4,780</td><td class="up">+16.4%</td><td class="down">-24.6%</td><td class="down">-37.0%</td></tr>
-        <tr><td class="pn">딸기 <small>설향</small><span>500g · 상품</span></td><td class="em">12,620</td><td class="down">-14.0%</td><td class="down">-13.9%</td><td class="down">-13.9%</td></tr>
-        <tr><td class="pn">무 <small>가을</small><span>1개 · 상품</span></td><td class="em">1,982</td><td class="up">+5.7%</td><td class="down">-18.4%</td><td class="down">-27.5%</td></tr>
-        <tr><td class="pn">무 <small>가을</small><span>1개 · 중품</span></td><td class="em">1,592</td><td class="down">-5.1%</td><td class="down">-18.6%</td><td class="down">-36.4%</td></tr>
-        <tr><td class="pn">당근 <small>무세척(국산)</small><span>1kg · 상품</span></td><td class="em">4,280</td><td class="down">-6.2%</td><td class="up">+32.7%</td><td class="down">-14.2%</td></tr>
-        <tr><td class="pn">당근 <small>무세척(국산)</small><span>1kg · 중품</span></td><td class="em">4,053</td><td class="up">+2.3%</td><td class="mut">-</td><td class="down">-19.8%</td></tr>
-        <tr><td class="pn">열무<span>1kg · 상품</span></td><td class="em">2,901</td><td class="down">-0.2%</td><td class="down">-29.8%</td><td class="down">-21.5%</td></tr>
-        <tr><td class="pn">건고추 <small>화건</small><span>600g · 상품</span></td><td class="em">17,163</td><td class="up">+1.8%</td><td class="up">+0.3%</td><td class="down">-3.1%</td></tr>
-        <tr><td class="pn">풋고추 <small>풋고추(녹광 등)</small><span>100g · 상품</span></td><td class="em">1,611</td><td class="down">-2.9%</td><td class="up">+6.1%</td><td class="up">+7.8%</td></tr>
-        <tr><td class="pn">풋고추 <small>꽈리고추</small><span>100g · 상품</span></td><td class="em">1,408</td><td class="down">-11.4%</td><td class="down">-8.2%</td><td class="down">-3.8%</td></tr>
-        <tr><td class="pn">풋고추 <small>청양고추</small><span>100g · 상품</span></td><td class="em">1,221</td><td class="up">+0.2%</td><td class="down">-1.3%</td><td class="down">-3.3%</td></tr>
-        <tr><td class="pn">풋고추 <small>오이맛고추</small><span>100g · 상품</span></td><td class="em">1,078</td><td class="up">+9.0%</td><td class="down">-5.4%</td><td class="down">-8.3%</td></tr>
-        <tr><td class="pn">붉은고추<span>100g · 상품</span></td><td class="em">2,062</td><td class="up">+3.0%</td><td class="down">-36.7%</td><td class="down">-27.8%</td></tr>
-        <tr><td class="pn">양파<span>1kg · 상품</span></td><td class="em">2,332</td><td class="up">+24.8%</td><td class="up">+19.0%</td><td class="up">+17.5%</td></tr>
-        <tr><td class="pn">파 <small>대파</small><span>1kg · 상품</span></td><td class="em">2,877</td><td class="up">+7.3%</td><td class="down">-14.5%</td><td class="down">-19.7%</td></tr>
-        <tr><td class="pn">파 <small>쪽파</small><span>1kg · 상품</span></td><td class="em">5,508</td><td class="up">+12.0%</td><td class="down">-44.4%</td><td class="down">-43.8%</td></tr>
-        <tr><td class="pn">생강 <small>국산</small><span>1kg · 상품</span></td><td class="em">10,637</td><td class="up">+13.4%</td><td class="down">-11.8%</td><td class="down">-1.7%</td></tr>
-        <tr><td class="pn">고춧가루 <small>국산</small><span>1kg · 상품</span></td><td class="em">30,668</td><td class="up">+0.2%</td><td class="up">+8.3%</td><td class="up">+6.6%</td></tr>
-        <tr><td class="pn">고춧가루 <small>중국</small><span>1kg · 상품</span></td><td class="em">13,573</td><td class="mut">0.0%</td><td class="up">+1.0%</td><td class="up">+1.1%</td></tr>
-        <tr><td class="pn">가지<span>3개 · 상품</span></td><td class="em">2,957</td><td class="down">-8.7%</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">미나리<span>100g · 상품</span></td><td class="em">1,992</td><td class="up">+6.5%</td><td class="up">+18.6%</td><td class="up">+22.4%</td></tr>
-        <tr><td class="pn">깻잎<span>50g · 상품</span></td><td class="em">1,426</td><td class="up">+1.5%</td><td class="down">-4.2%</td><td class="down">-1.2%</td></tr>
-        <tr><td class="pn">부추<span>100g · 상품</span></td><td class="em">1,054</td><td class="up">+27.0%</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">피망 <small>청</small><span>100g · 상품</span></td><td class="em">1,724</td><td class="up">+9.5%</td><td class="up">+21.5%</td><td class="up">+13.2%</td></tr>
-        <tr><td class="pn">파프리카<span>1개 · 상품</span></td><td class="em">1,199</td><td class="down">-6.4%</td><td class="down">-31.1%</td><td class="down">-34.0%</td></tr>
-        <tr><td class="pn">파프리카<span>1개 · 중품</span></td><td class="em">1,188</td><td class="mut">-</td><td class="down">-18.4%</td><td class="down">-19.3%</td></tr>
-        <tr><td class="pn">멜론<span>1개 · 상품</span></td><td class="em">11,892</td><td class="up">+2.2%</td><td class="up">+10.1%</td><td class="down">-10.1%</td></tr>
-        <tr><td class="pn">깐마늘(국산)<span>1kg · 상품</span></td><td class="em">11,409</td><td class="up">+7.6%</td><td class="up">+7.4%</td><td class="up">+17.0%</td></tr>
-        <tr><td class="pn">깐마늘(국산)<span>1kg · 중품</span></td><td class="em">9,259</td><td class="up">+4.6%</td><td class="up">+3.1%</td><td class="up">+11.4%</td></tr>
-        <tr><td class="pn">알배기배추<span>1포기 · 상품</span></td><td class="em">2,402</td><td class="down">-15.1%</td><td class="down">-27.0%</td><td class="down">-24.2%</td></tr>
-        <tr><td class="pn">알배기배추<span>1포기 · 중품</span></td><td class="em">1,745</td><td class="up">+2.6%</td><td class="down">-1.1%</td><td class="up">+0.8%</td></tr>
-        <tr><td class="pn">브로콜리 <small>브로콜리(국산)</small><span>1개 · 상품</span></td><td class="em">1,883</td><td class="down">-12.9%</td><td class="down">-41.4%</td><td class="down">-36.4%</td></tr>
-        <tr><td class="pn">방울토마토 <small>대추방울토마토</small><span>1kg · 상품</span></td><td class="em">6,072</td><td class="down">-10.6%</td><td class="down">-40.9%</td><td class="down">-45.1%</td></tr>
-      </tbody>
-    </table></div></div></details>
-    <details class="more"><summary>특용작물 소매가격 (11개)</summary><div class="inner"><div class="tablewrap"><table>
-      <thead><tr><th>품목</th><th>가격</th><th>1주 전</th><th>1년 전</th><th>평년</th></tr></thead>
-      <tbody>
-        <tr><td class="pn">참깨 <small>백색(국산)</small><span>500g · 상품</span></td><td class="em">15,900</td><td class="down">-1.6%</td><td class="down">-11.8%</td><td class="down">-11.1%</td></tr>
-        <tr><td class="pn">참깨 <small>중국</small><span>500g · 중품</span></td><td class="em">4,949</td><td class="mut">0.0%</td><td class="down">-1.9%</td><td class="down">-3.2%</td></tr>
-        <tr><td class="pn">땅콩 <small>국산</small><span>100g · 상품</span></td><td class="em">3,254</td><td class="down">-7.7%</td><td class="down">-10.3%</td><td class="down">-12.9%</td></tr>
-        <tr><td class="pn">땅콩 <small>수입</small><span>100g · 중품</span></td><td class="em">1,064</td><td class="down">-0.9%</td><td class="down">-6.9%</td><td class="down">-4.3%</td></tr>
-        <tr><td class="pn">느타리버섯<span>100g · 상품</span></td><td class="em">1,009</td><td class="up">+5.4%</td><td class="up">+15.4%</td><td class="up">+6.4%</td></tr>
-        <tr><td class="pn">느타리버섯 <small>애느타리버섯</small><span>100g · 상품</span></td><td class="em">595</td><td class="up">+0.8%</td><td class="down">-2.3%</td><td class="down">-1.8%</td></tr>
-        <tr><td class="pn">팽이버섯<span>150g · 상품</span></td><td class="em">480</td><td class="down">-8.4%</td><td class="down">-8.6%</td><td class="down">-8.9%</td></tr>
-        <tr><td class="pn">새송이버섯<span>100g · 상품</span></td><td class="em">510</td><td class="down">-5.7%</td><td class="down">-13.6%</td><td class="down">-9.7%</td></tr>
-        <tr><td class="pn">새송이버섯<span>100g · 중품</span></td><td class="em">421</td><td class="up">+0.2%</td><td class="down">-14.8%</td><td class="down">-10.4%</td></tr>
-        <tr><td class="pn">호두 <small>수입</small><span>100g · 중품</span></td><td class="em">2,105</td><td class="up">+10.6%</td><td class="down">-7.1%</td><td class="up">+4.5%</td></tr>
-        <tr><td class="pn">아몬드 <small>수입</small><span>100g · 중품</span></td><td class="em">2,059</td><td class="down">-4.0%</td><td class="up">+5.0%</td><td class="up">+16.4%</td></tr>
-      </tbody>
-    </table></div></div></details>
-    <details class="more"><summary>과일류 소매가격 (22개)</summary><div class="inner"><div class="tablewrap"><table>
-      <thead><tr><th>품목</th><th>가격</th><th>1주 전</th><th>1년 전</th><th>평년</th></tr></thead>
-      <tbody>
-        <tr><td class="pn">사과 <small>후지</small><span>10개 · 상품</span></td><td class="em">17,626</td><td class="up">+0.7%</td><td class="down">-36.2%</td><td class="down">-34.5%</td></tr>
-        <tr><td class="pn">사과 <small>후지</small><span>10개 · 중품</span></td><td class="em">13,586</td><td class="down">-3.0%</td><td class="down">-33.0%</td><td class="down">-31.0%</td></tr>
-        <tr><td class="pn">사과 <small>홍로</small><span>10개 · 상품</span></td><td class="em">21,650</td><td class="down">-16.1%</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">사과 <small>시나노골드</small><span>10개 · 상품</span></td><td class="em">17,382</td><td class="up">+1.4%</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">사과 <small>시나노골드</small><span>10개 · 중품</span></td><td class="em">13,315</td><td class="down">-4.7%</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">배 <small>신고</small><span>10개 · 상품</span></td><td class="em">28,100</td><td class="up">+1.8%</td><td class="up">+3.7%</td><td class="down">-13.3%</td></tr>
-        <tr><td class="pn">배 <small>신고</small><span>10개 · 중품</span></td><td class="em">21,069</td><td class="up">+6.5%</td><td class="down">-2.4%</td><td class="down">-17.3%</td></tr>
-        <tr><td class="pn">포도 <small>샤인머스켓</small><span>2kg · L과</span></td><td class="em">12,881</td><td class="up">+21.6%</td><td class="up">+10.3%</td><td class="down">-9.7%</td></tr>
-        <tr><td class="pn">감귤 <small>노지</small><span>10개 · M과</span></td><td class="em">3,586</td><td class="up">+0.2%</td><td class="down">-11.5%</td><td class="down">-12.2%</td></tr>
-        <tr><td class="pn">감귤 <small>노지</small><span>10개 · S과</span></td><td class="em">2,782</td><td class="down">-3.6%</td><td class="down">-13.8%</td><td class="down">-14.5%</td></tr>
-        <tr><td class="pn">단감 <small>부유</small><span>5개 · 상품</span></td><td class="em">6,316</td><td class="up">+15.8%</td><td class="down">-3.7%</td><td class="up">+0.4%</td></tr>
-        <tr><td class="pn">단감 <small>부유</small><span>5개 · 중품</span></td><td class="em">4,788</td><td class="up">+21.9%</td><td class="up">+7.0%</td><td class="up">+10.6%</td></tr>
-        <tr><td class="pn">바나나 <small>수입</small><span>100g · 상품</span></td><td class="em">314</td><td class="down">-3.4%</td><td class="down">-5.1%</td><td class="down">-0.6%</td></tr>
-        <tr><td class="pn">바나나 <small>수입</small><span>100g · 중품</span></td><td class="em">280</td><td class="up">+2.2%</td><td class="up">+11.1%</td><td class="up">+14.3%</td></tr>
-        <tr><td class="pn">파인애플 <small>수입</small><span>1개 · 상품</span></td><td class="em">7,387</td><td class="up">+0.1%</td><td class="down">-4.9%</td><td class="up">+3.4%</td></tr>
-        <tr><td class="pn">파인애플 <small>수입</small><span>1개 · 중품</span></td><td class="em">6,095</td><td class="down">-0.1%</td><td class="down">-5.6%</td><td class="down">-5.0%</td></tr>
-        <tr><td class="pn">레몬 <small>수입</small><span>10개 · 상품</span></td><td class="em">10,193</td><td class="up">+10.4%</td><td class="up">+8.6%</td><td class="down">-4.4%</td></tr>
-        <tr><td class="pn">레몬 <small>수입</small><span>10개 · 중품</span></td><td class="em">8,506</td><td class="up">+2.9%</td><td class="up">+13.9%</td><td class="down">-0.6%</td></tr>
-        <tr><td class="pn">망고 <small>수입</small><span>1개 · 상품</span></td><td class="em">5,826</td><td class="up">+3.1%</td><td class="down">-18.1%</td><td class="down">-4.6%</td></tr>
-        <tr><td class="pn">블루베리 <small>수입(냉동)</small><span>1kg · 상품</span></td><td class="em">11,981</td><td class="down">-5.7%</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">아보카도 <small>수입</small><span>1개 · 상품</span></td><td class="em">1,820</td><td class="down">-0.5%</td><td class="down">-9.0%</td><td class="down">-12.9%</td></tr>
-        <tr><td class="pn">키위 <small>골드</small><span>10개 · 상품</span></td><td class="em">14,754</td><td class="up">+0.5%</td><td class="mut">-</td><td class="mut">-</td></tr>
-      </tbody>
-    </table></div></div></details>
-    <details class="more"><summary>축산물 소매가격 (28개)</summary><div class="inner"><div class="tablewrap"><table>
-      <thead><tr><th>품목</th><th>가격</th><th>1주 전</th><th>1년 전</th><th>평년</th></tr></thead>
-      <tbody>
-        <tr><td class="pn">소 <small>안심</small><span>100g · 1++등급</span></td><td class="em">20,081</td><td class="down">-0.8%</td><td class="up">+32.3%</td><td class="up">+36.6%</td></tr>
-        <tr><td class="pn">소 <small>안심</small><span>100g · 1+등급</span></td><td class="em">17,979</td><td class="up">+5.8%</td><td class="up">+31.1%</td><td class="up">+28.7%</td></tr>
-        <tr><td class="pn">소 <small>안심</small><span>100g · 1등급</span></td><td class="em">16,412</td><td class="down">-0.4%</td><td class="up">+27.6%</td><td class="up">+28.1%</td></tr>
-        <tr><td class="pn">소 <small>등심</small><span>100g · 1++등급</span></td><td class="em">16,622</td><td class="down">-0.5%</td><td class="up">+31.3%</td><td class="up">+27.7%</td></tr>
-        <tr><td class="pn">소 <small>등심</small><span>100g · 1+등급</span></td><td class="em">14,245</td><td class="up">+6.5%</td><td class="up">+11.2%</td><td class="up">+22.9%</td></tr>
-        <tr><td class="pn">소 <small>등심</small><span>100g · 1등급</span></td><td class="em">11,923</td><td class="up">+3.0%</td><td class="up">+27.5%</td><td class="up">+30.7%</td></tr>
-        <tr><td class="pn">소 <small>설도</small><span>100g · 1++등급</span></td><td class="em">6,486</td><td class="up">+4.5%</td><td class="up">+40.0%</td><td class="up">+43.4%</td></tr>
-        <tr><td class="pn">소 <small>설도</small><span>100g · 1+등급</span></td><td class="em">5,686</td><td class="up">+15.8%</td><td class="up">+29.9%</td><td class="up">+24.2%</td></tr>
-        <tr><td class="pn">소 <small>설도</small><span>100g · 1등급</span></td><td class="em">5,211</td><td class="up">+13.3%</td><td class="up">+20.5%</td><td class="up">+24.5%</td></tr>
-        <tr><td class="pn">소 <small>양지</small><span>100g · 1++등급</span></td><td class="em">8,081</td><td class="down">-0.2%</td><td class="up">+33.6%</td><td class="up">+37.7%</td></tr>
-        <tr><td class="pn">소 <small>양지</small><span>100g · 1+등급</span></td><td class="em">7,305</td><td class="up">+6.1%</td><td class="up">+11.8%</td><td class="up">+18.7%</td></tr>
-        <tr><td class="pn">소 <small>양지</small><span>100g · 1등급</span></td><td class="em">6,898</td><td class="up">+0.1%</td><td class="up">+22.6%</td><td class="up">+23.6%</td></tr>
-        <tr><td class="pn">소 <small>갈비</small><span>100g · 1++등급</span></td><td class="em">8,528</td><td class="down">-5.5%</td><td class="up">+7.1%</td><td class="down">-6.5%</td></tr>
-        <tr><td class="pn">소 <small>갈비</small><span>100g · 1+등급</span></td><td class="em">7,700</td><td class="up">+4.0%</td><td class="up">+10.6%</td><td class="up">+6.8%</td></tr>
-        <tr><td class="pn">소 <small>갈비</small><span>100g · 1등급</span></td><td class="em">7,093</td><td class="up">+1.3%</td><td class="up">+8.3%</td><td class="up">+6.7%</td></tr>
-        <tr><td class="pn">돼지 <small>앞다리</small><span>100g · 앞다리</span></td><td class="em">1,588</td><td class="up">+3.9%</td><td class="up">+4.1%</td><td class="up">+11.0%</td></tr>
-        <tr><td class="pn">돼지 <small>삼겹살</small><span>100g · 삼겹살</span></td><td class="em">2,777</td><td class="down">-0.2%</td><td class="up">+5.4%</td><td class="up">+8.8%</td></tr>
-        <tr><td class="pn">돼지 <small>갈비</small><span>100g · 갈비</span></td><td class="em">1,497</td><td class="down">-0.9%</td><td class="down">-1.4%</td><td class="up">+5.7%</td></tr>
-        <tr><td class="pn">돼지 <small>목심</small><span>100g · 목심</span></td><td class="em">2,609</td><td class="up">+0.7%</td><td class="up">+6.3%</td><td class="up">+10.9%</td></tr>
-        <tr><td class="pn">수입 소고기 <small>갈비</small><span>100g · 미국산</span></td><td class="em">4,910</td><td class="up">+3.4%</td><td class="up">+9.2%</td><td class="up">+14.8%</td></tr>
-        <tr><td class="pn">수입 소고기 <small>갈비</small><span>100g · 호주산</span></td><td class="em">4,252</td><td class="up">+4.9%</td><td class="down">-2.1%</td><td class="down">-1.2%</td></tr>
-        <tr><td class="pn">수입 소고기 <small>갈비살</small><span>100g · 미국산</span></td><td class="em">5,813</td><td class="down">-4.1%</td><td class="up">+17.6%</td><td class="up">+29.8%</td></tr>
-        <tr><td class="pn">수입 소고기 <small>갈비살</small><span>100g · 호주산</span></td><td class="em">5,680</td><td class="up">+7.0%</td><td class="down">-1.3%</td><td class="up">+28.9%</td></tr>
-        <tr><td class="pn">수입 돼지고기 <small>삼겹살</small><span>100g · 삼겹살</span></td><td class="em">1,565</td><td class="up">+2.8%</td><td class="up">+4.9%</td><td class="up">+2.8%</td></tr>
-        <tr><td class="pn">닭 <small>육계</small><span>1kg · 육계(kg)</span></td><td class="em">5,117</td><td class="down">-1.7%</td><td class="down">-8.9%</td><td class="down">-5.9%</td></tr>
-        <tr><td class="pn">계란 <small>XL10구</small><span>10구 · 일반란</span></td><td class="em">4,003</td><td class="down">-0.2%</td><td class="up">+6.6%</td><td class="up">+14.5%</td></tr>
-        <tr><td class="pn">계란 <small>XL30구</small><span>30구 · 일반란</span></td><td class="em">6,892</td><td class="down">-2.5%</td><td class="up">+5.9%</td><td class="up">+2.5%</td></tr>
-        <tr><td class="pn">우유 <small>흰우유</small><span>1L · 흰우유</span></td><td class="em">2,945</td><td class="down">-1.3%</td><td class="up">+1.6%</td><td class="down">-0.1%</td></tr>
-      </tbody>
-    </table></div></div></details>
-    <details class="more"><summary>수산물 소매가격 (45개)</summary><div class="inner"><div class="tablewrap"><table>
-      <thead><tr><th>품목</th><th>가격</th><th>1주 전</th><th>1년 전</th><th>평년</th></tr></thead>
-      <tbody>
-        <tr><td class="pn">고등어 <small>국산(염장)</small><span>1손 · -</span></td><td class="em">5,253</td><td class="up">+1.7%</td><td class="down">-19.6%</td><td class="down">-16.4%</td></tr>
-        <tr><td class="pn">고등어 <small>국산(신선 냉장)</small><span>1마리 · 大</span></td><td class="em">4,952</td><td class="up">+3.4%</td><td class="up">+11.8%</td><td class="up">+5.6%</td></tr>
-        <tr><td class="pn">고등어 <small>수입산(염장)</small><span>1손 · 大</span></td><td class="em">11,946</td><td class="up">+2.0%</td><td class="up">+17.6%</td><td class="up">+32.1%</td></tr>
-        <tr><td class="pn">꽁치 <small>냉동(수입)</small><span>5마리 · -</span></td><td class="em">7,717</td><td class="down">-1.1%</td><td class="up">+11.2%</td><td class="up">+11.1%</td></tr>
-        <tr><td class="pn">갈치 <small>국산(냉장)</small><span>1마리 · 大</span></td><td class="em">13,807</td><td class="up">+1.2%</td><td class="up">+9.4%</td><td class="up">+2.9%</td></tr>
-        <tr><td class="pn">갈치 <small>국산(냉장)</small><span>1마리 · 中</span></td><td class="em">7,279</td><td class="down">-15.8%</td><td class="up">+4.3%</td><td class="up">+5.6%</td></tr>
-        <tr><td class="pn">갈치 <small>국산(냉장)</small><span>1마리 · 小</span></td><td class="em">4,911</td><td class="up">+3.2%</td><td class="up">+27.1%</td><td class="up">+28.1%</td></tr>
-        <tr><td class="pn">갈치 <small>국산(냉동)</small><span>1마리 · 中</span></td><td class="em">5,183</td><td class="down">-8.4%</td><td class="up">+1.5%</td><td class="up">+8.8%</td></tr>
-        <tr><td class="pn">조기 <small>참조기(신선 냉장)</small><span>1마리 · 中</span></td><td class="em">1,698</td><td class="up">+9.8%</td><td class="up">+6.9%</td><td class="up">+6.9%</td></tr>
-        <tr><td class="pn">조기 <small>참조기(신선 냉장)</small><span>1마리 · 小</span></td><td class="em">1,314</td><td class="up">+1.3%</td><td class="up">+10.1%</td><td class="up">+9.2%</td></tr>
-        <tr><td class="pn">조기 <small>참조기(냉동)</small><span>1마리 · 中</span></td><td class="em">1,788</td><td class="up">+8.0%</td><td class="down">-24.8%</td><td class="down">-17.9%</td></tr>
-        <tr><td class="pn">조기 <small>참조기(냉동)</small><span>1마리 · 小</span></td><td class="em">1,422</td><td class="mut">-</td><td class="up">+8.1%</td><td class="up">+3.6%</td></tr>
-        <tr><td class="pn">조기 <small>굴비</small><span>1마리 · 中</span></td><td class="em">3,110</td><td class="up">+16.9%</td><td class="up">+24.8%</td><td class="up">+20.1%</td></tr>
-        <tr><td class="pn">명태 <small>냉동(원양수입통합)</small><span>1마리 · 大</span></td><td class="em">3,824</td><td class="down">-12.2%</td><td class="down">-1.6%</td><td class="down">-1.7%</td></tr>
-        <tr><td class="pn">명태 <small>냉동(원양수입통합)</small><span>1마리 · 中</span></td><td class="em">2,788</td><td class="down">-0.4%</td><td class="up">+1.4%</td><td class="up">+1.4%</td></tr>
-        <tr><td class="pn">명태 <small>냉동가공</small><span>1kg · 中</span></td><td class="em">7,139</td><td class="down">-9.8%</td><td class="down">-10.3%</td><td class="down">-20.1%</td></tr>
-        <tr><td class="pn">삼치 <small>냉장</small><span>1마리 · 大</span></td><td class="em">7,827</td><td class="up">+2.9%</td><td class="down">-3.2%</td><td class="down">-3.2%</td></tr>
-        <tr><td class="pn">물오징어 <small>연근해(냉동)</small><span>1마리 · 大</span></td><td class="em">6,408</td><td class="up">+1.9%</td><td class="up">+14.7%</td><td class="up">+15.5%</td></tr>
-        <tr><td class="pn">물오징어 <small>연근해(냉동)</small><span>1마리 · 中</span></td><td class="em">5,125</td><td class="up">+12.0%</td><td class="down">-0.6%</td><td class="down">-0.6%</td></tr>
-        <tr><td class="pn">물오징어 <small>원양(냉동)</small><span>1마리 · 中</span></td><td class="em">5,469</td><td class="up">+5.2%</td><td class="up">+23.2%</td><td class="up">+18.7%</td></tr>
-        <tr><td class="pn">물오징어 <small>원양(냉동)</small><span>1마리 · 小</span></td><td class="em">3,326</td><td class="down">-17.8%</td><td class="up">+8.7%</td><td class="up">+12.7%</td></tr>
-        <tr><td class="pn">마른멸치<span>100g · 대멸</span></td><td class="em">2,499</td><td class="down">-1.1%</td><td class="up">+5.2%</td><td class="up">+1.5%</td></tr>
-        <tr><td class="pn">마른멸치<span>100g · 중멸</span></td><td class="em">2,955</td><td class="up">+11.0%</td><td class="up">+2.6%</td><td class="up">+1.3%</td></tr>
-        <tr><td class="pn">마른멸치<span>100g · 세멸</span></td><td class="em">3,590</td><td class="up">+0.1%</td><td class="up">+16.8%</td><td class="up">+13.5%</td></tr>
-        <tr><td class="pn">마른오징어<span>10마리 · -</span></td><td class="em">83,661</td><td class="up">+3.5%</td><td class="up">+7.3%</td><td class="up">+7.5%</td></tr>
-        <tr><td class="pn">김 <small>마른김</small><span>10장 · -</span></td><td class="em">1,438</td><td class="up">+0.2%</td><td class="up">+5.3%</td><td class="up">+4.4%</td></tr>
-        <tr><td class="pn">김 <small>구운김</small><span>10장 · -</span></td><td class="em">2,083</td><td class="up">+0.4%</td><td class="up">+3.2%</td><td class="up">+1.9%</td></tr>
-        <tr><td class="pn">마른미역<span>100g · -</span></td><td class="em">3,109</td><td class="mut">+0.0%</td><td class="up">+2.3%</td><td class="up">+1.6%</td></tr>
-        <tr><td class="pn">굴<span>1kg · -</span></td><td class="em">24,296</td><td class="down">-3.2%</td><td class="down">-0.3%</td><td class="down">-5.8%</td></tr>
-        <tr><td class="pn">수입조기 <small>부세수입(냉동)</small><span>1마리 · -</span></td><td class="em">4,668</td><td class="up">+0.3%</td><td class="up">+2.3%</td><td class="up">+12.2%</td></tr>
-        <tr><td class="pn">새우젓<span>1kg · -</span></td><td class="em">20,885</td><td class="mut">+0.0%</td><td class="up">+48.6%</td><td class="up">+45.6%</td></tr>
-        <tr><td class="pn">멸치액젓<span>1kg · -</span></td><td class="em">5,697</td><td class="up">+0.6%</td><td class="up">+4.1%</td><td class="up">+6.7%</td></tr>
-        <tr><td class="pn">천일염<span>5kg · -</span></td><td class="em">10,712</td><td class="down">-2.8%</td><td class="up">+27.4%</td><td class="up">+10.2%</td></tr>
-        <tr><td class="pn">전복 <small>냉장</small><span>5마리 · -</span></td><td class="em">13,401</td><td class="up">+2.0%</td><td class="up">+19.2%</td><td class="up">+9.6%</td></tr>
-        <tr><td class="pn">새우 <small>흰다리(수입)</small><span>10마리 · -</span></td><td class="em">5,258</td><td class="up">+2.7%</td><td class="down">-1.6%</td><td class="up">+3.7%</td></tr>
-        <tr><td class="pn">꽃게 <small>냉동</small><span>1kg · -</span></td><td class="em">16,341</td><td class="down">-1.2%</td><td class="down">-28.9%</td><td class="down">-28.9%</td></tr>
-        <tr><td class="pn">홍합 <small>깐홍합(냉장)</small><span>100g · -</span></td><td class="em">2,869</td><td class="up">+3.1%</td><td class="down">-10.5%</td><td class="down">-6.3%</td></tr>
-        <tr><td class="pn">홍합 <small>안깐홍합(냉장)</small><span>1kg · -</span></td><td class="em">3,651</td><td class="down">-0.1%</td><td class="down">-6.1%</td><td class="down">-12.9%</td></tr>
-        <tr><td class="pn">가리비 <small>해만가리비(홍가리비)</small><span>1kg · -</span></td><td class="em">6,643</td><td class="down">-17.8%</td><td class="down">-6.5%</td><td class="down">-9.3%</td></tr>
-        <tr><td class="pn">건다시마 <small>완도산</small><span>100g · -</span></td><td class="em">3,242</td><td class="up">+0.7%</td><td class="up">+1.6%</td><td class="down">-6.7%</td></tr>
-        <tr><td class="pn">바지락 <small>냉장</small><span>1kg · -</span></td><td class="em">10,985</td><td class="up">+7.3%</td><td class="up">+0.4%</td><td class="up">+0.4%</td></tr>
-        <tr><td class="pn">고등어필렛 <small>수입</small><span>1kg · -</span></td><td class="em">20,693</td><td class="down">-15.2%</td><td class="up">+11.0%</td><td class="up">+11.0%</td></tr>
-        <tr><td class="pn">고등어필렛 <small>국산</small><span>1kg · -</span></td><td class="em">16,471</td><td class="up">+0.2%</td><td class="down">-10.4%</td><td class="down">-10.4%</td></tr>
-        <tr><td class="pn">낙지 <small>수입(냉동)</small><span>100g · -</span></td><td class="em">2,334</td><td class="down">-0.1%</td><td class="mut">-</td><td class="mut">-</td></tr>
-        <tr><td class="pn">꼬막 <small>국산(새꼬막)</small><span>1kg · -</span></td><td class="em">8,369</td><td class="down">-12.9%</td><td class="mut">-</td><td class="mut">-</td></tr>
-      </tbody>
-    </table></div></div></details>
   </section>
   <section class="card prose">
     <h2>표 읽는 법</h2>
     <ul>
+      <li>품목마다 대표 품종의 가격을 실었습니다. 도매가격이 있으면 도매, 없으면 소매가격입니다. 다른 품종과 등급은 품목을 눌러 확인하세요.</li>
       <li>가격 단위는 원이며, 품목마다 조사 단위(20kg, 10kg, 1포기 등)가 다릅니다. 1주 전, 1년 전, 평년 칸은 그때 가격과 비교한 등락률입니다.</li>
       <li>평년은 최근 5년 가운데 가장 높은 해와 낮은 해를 뺀 3년 평균입니다.</li>
       <li>붉은색은 비교 시점보다 오른 것, 푸른색은 내린 것입니다.</li>
@@ -508,6 +228,19 @@
   <p><a href="../about/">사이트 소개</a> · <a href="../privacy/">개인정보처리방침</a> · <a href="../contact/">문의</a></p>
 </footer>
 </main>
-
+<script>
+(function () {
+  var q = document.getElementById("q"); if (!q) return;
+  q.addEventListener("input", function () {
+    var v = q.value.trim(), any = false;
+    Array.prototype.forEach.call(document.querySelectorAll(".itemgroup"), function (g) {
+      var shown = 0;
+      Array.prototype.forEach.call(g.querySelectorAll("a"), function (a) { var ok = !v || a.textContent.indexOf(v) >= 0; a.hidden = !ok; if (ok) shown++; });
+      g.hidden = !shown; if (shown) any = true;
+    });
+    document.getElementById("qnone").hidden = any;
+  });
+})();
+</script>
 </body>
 </html>
