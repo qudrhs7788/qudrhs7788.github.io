@@ -72,6 +72,10 @@ const CATS = [
   ] }
 ];
 
+/* 메뉴 그림: 분류별 기본 그림과 메뉴별 예외. 그림은 assets/menu-icons.svg 에 있다 */
+const CAT_ICON = { stew: "stew", stirfry: "pan", grill: "grill", braise: "pot", rice: "rice", noodle: "noodle", snack: "snack", fry: "chicken", side: "side" };
+const ICON = { "소고기무국": "soup", "미역국": "soup", "황태해장국": "soup", "홍합탕": "soup", "굴국밥": "soup", "고등어구이": "fish", "삼치구이": "fish", "갈치조림": "fish", "고등어조림": "fish", "계란찜": "stew", "김밥": "gimbap", "잡채": "noodle" };
+
 const kindOf = (x) => { const k = String(x.kind || "").replace(/\([^)]*\)\s*$/, "").trim(); return k && k !== x.item && k !== x.unit ? k : ""; };
 
 /* 조사 단위를 수량과 단위로 나눈다. "10kg(그물망 3포기)" → 10000 g, "30구" → 30 구 */
@@ -118,7 +122,7 @@ function compute(prices) {
       });
       if (missing.includes("main") || !ings.length) return null;
       const cost = ings.reduce((s, r) => s + r.cost, 0), prev = ings.reduce((s, r) => s + r.prev, 0);
-      return { n: m.n, p: m.p, x: m.x, note: m.note, cat: c.id, catName: c.name, ings, missing, cost, prev, diff: cost - prev, pct: prev > 0 ? (cost - prev) / prev * 100 : 0 };
+      return { icon: ICON[m.n] || CAT_ICON[c.id] || "side", n: m.n, p: m.p, x: m.x, note: m.note, cat: c.id, catName: c.name, ings, missing, cost, prev, diff: cost - prev, pct: prev > 0 ? (cost - prev) / prev * 100 : 0 };
     }).filter(Boolean)
   })).filter((c) => c.menus.length);
 }

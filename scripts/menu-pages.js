@@ -16,10 +16,11 @@ module.exports = function (h) {
   const amount = (n, u) => u === "g" && n >= 1000 ? num(n / 1000) + "kg" : u === "ml" && n >= 1000 ? num(n / 1000) + "L" : num(n) + u;
   const foot = `자료: ${esc(d.source || "한국농수산식품유통공사 KAMIS 농산물유통정보")}의 전국 평균 조사가격으로 계산했습니다. 분량과 판매가는 예시이며 공식 기준이 아닙니다. 가게의 실제 분량과 구매 가격으로 고쳐서 보세요.`;
 
+  const icon = (m, base, big) => `<svg class="micon${big ? " big" : ""}" aria-hidden="true"><use href="${base}assets/menu-icons.svg#${m.icon}"/></svg>`;
   const ups = all.filter((m) => m.pct > 0.05).sort((a, b) => b.pct - a.pct);
   const downs = all.filter((m) => m.pct < -0.05).sort((a, b) => a.pct - b.pct);
   const moverList = (arr, base, n) => arr.length ? `<ul class="rows">${arr.slice(0, n).map((m) => `
-      <li><span class="k"><a href="${base}${enc(m.n)}/">${esc(m.n)}</a> <small>1인분 ${won(Math.round(m.cost))}원</small></span><span class="v ${cls(m.pct)}">${sign(m.pct)} <small>${sw(m.diff)}</small></span></li>`).join("")}
+      <li class="mli">${icon(m, base ? "" : "../")}<span class="k"><a href="${base}${enc(m.n)}/">${esc(m.n)}</a> <small>1인분 ${won(Math.round(m.cost))}원</small></span><span class="v ${cls(m.pct)}">${sign(m.pct)} <small>${sw(m.diff)}</small></span></li>`).join("")}
     </ul>` : `<p class="hint">해당 메뉴가 없습니다.</p>`;
 
   const script = `(function () {
@@ -93,7 +94,7 @@ module.exports = function (h) {
       foot,
       body: () => `<section class="hero">
     <span class="eyebrow">${dateK} 시세 기준 · ${esc(m.catName)}</span>
-    <h1>${esc(m.n)} 원가</h1>
+    <h1 class="mhead">${icon(m, "../../", true)}${esc(m.n)} 원가</h1>
     <p class="lede">${esc(lead)} 분량은 예시이니 가게 기준으로 고쳐 보세요.</p>
   </section>
   <section class="result" aria-live="polite">
@@ -183,7 +184,7 @@ ${cats.map((c) => `  <section class="card" id="${c.id}">
     <div class="tablewrap"><table>
       <thead><tr><th>메뉴</th><th>1인분 주재료비</th><th>1주 전 대비</th></tr></thead>
       <tbody>${c.menus.map((m) => `
-        <tr><td class="pn"><a href="${enc(m.n)}/">${esc(m.n)}</a>${m.ings.some((r) => r.manual) ? " <small>예시가 포함</small>" : ""}<span>${esc(m.ings.slice(0, 3).map((r) => r.name).join(", "))}${m.ings.length > 3 ? " 등" : ""}</span></td><td class="em">${won(Math.round(m.cost))}</td><td class="${cls(m.pct)}">${sign(m.pct)}</td></tr>`).join("")}
+        <tr><td class="pn"><div class="mcell">${icon(m, "../")}<div><a href="${enc(m.n)}/">${esc(m.n)}</a>${m.ings.some((r) => r.manual) ? " <small>예시가 포함</small>" : ""}<span>${esc(m.ings.slice(0, 3).map((r) => r.name).join(", "))}${m.ings.length > 3 ? " 등" : ""}</span></div></div></td><td class="em">${won(Math.round(m.cost))}</td><td class="${cls(m.pct)}">${sign(m.pct)}</td></tr>`).join("")}
       </tbody>
     </table></div>
   </section>`).join("\n")}

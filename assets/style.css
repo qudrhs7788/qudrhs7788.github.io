@@ -251,3 +251,12 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 .mrows .k b { color: var(--ink); }
 .mrows .k .inputwrap.mp { display: flex; width: 112px; max-width: 100%; margin-top: 6px; }
 .mrows .k small { display: block; }
+/* 메뉴 그림 */
+.micon { flex: none; width: 40px; height: 40px; padding: 7px; box-sizing: border-box; border-radius: 12px; background: var(--accent-soft); color: var(--accent); }
+.micon.big { width: 52px; height: 52px; padding: 9px; border-radius: 16px; }
+.mcell { display: flex; align-items: center; gap: 10px; }
+.mcell > div { min-width: 0; }
+.mhead { display: flex; align-items: center; gap: 12px; }
+.rows li.mli { align-items: center; }
+.rows li.mli .k { flex: 1 1 0; min-width: 0; }
+.rows li.mli .k small { display: block; }
