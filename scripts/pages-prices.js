@@ -16,13 +16,15 @@ module.exports = function (h) {
   const pct = (a, b) => (a && b ? (a - b) / b * 100 : null);
   const chg = (p) => p == null ? '<td class="mut">-</td>' :
     `<td class="${p > 0.05 ? "up" : p < -0.05 ? "down" : "mut"}">${p > 0 ? "+" : ""}${p.toFixed(1)}%</td>`;
-  const name = (x) => esc(x.item) + (x.kind && x.kind !== x.item ? ` <small>${esc(x.kind)}</small>` : "");
+  // 품종 표기에서 "(4kg)" 같은 단위 꼬리를 떼고, 품목명이나 단위와 같으면 생략
+  const kindOf = (x) => { const k = String(x.kind || "").replace(/\([^)]*\)\s*$/, "").trim(); return k && k !== x.item && k !== x.unit ? k : ""; };
+  const name = (x) => esc(x.item) + (kindOf(x) ? ` <small>${esc(kindOf(x))}</small>` : "");
   const cats = d.categories || {};
 
   const table = (rows) => `<div class="tablewrap"><table>
-      <thead><tr><th>품목</th><th>등급</th><th>단위</th><th>가격</th><th>1주 전 대비</th><th>1년 전 대비</th><th>평년 대비</th></tr></thead>
+      <thead><tr><th>품목</th><th>가격</th><th>1주 전</th><th>1년 전</th><th>평년</th></tr></thead>
       <tbody>${rows.map((x) => `
-        <tr><td>${name(x)}</td><td>${esc(x.rank)}</td><td>${esc(x.unit)}</td><td class="em">${won(x.today)}</td>${chg(pct(x.today, x.w1))}${chg(pct(x.today, x.y1))}${chg(pct(x.today, x.avg))}</tr>`).join("")}
+        <tr><td class="pn">${name(x)}<span>${esc(x.unit)} · ${esc(x.rank)}</span></td><td class="em">${won(x.today)}</td>${chg(pct(x.today, x.w1))}${chg(pct(x.today, x.y1))}${chg(pct(x.today, x.avg))}</tr>`).join("")}
       </tbody>
     </table></div>`;
   const byCat = (list) => Object.keys(cats).map((c) => [c, list.filter((x) => String(x.cat) === String(c))]).filter((p) => p[1].length);
@@ -69,7 +71,7 @@ ${byCat(d.wholesale).map(([c, rows]) => `  <section class="card" id="w${c}">
   <section class="card prose">
     <h2>표 읽는 법</h2>
     <ul>
-      <li>가격 단위는 원이며, 품목마다 조사 단위(20kg, 10kg, 1포기 등)가 다릅니다.</li>
+      <li>가격 단위는 원이며, 품목마다 조사 단위(20kg, 10kg, 1포기 등)가 다릅니다. 1주 전, 1년 전, 평년 칸은 그때 가격과 비교한 등락률입니다.</li>
       <li>평년은 최근 5년 가운데 가장 높은 해와 낮은 해를 뺀 3년 평균입니다.</li>
       <li>붉은색은 비교 시점보다 오른 것, 푸른색은 내린 것입니다.</li>
     </ul>

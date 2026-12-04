@@ -200,3 +200,5 @@ td.down, .v.down { color: var(--down); font-weight: 700; }
 .mut { color: var(--muted); font-weight: 500; }
 td small, .v small { font-weight: 500; color: var(--muted); }
 h2 small { font-size: 13px; }
+td.pn { white-space: normal; min-width: 96px; line-height: 1.35; }
+td.pn span { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
