@@ -95,7 +95,15 @@ module.exports = function (h) {
     const siblings = cats.find((c) => c.id === m.cat).menus.filter((o) => o !== m);
     const main = m.ings[0];
     const lead = `${dateK} 조사 시세로 계산한 ${m.n} 1인분 주재료비는 ${won(Math.round(m.cost))}원입니다. ${Math.abs(m.pct) <= 0.05 ? "1주 전과 같습니다." : `1주 전보다 ${Math.abs(m.pct).toFixed(1)}% ${m.pct > 0 ? "올랐습니다" : "내렸습니다"}.`}`;
+    const top = m.ings.slice().sort((a, b) => b.cost - a.cost)[0];
+    const faq = [
+      [`${m.n} 1인분 원가는 얼마인가요?`, `${dateK} 식자재 시세 기준으로 주재료비는 약 ${won(Math.round(m.cost))}원입니다.${m.x ? ` 양념·기타 ${won(m.x)}원(예시)을 더하면 약 ${won(Math.round(total))}원입니다.` : ""} 분량은 성인 1인분을 가정한 예시입니다.`],
+      ...(m.p ? [[`${m.n} 원가율은 얼마나 되나요?`, `판매가를 ${won(m.p)}원(예시)으로 보면 재료비 원가율은 약 ${(total / m.p * 100).toFixed(1)}%입니다. 원가율을 35%에 맞추려면 판매가는 약 ${won(Math.ceil(total / 0.35 / 100) * 100)}원이 됩니다.`]] : []),
+      [`${m.n}에서 재료비 비중이 가장 큰 재료는 무엇인가요?`, `${top.name}입니다. 1인분에 약 ${won(Math.round(top.cost))}원으로 주재료비의 ${Math.round(top.cost / m.cost * 100)}%를 차지합니다.`],
+      [`${m.n} 원가는 지난주보다 올랐나요?`, Math.abs(m.pct) <= 0.05 ? "1주 전 시세로 계산한 값과 같습니다." : `1주 전 시세로 계산한 ${won(Math.round(m.prev))}원보다 ${Math.abs(m.pct).toFixed(1)}% ${m.pct > 0 ? "올랐습니다" : "내렸습니다"}.`]
+    ];
     return {
+      faq, modified: d.date,
       slug: "menus/" + dir(m.n), kind: "item", short: m.n + " 원가",
       title: `${m.n} 원가 (${D.short} 시세 기준)`,
       desc: esc(`${lead} ${m.ings.map((r) => r.name).join(", ")} 가격과 원가율, 여러 인분 필요량을 함께 계산합니다.`),
@@ -151,6 +159,10 @@ ${[30, 35, 40].map((t) => `      <li><span class="k">원가율 ${t}%에 맞는 �
     </ul>
     <p class="hint">손질 전 구매 중량 기준입니다. 다듬으면서 버리는 양은 재료마다 다르니 여유를 두고 주문하세요.</p>
   </section>
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    ${faq.map(([q, a]) => `<div><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join("\n    ")}
+  </section>
   <section class="card prose">
     <h2>이 숫자는 어떻게 나왔나요</h2>
     <ul>
@@ -170,6 +182,7 @@ ${[30, 35, 40].map((t) => `      <li><span class="k">원가율 ${t}%에 맞는 �
   };
 
   const index = {
+    modified: d.date,
     slug: "menus", kind: "info", short: "메뉴별 원가",
     title: `메뉴별 원가 (${D.short} 시세 기준)`,
     tile: `제육볶음, 된장찌개 등 ${all.length}개 메뉴의 1인분 주재료비를 오늘 시세로 계산하고 1주 전과 비교합니다.`,
@@ -218,5 +231,8 @@ ${cats.map((c) => `  <section class="card" id="${c.id}">
     <div class="chips"><a href="menus/">메뉴 ${all.length}개 전체 보기</a></div>
   </section>`;
 
-  return { pages: [index, ...all.map(page)], home };
+  /* 품목별로 그 재료를 쓰는 메뉴 */
+  const byItem = {};
+  all.forEach((m) => m.ings.forEach((r) => { if (r.item) (byItem[r.item] = byItem[r.item] || []).push({ n: m.n, href: "menus/" + enc(m.n) + "/" }); }));
+  return { pages: [index, ...all.map(page)], home, byItem };
 };

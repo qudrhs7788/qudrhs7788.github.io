@@ -209,6 +209,22 @@ module.exports = function (h) {
   paint();
 })();`;
 
+  /* ---------- 메뉴별 원가 ---------- */
+  const menu = require("./menu-pages.js")({ won, esc, d, D, dateK, dir, hrefOfItem: (name) => items.has(name) ? "prices/" + hrefOf(items.get(name)) : "" });
+
+  /* ---------- 1kg(또는 1개) 환산 가격 ---------- */
+  const unitOf = require("./menus.js").unitOf;
+  const per1 = (x) => {
+    const { qty, u } = unitOf(x.unit);
+    if (u === "g") return qty === 1000 ? null : { v: x.today / qty * 1000, l: "1kg" };
+    if (u === "ml") return qty === 1000 ? null : { v: x.today / qty * 1000, l: "1L" };
+    return qty > 1 ? { v: x.today / qty, l: "1" + u } : null;
+  };
+  const faqHtml = (faq) => `<section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    ${faq.map(([q, a]) => `<div><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join("\n    ")}
+  </section>`;
+
   /* ---------- 품목·품종 상세 페이지 ---------- */
   const detail = (g) => {
     const { row: x, label } = rep(g);
@@ -217,7 +233,14 @@ module.exports = function (h) {
     const sent = summary(x);
     const siblings = g.kind ? g.parent.kinds.filter((o) => o !== g) : itemList.filter((o) => String(o.cat) === String(g.cat) && o !== g);
     const reg = regions.length ? regionTable(g.wholesale, (r) => esc(kindOf(r) || r.item)) : "";
+    const p1 = per1(x), uses = menu.byItem[g.item] || [];
+    const faq = [[`${what} 가격은 얼마인가요?`, `${dateK} 조사 기준 전국 평균 ${label}가격은 ${won(x.today)}원입니다.`]];
+    if (p1) faq.push([`${g.name} ${p1.l} 가격은 얼마인가요?`, `${x.unit} ${label}가격 ${won(x.today)}원을 나누어 계산하면 ${p1.l}에 약 ${won(Math.round(p1.v))}원입니다(${dateK} 조사, ${x.rank && x.rank !== k ? x.rank + " " : ""}기준).`]);
+    if (sent) faq.push([`${g.name} 가격은 올랐나요, 내렸나요?`, `${what} ${label}가격은 ${sent}`]);
+    const r0 = g.retail.find((r) => r.rank === "상품") || g.retail[0];
+    if (g.wholesale.length && r0) faq.push([`${g.name} 소매가격은 얼마인가요?`, `마트와 전통시장에서 조사한 ${g.item}${kindOf(r0) ? " " + kindOf(r0) : ""} ${r0.unit} 소매가격은 ${won(r0.today)}원입니다(${dateK} 조사).`]);
     return {
+      faq, modified: d.date, source: "https://www.kamis.or.kr/",
       rawScript: watchScript,
       slug: slugOf(g), kind: "item", short: g.name + " 시세",
       title: `${g.name} 시세 · ${label}가격 (${D.short})`,
@@ -243,6 +266,13 @@ module.exports = function (h) {
     <h2>품종·부위별로 보기</h2>
     <div class="chips">${g.kinds.map((o) => `<a href="../${hrefOf(o)}">${esc(o.kind)}</a>`).join("")}</div>
   </section>` : ""}
+  ${p1 ? `<section class="card">
+    <h2>${p1.l}로 환산하면</h2>
+    <ul class="rows">
+      <li><span class="k">${esc(what)} <small>${label}가격</small></span><span class="v">${won(x.today)}원</span></li>
+      <li class="sum"><span class="k">${p1.l}당</span><span class="v">약 ${won(Math.round(p1.v))}원</span></li>
+    </ul>
+  </section>` : ""}
   ${g.wholesale.length ? `<section class="card">
     <h2>${esc(g.name)} 도매가격</h2>
     ${wideTable(g.wholesale)}
@@ -257,6 +287,12 @@ module.exports = function (h) {
     ${reg}
     <p class="hint">단위: 원. 푸른색은 가장 싼 지역, 붉은색은 가장 비싼 지역입니다. <a href="../regions/">전체 지역별 시세</a></p>
   </section>` : ""}
+  ${uses.length ? `<section class="card">
+    <h2>${esc(g.item)}${/[가-힣]$/.test(g.item) && (g.item.charCodeAt(g.item.length - 1) - 44032) % 28 ? "을" : "를"} 쓰는 메뉴</h2>
+    <div class="chips">${uses.map((u) => `<a href="../../${u.href}">${esc(u.n)}</a>`).join("")}</div>
+    <p class="hint">오늘 시세로 계산한 메뉴별 1인분 원가를 볼 수 있습니다.</p>
+  </section>` : ""}
+  ${faqHtml(faq)}
   <section class="card prose">
     <h2>가격 읽는 법</h2>
     <ul>
@@ -382,8 +418,9 @@ ${byCat.map(([c, list]) => { const t = regionTable(list.filter((it) => it.wholes
   }] : [];
 
   /* ---------- 전체 시세 ---------- */
-  const quick = (base) => `<div class="chips">${regions.length ? `<a href="${base}prices/regions/">지역별 시세</a>` : ""}${snaps.length ? `<a href="${base}briefing/">주간 브리핑</a>` : ""}</div>`;
+  const quick = (base) => `<div class="chips"><a href="${base}prices/1kg/">1kg 가격표</a><a href="${base}prices/monthly/">한 달 변동</a><a href="${base}prices/yearly/">1년 변동</a>${regions.length ? `<a href="${base}prices/regions/">지역별 시세</a>` : ""}${snaps.length ? `<a href="${base}briefing/">주간 브리핑</a>` : ""}</div>`;
   const index = {
+    modified: d.date, source: "https://www.kamis.or.kr/",
     slug: "prices", kind: "info", short: "오늘의 식자재 시세",
     title: `식자재 도매 시세 (${D.short} 조사)`,
     tile: `${D.short} 조사 기준 농수축산물 ${itemList.length}개 품목의 도매·소매 가격과 등락을 정리했습니다.`,
@@ -407,7 +444,7 @@ ${byCat.map(([c, list]) => { const t = regionTable(list.filter((it) => it.wholes
     ${moverList(downs, "down", "", 7)}
   </section>
 ${byCat.map(([c, list]) => `  <section class="card" id="c${c}">
-    <h2>${esc(cats[c])}</h2>
+    <h2><a href="${enc(cats[c])}/">${esc(cats[c])}</a></h2>
     ${catTable(list, "")}
   </section>`).join("\n")}
   <section class="card prose">
@@ -451,9 +488,100 @@ ${byCat.map(([c, list]) => `  <section class="card" id="c${c}">
     }))])
   };
 
-  /* ---------- 메뉴별 원가 ---------- */
-  const menu = require("./menu-pages.js")({ won, esc, d, D, dateK, dir, hrefOfItem: (name) => items.has(name) ? "prices/" + hrefOf(items.get(name)) : "" });
   index.home.menus = menu.home;
 
-  return [index, ...menu.pages, ...regionPage, ...briefingIndex, ...snaps.map(briefingPage), ...itemList.map(detail), ...kindList.map(detail)];
+  /* ---------- 부류별 시세, 1kg 가격표, 기간별 변동 ---------- */
+  const catSlug = (c) => "prices/" + dir(cats[c]);
+  const nameCell = (it, x) => `<td class="pn"><a href="../${hrefOf(it)}">${esc(it.item)}</a>${kindOf(x) ? ` <small>${esc(kindOf(x))}</small>` : ""}<span>${tail(x)}</span></td>`;
+  const kgTable = (list) => `<div class="tablewrap"><table>
+      <thead><tr><th>품목</th><th>환산 가격</th><th>1주 전</th></tr></thead>
+      <tbody>${list.map((it) => { const r = rep(it), x = r.row, q = per1(x); return `
+        <tr><td class="pn"><a href="../${hrefOf(it)}">${esc(it.item)}</a>${kindOf(x) ? ` <small>${esc(kindOf(x))}</small>` : ""}<span>${tail(x)} ${won(x.today)}원</span></td><td class="em">${q ? `${won(Math.round(q.v))}<small> /${q.l.replace(/^1/, "")}</small>` : `${won(x.today)}<small> /${esc(x.unit)}</small>`}</td>${chg(pct(x.today, x.w1))}</tr>`; }).join("")}
+      </tbody>
+    </table></div>`;
+  const catPages = byCat.map(([c, list]) => {
+    const mv = list.map((it) => ({ it, x: rep(it).row })).map((v) => ({ ...v, p: pct(v.x.today, v.x.w1) })).filter((v) => v.p != null);
+    const up = mv.filter((v) => v.p > 0.05).sort((a, b) => b.p - a.p), dn = mv.filter((v) => v.p < -0.05).sort((a, b) => a.p - b.p);
+    const lead = `${dateK} 조사 기준 ${cats[c]} ${list.length}개 품목 가운데 1주 전보다 ${up.length}개가 오르고 ${dn.length}개가 내렸습니다.`;
+    const faq = [[`${cats[c]} 가격은 지난주보다 올랐나요?`, lead + (up[0] ? ` 가장 많이 오른 품목은 ${up[0].it.item}(${sign(up[0].p)})` : "") + (dn[0] ? `${up[0] ? "," : ""} 가장 많이 내린 품목은 ${dn[0].it.item}(${sign(dn[0].p)})입니다.` : up[0] ? "입니다." : "")]];
+    return {
+      slug: catSlug(c), kind: "item", short: cats[c] + " 시세", faq, modified: d.date, source: "https://www.kamis.or.kr/",
+      title: `${cats[c]} 시세 · 도매가격 (${D.short})`,
+      desc: esc(`${lead} ${list.slice(0, 6).map((it) => it.item).join(", ")} 등 품목별 가격과 1kg 환산 가격.`),
+      foot,
+      body: () => `<section class="hero">
+    <span class="eyebrow">${dateK} 조사</span>
+    <h1>${esc(cats[c])} 시세</h1>
+    <p class="lede">${esc(lead)}</p>
+    <div class="chips">${byCat.filter(([o]) => o !== c).map(([o]) => `<a href="../${enc(cats[o])}/">${esc(cats[o])}</a>`).join("")}</div>
+  </section>
+  <section class="card">
+    <div class="grid2">
+      <div><h3 class="mini up">1주 전보다 오른 품목</h3>${moverList(up, "up", "../", 5)}</div>
+      <div><h3 class="mini down">1주 전보다 내린 품목</h3>${moverList(dn, "down", "../", 5)}</div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>${esc(cats[c])} 품목별 가격</h2>
+    ${kgTable(list)}
+    <p class="hint">단위: 원. 대표 품종의 가격이며, 도매가격이 있으면 도매, 없으면 소매가격입니다. 환산 가격은 조사 단위 가격을 1kg(또는 1개)로 나눈 값이고, 품목 아래 작은 글씨가 조사 단위와 원래 가격입니다.</p>
+  </section>
+  ${faqHtml(faq)}
+  <section class="card prose"><p><a href="../">전체 시세 보기</a> · <a href="../1kg/">식자재 1kg 가격표</a> · <a href="../../menus/">메뉴별 원가</a></p></section>`
+    };
+  });
+  const kgRows = itemList.map((it) => ({ it, x: rep(it).row })).filter((v) => { const q = per1(v.x); return q && q.l === "1kg"; });
+  const kgPage = {
+    slug: "prices/1kg", kind: "item", short: "식자재 1kg 가격표", modified: d.date, source: "https://www.kamis.or.kr/",
+    title: `식자재 1kg 가격표 (${D.short})`,
+    desc: `${dateK} 조사 기준 양파, 배추, 무, 감자, 돼지고기, 소고기 등 ${kgRows.length}개 품목의 가격을 1kg 기준으로 환산한 표입니다.`,
+    faq: ["양파", "감자", "무", "돼지"].filter((n) => items.has(n)).map((n) => { const it = items.get(n), x = rep(it).row, q = per1(x); return q ? [`${n} 1kg 가격은 얼마인가요?`, `${dateK} 조사 기준 ${n}${kindOf(x) ? " " + kindOf(x) : ""} ${x.unit} ${rep(it).label}가격 ${won(x.today)}원을 환산하면 1kg에 약 ${won(Math.round(q.v))}원입니다.`] : null; }).filter(Boolean),
+    foot,
+    body: () => `<section class="hero">
+    <span class="eyebrow">${dateK} 조사</span>
+    <h1>식자재 1kg 가격표</h1>
+    <p class="lede">20kg 상자, 100g처럼 품목마다 다른 조사 단위를 1kg 기준으로 바꿔 한눈에 비교할 수 있게 정리했습니다.</p>
+  </section>
+${byCat.map(([c, list]) => { const l = list.filter((it) => kgRows.some((v) => v.it === it)); return l.length ? `  <section class="card">
+    <h2>${esc(cats[c])}</h2>
+    ${kgTable(l)}
+  </section>` : ""; }).join("\n")}
+  ${faqHtml(kgPage.faq)}
+  <section class="card prose">
+    <h2>환산 기준</h2>
+    <p>조사 단위 가격을 무게로 나눈 단순 환산입니다. 상자째 사는 도매가격을 나눈 값이라 낱개로 살 때의 가격과는 다릅니다. 축산물은 100g 소비자가격을 10배 한 값입니다.</p>
+    <p><a href="../">전체 시세 보기</a></p>
+  </section>`
+  };
+  const spanPage = (field, slug, word, short) => {
+    const mv = itemList.map((it) => ({ it, x: rep(it).row })).filter((v) => v.it.wholesale.length).map((v) => ({ ...v, p: pct(v.x.today, v.x[field]) })).filter((v) => v.p != null);
+    if (mv.length < 10) return null;
+    const up = mv.filter((v) => v.p > 0.05).sort((a, b) => b.p - a.p), dn = mv.filter((v) => v.p < -0.05).sort((a, b) => a.p - b.p);
+    const lead = `${dateK} 조사 기준 도매 품목 ${mv.length}개 가운데 ${word}보다 ${up.length}개가 오르고 ${dn.length}개가 내렸습니다.`;
+    const tbl = (arr) => `<div class="tablewrap"><table>
+      <thead><tr><th>품목</th><th>${word}</th><th>조사일</th><th>변동</th></tr></thead>
+      <tbody>${arr.slice(0, 15).map((v) => `
+        <tr>${nameCell(v.it, v.x)}<td>${won(v.x[field])}</td><td class="em">${won(v.x.today)}</td><td class="${cls(v.p)}">${sign(v.p)}</td></tr>`).join("")}
+      </tbody>
+    </table></div>`;
+    const faq = [[`${word}보다 가장 많이 오른 식자재는 무엇인가요?`, up.length ? `${dateK} 조사 기준 ${up.slice(0, 3).map((v) => `${v.it.item}(${sign(v.p)})`).join(", ")} 순으로 많이 올랐습니다.` : "오른 품목이 없습니다."],
+      [`${word}보다 가장 많이 내린 식자재는 무엇인가요?`, dn.length ? `${dateK} 조사 기준 ${dn.slice(0, 3).map((v) => `${v.it.item}(${sign(v.p)})`).join(", ")} 순으로 많이 내렸습니다.` : "내린 품목이 없습니다."]];
+    return {
+      slug: "prices/" + slug, kind: "item", short, faq, modified: d.date, source: "https://www.kamis.or.kr/",
+      title: `${word}보다 오른 식자재, 내린 식자재 (${D.short})`,
+      desc: esc(`${lead} ${faq[0][1]}`), foot,
+      body: () => `<section class="hero">
+    <span class="eyebrow">${dateK} 조사 · 도매가격</span>
+    <h1>${word}보다 오른 식자재, 내린 식자재</h1>
+    <p class="lede">${esc(lead)}</p>
+  </section>
+  <section class="card"><h2>${word}보다 많이 오른 품목</h2>${tbl(up)}</section>
+  <section class="card"><h2>${word}보다 많이 내린 품목</h2>${tbl(dn)}</section>
+  ${faqHtml(faq)}
+  <section class="card prose"><p>단위: 원. 품목마다 대표 품종의 상품 등급 도매가격을 비교했습니다. <a href="../">전체 시세 보기</a> · <a href="../../briefing/">주간 브리핑</a></p></section>`
+    };
+  };
+  const spanPages = [spanPage("m1", "monthly", "1개월 전", "한 달 시세 변동"), spanPage("y1", "yearly", "1년 전", "1년 시세 변동")].filter(Boolean);
+
+  return [index, ...catPages, kgPage, ...spanPages, ...menu.pages, ...regionPage, ...briefingIndex, ...snaps.map(briefingPage), ...itemList.map(detail), ...kindList.map(detail)];
 };

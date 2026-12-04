@@ -57,6 +57,13 @@ function layout(p) {
   const related = p.slug
     ? `<nav class="related" aria-label="다른 페이지">${others.map((x) => `<a href="${up}${x.slug}/">${x.short}</a>`).join("")}</nav>`
     : "";
+  /* 검색엔진과 AI 검색이 읽는 구조화 데이터 */
+  const plain = (t) => String(t).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
+  const ld = [p.slug
+    ? Object.assign({ "@context": "https://schema.org", "@type": "WebPage", name: plain(p.title), description: plain(p.desc), url, inLanguage: "ko", isPartOf: { "@type": "WebSite", name: SITE, url: BASE_URL } }, p.modified ? { dateModified: p.modified } : {}, p.source ? { isBasedOn: p.source } : {})
+    : { "@context": "https://schema.org", "@type": "WebSite", name: SITE, url: BASE_URL, inLanguage: "ko", description: plain(p.desc) }];
+  if (p.faq && p.faq.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: p.faq.map(([q, a]) => ({ "@type": "Question", name: plain(q), acceptedAnswer: { "@type": "Answer", text: plain(a) } })) });
+  const ldHtml = ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n");
   return `<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -68,6 +75,7 @@ function layout(p) {
 <meta name="naver-site-verification" content="d7eef8fa942895db8be284f56f6bc8d4748539f9">
 <meta name="msvalidate.01" content="09BE47281511CA4E8264E2A9A2AA27EB">
 <link rel="canonical" href="${url}">
+${ldHtml}
 <meta property="og:type" content="website">
 <meta property="og:title" content="${p.title}">
 <meta property="og:description" content="${p.desc}">
@@ -964,5 +972,7 @@ fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   pages.map((p) => `  <url><loc>${BASE_URL}${p.slug ? encodeURI(p.slug) + "/" : ""}</loc><lastmod>${today}</lastmod></url>`).join("\n") +
   `\n</urlset>\n`);
-fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${BASE_URL}sitemap.xml\n`);
+/* 검색엔진과 AI 검색용 크롤러를 이름으로도 허용해 둔다 */
+const BOTS = ["Googlebot", "Bingbot", "Yeti", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Perplexity-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "Google-Extended", "Applebot"];
+fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\n\n${BOTS.map((b) => `User-agent: ${b}\nAllow: /\n`).join("\n")}\nSitemap: ${BASE_URL}sitemap.xml\n`);
 console.log("built", pages.length, "pages");
