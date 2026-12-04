@@ -38,7 +38,8 @@ function snapshot(prices) {
     cats: Object.keys(cats).map((c) => {
       const l = rows.filter((r) => String(r.cat) === String(c));
       return { cat: Number(c), name: cats[c], all: l.length, up: l.filter((r) => r.p > 0.05).length, down: l.filter((r) => r.p < -0.05).length };
-    }).filter((c) => c.all)
+    }).filter((c) => c.all),
+    menus: require("./menus.js").movers(prices, 5)
   };
 }
 

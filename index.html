@@ -24,7 +24,7 @@
 <body>
 <header class="top"><div class="top-in">
   <a class="brand" href="./"><i></i>장사 도우미</a>
-  <nav><a href="prices/">시세</a><a href="suppliers/">구매처</a><a href="menu-cost/">원가</a><a href="labor-cost/">인건비</a></nav>
+  <nav><a href="prices/">시세</a><a href="menus/">메뉴</a><a href="suppliers/">구매처</a><a href="labor-cost/">인건비</a></nav>
 </div></header>
 <main class="wrap">
 <section class="hero">
@@ -74,6 +74,22 @@
     <div class="chips"><a href="briefing/">주간 브리핑</a></div>
   </section>
   <section class="card">
+    <h2>메뉴 원가 변동 <small class="mut">1인분 주재료비</small></h2>
+    <div class="grid2">
+      <div><h3 class="mini up">1주 전보다 오른 메뉴</h3><ul class="rows">
+      <li><span class="k"><a href="menus/%EC%98%A4%EC%9D%B4%EB%AC%B4%EC%B9%A8/">오이무침</a> <small>1인분 638원</small></span><span class="v up">+19.6% <small>+105원</small></span></li>
+      <li><span class="k"><a href="menus/%ED%95%9C%EC%9A%B0-%EB%B6%88%EA%B3%A0%EA%B8%B0/">한우 불고기</a> <small>1인분 6,530원</small></span><span class="v up">+12.7% <small>+734원</small></span></li>
+      <li><span class="k"><a href="menus/%EB%B9%84%EB%B9%94%EB%B0%A5/">비빔밥</a> <small>1인분 2,663원</small></span><span class="v up">+7.4% <small>+183원</small></span></li>
+    </ul></div>
+      <div><h3 class="mini down">1주 전보다 내린 메뉴</h3><ul class="rows">
+      <li><span class="k"><a href="menus/%EB%AC%B4%EC%83%9D%EC%B1%84/">무생채</a> <small>1인분 174원</small></span><span class="v down">-6.0% <small>-11원</small></span></li>
+      <li><span class="k"><a href="menus/%EB%B0%B0%EC%B6%94%EA%B2%89%EC%A0%88%EC%9D%B4/">배추겉절이</a> <small>1인분 497원</small></span><span class="v down">-4.7% <small>-24원</small></span></li>
+      <li><span class="k"><a href="menus/%EA%B0%80%EC%A7%80%EB%B3%B6%EC%9D%8C/">가지볶음</a> <small>1인분 356원</small></span><span class="v down">-2.9% <small>-11원</small></span></li>
+    </ul></div>
+    </div>
+    <div class="chips"><a href="menus/">메뉴 34개 전체 보기</a></div>
+  </section>
+  <section class="card">
     <div class="field">
       <label for="q">품목 찾기</label>
       <div class="inputwrap"><input id="q" type="search" placeholder="예: 양파, 삼겹살, 고등어" autocomplete="off" style="text-align:left;font-size:17px;font-weight:600"></div>
@@ -88,6 +104,7 @@
   </section>
   <h2 class="section-title">식자재와 메뉴</h2>
   <ul class="tiles">
+    <li><a class="tile" href="menus/"><span class="tag">메뉴</span><strong>메뉴별 원가</strong><span class="d">제육볶음, 된장찌개 등 34개 메뉴의 1인분 주재료비를 오늘 시세로 계산하고 1주 전과 비교합니다.</span></a></li>
     <li><a class="tile" href="briefing/"><span class="tag">브리핑</span><strong>주간 시세 브리핑</strong><span class="d">한 주 동안 많이 오른 재료와 내린 재료를 매주 정리합니다. 최신: 2026년 12월 1주차</span></a></li>
     <li><a class="tile" href="suppliers/"><span class="tag">비교</span><strong>식자재 구매처 비교</strong><span class="d">식봄, 오더플러스, 배민상회 등 온라인 식자재 구매처 7곳의 배송 조건과 특징을 나란히 정리했습니다.</span></a></li>
     <li><a class="tile" href="menu-cost/"><span class="tag">계산기</span><strong>메뉴 원가·마진 계산기</strong><span class="d">재료 단가와 1인분 사용량을 넣으면 메뉴 원가율과 마진, 목표 원가율에 맞는 판매가를 계산합니다.</span></a></li>

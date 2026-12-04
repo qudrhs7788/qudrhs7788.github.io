@@ -83,7 +83,7 @@ function layout(p) {
 <body>
 <header class="top"><div class="top-in">
   <a class="brand" href="${up || "./"}"><i></i>${SITE}</a>
-  <nav><a href="${up}prices/">시세</a><a href="${up}suppliers/">구매처</a><a href="${up}menu-cost/">원가</a><a href="${up}labor-cost/">인건비</a></nav>
+  <nav><a href="${up}prices/">시세</a><a href="${up}menus/">메뉴</a><a href="${up}suppliers/">구매처</a><a href="${up}labor-cost/">인건비</a></nav>
 </div></header>
 <main class="wrap">
 ${p.body}
@@ -166,6 +166,7 @@ const pages = [
     <a class="btn" href="prices/">전체 시세 보기</a>
     ${pp.home.quick}
   </section>
+  ${pp.home.menus || ""}
   <section class="card">
     ${pp.home.finder}
   </section>` : `<section class="hero">
@@ -175,7 +176,7 @@ const pages = [
   </section>`;
       return `${top}
   <h2 class="section-title">식자재와 메뉴</h2>
-  <ul class="tiles">${pages.find((x) => x.slug === "briefing") ? tile("briefing", "브리핑") : ""}${pages.find((x) => x.slug === "prices/regions") ? tile("prices/regions", "시세") : ""}${tile("suppliers", "비교")}${tile("menu-cost", "계산기")}${tile("break-even", "계산기")}
+  <ul class="tiles">${pages.find((x) => x.slug === "menus") ? tile("menus", "메뉴") : ""}${pages.find((x) => x.slug === "briefing") ? tile("briefing", "브리핑") : ""}${pages.find((x) => x.slug === "prices/regions") ? tile("prices/regions", "시세") : ""}${tile("suppliers", "비교")}${tile("menu-cost", "계산기")}${tile("break-even", "계산기")}
   </ul>
   <h2 class="section-title">직원과 인건비</h2>
   <ul class="tiles">${tile("labor-cost", "계산기")}${tile("weekly-holiday-pay", "계산기")}${tile("minimum-wage-2027", "정보")}${tile("salary", "계산기")}${tile("insurance-rates", "정보")}${tile("severance", "계산기")}${tile("freelancer-tax", "계산기")}
@@ -897,7 +898,7 @@ UI.init(render);`
 pages.push(...require("./pages-owner.js")({ money, stepper, TAX, won, SITE }));
 pages.push(...require("./market.js")({ won }));
 // 시세가 있으면 예전 품목 폴더를 지우고 새로 만든다
-if (pages.some((x) => x.slug === "prices")) { fs.rmSync(path.join(ROOT, "prices"), { recursive: true, force: true }); fs.rmSync(path.join(ROOT, "briefing"), { recursive: true, force: true }); }
+if (pages.some((x) => x.slug === "prices")) { fs.rmSync(path.join(ROOT, "prices"), { recursive: true, force: true }); fs.rmSync(path.join(ROOT, "briefing"), { recursive: true, force: true }); fs.rmSync(path.join(ROOT, "menus"), { recursive: true, force: true }); }
 
 for (const p of pages) {
   const html = layout({ ...p, body: p.body() });

@@ -313,6 +313,13 @@ module.exports = function (h) {
     ${snapTable(s.ups, "../../")}
     <p class="hint">단위: 원. 이 재료를 많이 쓰는 메뉴는 <a href="../../menu-cost/">원가 계산기</a>로 원가율을 다시 확인해 보세요.</p>
   </section>` : ""}
+  ${s.menus && (s.menus.ups.length || s.menus.downs.length) ? `<section class="card">
+    <h2>원가가 움직인 메뉴 <small class="mut">1인분 주재료비</small></h2>
+    <ul class="rows">${[...s.menus.ups, ...s.menus.downs].map((m) => `
+      <li><span class="k"><a href="../../menus/${enc(m.n)}/">${esc(m.n)}</a> <small>${won(m.prev)}원 → ${won(m.cost)}원</small></span><span class="v ${cls(m.p)}">${sign(m.p)}</span></li>`).join("")}
+    </ul>
+    <p class="hint">예시 분량으로 계산한 주재료비입니다. 자세한 기준은 <a href="../../menus/">메뉴별 원가</a>에서 볼 수 있습니다.</p>
+  </section>` : ""}
   ${s.downs.length ? `<section class="card">
     <h2>많이 내린 재료</h2>
     ${snapTable(s.downs, "../../")}
@@ -441,5 +448,9 @@ ${byCat.map(([c, list]) => `  <section class="card" id="c${c}">
     }))])
   };
 
-  return [index, ...regionPage, ...briefingIndex, ...snaps.map(briefingPage), ...itemList.map(detail), ...kindList.map(detail)];
+  /* ---------- 메뉴별 원가 ---------- */
+  const menu = require("./menu-pages.js")({ won, esc, d, D, dateK, dir, hrefOfItem: (name) => items.has(name) ? "prices/" + hrefOf(items.get(name)) : "" });
+  index.home.menus = menu.home;
+
+  return [index, ...menu.pages, ...regionPage, ...briefingIndex, ...snaps.map(briefingPage), ...itemList.map(detail), ...kindList.map(detail)];
 };
