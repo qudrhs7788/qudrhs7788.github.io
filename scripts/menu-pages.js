@@ -29,8 +29,18 @@ module.exports = function (h) {
   function won(v) { return Math.round(v).toLocaleString("ko-KR") + "원"; }
   function q(v) { return (Math.round(v * 100) / 100).toLocaleString("ko-KR"); }
   function amt(v, u) { return u === "g" && v >= 1000 ? q(v / 1000) + "kg" : u === "ml" && v >= 1000 ? q(v / 1000) + "L" : q(v) + u; }
-  var uses = document.querySelectorAll(".use");
+  var uses = document.querySelectorAll(".use"), MK = "menu-manual-v1";
+  function saved() { try { return JSON.parse(localStorage.getItem(MK) || "{}") || {}; } catch (e) { return {}; } }
+  var mp = saved();
+  Array.prototype.forEach.call(document.querySelectorAll(".mprice"), function (el) {
+    var v = mp[el.getAttribute("data-k")];
+    if (v > 0) el.value = Number(v).toLocaleString("ko-KR");
+  });
+  function prices() {
+    Array.prototype.forEach.call(document.querySelectorAll(".mprice"), function (el) { D.l[Number(el.getAttribute("data-m"))][1] = n(el.value); });
+  }
   function render() {
+    prices();
     var now = 0, prev = 0, serv = n($("serv").value), list = "";
     D.l.forEach(function (r, i) {
       var use = n(uses[i].value), c = r[1] / r[2] * use;
@@ -50,6 +60,10 @@ module.exports = function (h) {
   document.addEventListener("input", function (e) {
     var t = e.target;
     if (t.classList && t.classList.contains("mny")) { var raw = String(t.value).replace(/[^0-9]/g, ""); t.value = raw === "" ? "" : Number(raw).toLocaleString("ko-KR"); }
+    if (t.classList && t.classList.contains("mprice")) {
+      var m = saved(); m[t.getAttribute("data-k")] = n(t.value);
+      try { localStorage.setItem(MK, JSON.stringify(m)); } catch (err) {}
+    }
     render();
   });
   document.addEventListener("click", function (e) {
@@ -90,11 +104,15 @@ module.exports = function (h) {
   <section class="card">
     <h2>재료와 1인분 분량</h2>
     <ul class="rows mrows">${m.ings.map((r, i) => {
-      const href = hrefOfItem(r.item), p = r.w1 ? (r.price - r.w1) / r.w1 * 100 : null;
+      const href = r.manual ? "" : hrefOfItem(r.item), p = r.w1 ? (r.price - r.w1) / r.w1 * 100 : null;
+      const info = r.manual
+        ? `<small>${esc(r.unit)} 가격 · 직접 입력</small><label class="inputwrap sm mp"><input class="mny mprice" data-m="${i}" data-k="${esc(r.name + "|" + r.unit)}" type="text" inputmode="numeric" value="${won(r.price)}" aria-label="${esc(r.name)} ${esc(r.unit)} 구매 가격"><span class="unit">원</span></label>`
+        : `<small>${esc(r.unit)} ${won(r.price)}원 · ${r.market}${p == null || Math.abs(p) <= 0.05 ? "" : ` · <span class="${cls(p)}">${sign(p)}</span>`}</small>`;
       return `
-      <li><span class="k">${href ? `<a href="../../${href}">${esc(r.name)}</a>` : esc(r.name)} <small>${esc(r.unit)} ${won(r.price)}원 · ${r.market}${p == null || Math.abs(p) <= 0.05 ? "" : ` · <span class="${cls(p)}">${sign(p)}</span>`}</small></span><span class="v"><label class="inputwrap sm"><input class="use" type="text" inputmode="decimal" value="${num(r.use)}" aria-label="${esc(r.name)} 1인분 사용량"><span class="unit">${esc(r.u)}</span></label><b data-c="${i}">${won(Math.round(r.cost))}원</b></span></li>`;
+      <li><span class="k">${href ? `<a href="../../${href}">${esc(r.name)}</a>` : `<b>${esc(r.name)}</b>`} ${info}</span><span class="v"><label class="inputwrap sm"><input class="use" type="text" inputmode="decimal" value="${num(r.use)}" aria-label="${esc(r.name)} 1인분 사용량"><span class="unit">${esc(r.u)}</span></label><b data-c="${i}">${won(Math.round(r.cost))}원</b></span></li>`;
     }).join("")}
-    </ul>
+    </ul>${m.ings.some((r) => r.manual) ? `
+    <p class="hint">"직접 입력" 재료는 시세 자료에 없어 예시 가격을 넣어 두었습니다. 실제 구매 가격으로 바꾸면 이 기기에 저장되어 같은 재료를 쓰는 다른 메뉴에도 적용됩니다.</p>` : ""}
     <div class="field"><label for="extra">양념·기타 재료비 (1인분)</label>
       <div class="inputwrap"><input id="extra" class="mny" type="text" inputmode="numeric" value="${won(m.x)}" autocomplete="off"><span class="unit">원</span></div>
       <p class="hint">${m.note ? `시세에 없는 재료(${esc(m.note)}${m.missing.length ? ", " + esc(m.missing.join(", ")) : ""})는 여기에 한꺼번에 넣으세요. ` : ""}예시 금액이니 가게 기준으로 바꾸세요.</p></div>
@@ -137,7 +155,7 @@ ${[30, 35, 40].map((t) => `      <li><span class="k">원가율 ${t}%에 맞는 �
     <h2>${esc(m.catName)} 다른 메뉴</h2>
     <div class="chips">${siblings.map((o) => `<a href="../${enc(o.n)}/">${esc(o.n)}</a>`).join("")}</div>
   </section>` : ""}
-  <script>window.MENU = ${JSON.stringify({ n: m.n, l: m.ings.map((r) => [r.name, r.price, r.qty, r.use, r.label, r.w1, r.u]) })};</script>`,
+  <script>window.MENU = ${JSON.stringify({ n: m.n, l: m.ings.map((r) => [r.name, r.price, r.qty, r.use, r.label, r.w1, r.u, r.manual ? 1 : 0]) })};</script>`,
       rawScript: script
     };
   };
@@ -165,14 +183,15 @@ ${cats.map((c) => `  <section class="card" id="${c.id}">
     <div class="tablewrap"><table>
       <thead><tr><th>메뉴</th><th>1인분 주재료비</th><th>1주 전 대비</th></tr></thead>
       <tbody>${c.menus.map((m) => `
-        <tr><td class="pn"><a href="${enc(m.n)}/">${esc(m.n)}</a><span>${esc(m.ings.slice(0, 3).map((r) => r.name).join(", "))}${m.ings.length > 3 ? " 등" : ""}</span></td><td class="em">${won(Math.round(m.cost))}</td><td class="${cls(m.pct)}">${sign(m.pct)}</td></tr>`).join("")}
+        <tr><td class="pn"><a href="${enc(m.n)}/">${esc(m.n)}</a>${m.ings.some((r) => r.manual) ? " <small>예시가 포함</small>" : ""}<span>${esc(m.ings.slice(0, 3).map((r) => r.name).join(", "))}${m.ings.length > 3 ? " 등" : ""}</span></td><td class="em">${won(Math.round(m.cost))}</td><td class="${cls(m.pct)}">${sign(m.pct)}</td></tr>`).join("")}
       </tbody>
     </table></div>
   </section>`).join("\n")}
   <section class="card prose">
     <h2>기준과 읽는 법</h2>
     <ul>
-      <li>주재료비는 시세에 있는 재료만 더한 금액입니다. 양념, 육수, 가공식품처럼 시세에 없는 재료는 각 메뉴 페이지에서 "양념·기타"로 따로 넣습니다.</li>
+      <li>김치, 두부, 면, 떡처럼 시세 자료에 없는 주재료는 예시 가격으로 계산했습니다. 메뉴 페이지에서 실제 구매 가격을 넣으면 그 기기에서는 그 가격으로 계산합니다. 이 표의 금액은 예시 가격 기준입니다.</li>
+      <li>주재료비는 주재료 값만 더한 금액입니다. 양념이나 육수처럼 따로 계산하기 어려운 재료는 각 메뉴 페이지에서 "양념·기타"로 따로 넣습니다.</li>
       <li>분량은 성인 1인분을 가정한 예시이고 공식 기준이 아닙니다. 손질 전 구매 중량으로 계산합니다.</li>
       <li>가격은 전국 평균 조사가격입니다. 도매가격이 있으면 도매, 없으면 소매가격을 씁니다. 축산물은 소비자가격 조사라서 실제 납품가보다 높게 나올 수 있습니다.</li>
       <li>붉은색은 1주 전보다 원가가 오른 메뉴, 푸른색은 내린 메뉴입니다.</li>
