@@ -1,0 +1,125 @@
+{
+ "ranAt": "2026-12-04T01:53:10.967Z",
+ "ok": true,
+ "date": "2026-12-03",
+ "message": "도매 195건, 소매 167건",
+ "calls": [
+  {
+   "date": "2026-12-03",
+   "cls": "wholesale",
+   "cat": 200,
+   "http": 200,
+   "errorCode": "000",
+   "count": 87,
+   "note": ""
+  },
+  {
+   "date": "2026-12-03",
+   "cls": "wholesale",
+   "cat": 100,
+   "http": 200,
+   "errorCode": "000",
+   "count": 20,
+   "note": ""
+  },
+  {
+   "date": "2026-12-03",
+   "cls": "wholesale",
+   "cat": 200,
+   "http": 200,
+   "errorCode": "000",
+   "count": 87,
+   "note": ""
+  },
+  {
+   "date": "2026-12-03",
+   "cls": "wholesale",
+   "cat": 300,
+   "http": 200,
+   "errorCode": "000",
+   "count": 16,
+   "note": ""
+  },
+  {
+   "date": "2026-12-03",
+   "cls": "wholesale",
+   "cat": 400,
+   "http": 200,
+   "errorCode": "000",
+   "count": 21,
+   "note": ""
+  },
+  {
+   "date": "2026-12-03",
+   "cls": "wholesale",
+   "cat": 500,
+   "http": 200,
+   "errorCode": "000",
+   "count": 29,
+   "note": ""
+  },
+  {
+   "date": "2026-12-03",
+   "cls": "wholesale",
+   "cat": 600,
+   "http": 200,
+   "errorCode": "000",
+   "count": 25,
+   "note": ""
+  },
+  {
+   "date": "2026-12-03",
+   "cls": "retail",
+   "cat": 100,
+   "http": 200,
+   "errorCode": "000",
+   "count": 13,
+   "note": ""
+  },
+  {
+   "date": "2026-12-03",
+   "cls": "retail",
+   "cat": 200,
+   "http": 200,
+   "errorCode": "000",
+   "count": 49,
+   "note": ""
+  },
+  {
+   "date": "2026-12-03",
+   "cls": "retail",
+   "cat": 300,
+   "http": 200,
+   "errorCode": "000",
+   "count": 11,
+   "note": ""
+  },
+  {
+   "date": "2026-12-03",
+   "cls": "retail",
+   "cat": 400,
+   "http": 200,
+   "errorCode": "000",
+   "count": 25,
+   "note": ""
+  },
+  {
+   "date": "2026-12-03",
+   "cls": "retail",
+   "cat": 500,
+   "http": 200,
+   "errorCode": "000",
+   "count": 29,
+   "note": ""
+  },
+  {
+   "date": "2026-12-03",
+   "cls": "retail",
+   "cat": 600,
+   "http": 200,
+   "errorCode": "000",
+   "count": 47,
+   "note": ""
+  }
+ ]
+}
