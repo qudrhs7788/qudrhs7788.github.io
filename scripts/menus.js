@@ -72,9 +72,20 @@ const CATS = [
   ] }
 ];
 
-/* 메뉴 그림: 분류별 기본 그림과 메뉴별 예외. 그림은 assets/menu-icons.svg 에 있다 */
-const CAT_ICON = { stew: "stew", stirfry: "pan", grill: "grill", braise: "pot", rice: "rice", noodle: "noodle", snack: "snack", fry: "chicken", side: "side" };
-const ICON = { "소고기무국": "soup", "미역국": "soup", "황태해장국": "soup", "홍합탕": "soup", "굴국밥": "soup", "고등어구이": "fish", "삼치구이": "fish", "갈치조림": "fish", "고등어조림": "fish", "계란찜": "stew", "김밥": "gimbap", "잡채": "noodle" };
+/* 메뉴 그림: "그릇+올림" 또는 그림 하나. 그림은 assets/menu-icons.svg 에 있다.
+   그릇: ttuk 뚝배기, bowl 대접, panv 팬, potv 냄비, plate 접시, grillv 불판. 지정이 없으면 분류별 기본 그림을 쓴다 */
+const CAT_ICON = { stew: "ttuk+steam", stirfry: "panv+meat", grill: "grillv+chop", braise: "potv+steam", rice: "rice", noodle: "bowl+noodlechop", snack: "plate+tteok", fry: "chicken", side: "plate+spinach" };
+const ICON = {
+  "김치찌개": "ttuk+kimchi", "순두부찌개": "ttuk+tofu", "부대찌개": "potv+sausage", "된장찌개": "ttuk+zucchini", "닭볶음탕": "potv+drum", "동태찌개": "ttuk+fishs",
+  "소고기무국": "bowl+meat", "미역국": "bowl+seaweed", "황태해장국": "ttuk+egg", "홍합탕": "potv+mussel", "굴국밥": "ttuk+clam",
+  "제육볶음": "panv+meat", "오징어볶음": "panv+squid", "한우 불고기": "panv+slices", "닭갈비": "panv+drum", "잡채": "plate+strands", "낙지볶음": "panv+octopus",
+  "삼겹살구이": "grillv+belly", "수입 삼겹살구이": "grillv+belly", "목살구이": "grillv+chop", "돼지갈비구이": "grillv+ribs", "LA갈비구이": "grillv+la", "고등어구이": "plate+fishs", "삼치구이": "plate+fillet",
+  "갈치조림": "potv+fillet", "고등어조림": "potv+fishs", "소갈비찜": "potv+ribs", "계란찜": "ttuk+puff",
+  "비빔밥": "bowl+egg", "김치볶음밥": "plate+friedrice", "공깃밥": "rice",
+  "자장면": "bowl+jajang", "짬뽕": "bowl+noodlechop", "칼국수": "bowl+clam", "잔치국수": "bowl+strands",
+  "떡볶이": "plate+tteok", "김밥": "gimbap", "후라이드치킨": "chicken",
+  "계란말이": "plate+eggroll", "배추겉절이": "plate+kimchi", "무생채": "plate+shreds", "시금치나물": "plate+spinach", "오이무침": "plate+cucumber", "애호박볶음": "plate+zucchini", "감자조림": "plate+potato", "가지볶음": "plate+eggplant"
+};
 
 const kindOf = (x) => { const k = String(x.kind || "").replace(/\([^)]*\)\s*$/, "").trim(); return k && k !== x.item && k !== x.unit ? k : ""; };
 

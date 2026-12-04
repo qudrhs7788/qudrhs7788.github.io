@@ -16,7 +16,12 @@ module.exports = function (h) {
   const amount = (n, u) => u === "g" && n >= 1000 ? num(n / 1000) + "kg" : u === "ml" && n >= 1000 ? num(n / 1000) + "L" : num(n) + u;
   const foot = `자료: ${esc(d.source || "한국농수산식품유통공사 KAMIS 농산물유통정보")}의 전국 평균 조사가격으로 계산했습니다. 분량과 판매가는 예시이며 공식 기준이 아닙니다. 가게의 실제 분량과 구매 가격으로 고쳐서 보세요.`;
 
-  const icon = (m, base, big) => `<svg class="micon${big ? " big" : ""}" aria-hidden="true"><use href="${base}assets/menu-icons.svg#${m.icon}"/></svg>`;
+  /* 그릇 위에 올림 그림을 겹친다. 그릇마다 가장자리 높이가 달라 올림 위치를 맞춘다 */
+  const LIFT = { ttuk: -3, bowl: 0, panv: 3, potv: 0, plate: 9, grillv: 13 };
+  const icon = (m, base, big) => {
+    const [v, t] = m.icon.split("+"), src = `${base}assets/menu-icons.svg#`;
+    return `<svg class="micon${big ? " big" : ""}" viewBox="0 0 48 48" aria-hidden="true"><use href="${src}${v}" width="48" height="48"/>${t ? `<use href="${src}${t}" width="48" height="48" y="${LIFT[v] || 0}"/>` : ""}</svg>`;
+  };
   const ups = all.filter((m) => m.pct > 0.05).sort((a, b) => b.pct - a.pct);
   const downs = all.filter((m) => m.pct < -0.05).sort((a, b) => a.pct - b.pct);
   const moverList = (arr, base, n) => arr.length ? `<ul class="rows">${arr.slice(0, n).map((m) => `
