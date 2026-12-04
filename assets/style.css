@@ -1,15 +1,15 @@
 /* 생활 계산기 공통 스타일
    layout: 좁은 단일 컬럼, 흰 카드와 큰 숫자, 결과 블록 하나만 색으로 강조 */
 :root {
-  --bg: #f2f4f7;
+  --bg: #f3f4ee;
   --surface: #ffffff;
-  --ink: #161b26;
-  --muted: #667085;
-  --line: #e4e7ec;
-  --field: #f5f6f8;
-  --accent: #2a5bff;
+  --ink: #1b1e14;
+  --muted: #62675a;
+  --line: #e2e5d9;
+  --field: #f4f5ef;
+  --accent: #56651b;
   --accent-ink: #ffffff;
-  --accent-soft: #eaf0ff;
+  --accent-soft: #eff2dc;
   --good: #0e9f6e;
   --warn: #b54708;
   --warn-soft: #fff4e5;
@@ -18,9 +18,9 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0d1017; --surface: #171b24; --ink: #eef1f6; --muted: #98a2b3;
-    --line: #262c38; --field: #1f2430; --accent: #6d8dff; --accent-ink: #0d1017;
-    --accent-soft: #1a2340; --good: #3dd6a0; --warn: #fdb022; --warn-soft: #33260c;
+    --bg: #0f110b; --surface: #191c12; --ink: #eef0e6; --muted: #a3a894;
+    --line: #2a2e1f; --field: #20241a; --accent: #c5d46c; --accent-ink: #0f110b;
+    --accent-soft: #2b3015; --good: #3dd6a0; --warn: #fdb022; --warn-soft: #33260c;
     color-scheme: dark;
   }
 }
@@ -46,8 +46,7 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.025em; text-wrap: balance; }
 .top-in { max-width: 680px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; color: var(--ink); }
 .brand:hover { text-decoration: none; }
-.brand i { width: 22px; height: 22px; border-radius: 7px; background: var(--accent); display: inline-block; position: relative; }
-.brand i::after { content: ""; position: absolute; inset: 6px; border-radius: 2px; background: var(--accent-ink); opacity: .92; }
+.brand i { width: 24px; height: 24px; border-radius: 7px; display: inline-block; background: url(icon-192.png) center / cover no-repeat; }
 .top nav { display: flex; gap: 4px; }
 .top nav a { font-size: 14px; font-weight: 600; color: var(--muted); padding: 6px 10px; border-radius: 999px; }
 .top nav a:hover { background: var(--surface); color: var(--ink); text-decoration: none; }

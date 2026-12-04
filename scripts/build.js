@@ -73,7 +73,7 @@ function layout(p) {
 <meta property="og:url" content="${url}">
 <meta property="og:site_name" content="${SITE}">
 <link rel="manifest" href="${up}manifest.webmanifest">
-<meta name="theme-color" content="#2a5bff">
+<meta name="theme-color" content="#56651b">
 <link rel="icon" href="${up}assets/icon-192.png">
 <link rel="apple-touch-icon" href="${up}assets/icon-192.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
