@@ -13,6 +13,10 @@
 <meta property="og:description" content="2026년 12월 3일 조사 기준 가지 5kg 상품 도매가격은 19,780원입니다. 1주 전보다 3.2% 내렸습니다. 등급별 가격과 최근 흐름.">
 <meta property="og:url" content="https://qudrhs7788.github.io/prices/%EA%B0%80%EC%A7%80/">
 <meta property="og:site_name" content="장사 도우미">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#2a5bff">
+<link rel="icon" href="../../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../../assets/icon-192.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../../assets/style.css">
@@ -27,6 +31,7 @@
     <span class="eyebrow">2026년 12월 3일 조사 · 채소류</span>
     <h1>가지 시세</h1>
     <p class="lede">가지 5kg 상품 도매가격은 19,780원입니다. 1주 전보다 3.2% 내렸습니다.</p>
+    <button type="button" class="btn ghost watch" data-key="가지" aria-pressed="false">☆ 관심 품목에 추가</button>
   </section>
   <section class="result">
     <span class="label">가지 5kg 상품 · 도매</span>
@@ -85,6 +90,20 @@
   <p><a href="../../about/">사이트 소개</a> · <a href="../../privacy/">개인정보처리방침</a> · <a href="../../contact/">문의</a></p>
 </footer>
 </main>
-
+<script>
+(function () {
+  var b = document.querySelector(".watch"); if (!b) return;
+  var K = "watch-v1", k = b.getAttribute("data-key");
+  function get() { try { return JSON.parse(localStorage.getItem(K) || "[]") || []; } catch (e) { return []; } }
+  function paint() { var on = get().indexOf(k) >= 0; b.setAttribute("aria-pressed", on ? "true" : "false"); b.textContent = on ? "★ 관심 품목에서 빼기" : "☆ 관심 품목에 추가"; }
+  b.addEventListener("click", function () {
+    var l = get(), i = l.indexOf(k); if (i >= 0) l.splice(i, 1); else l.push(k);
+    try { localStorage.setItem(K, JSON.stringify(l)); } catch (e) {}
+    paint();
+  });
+  paint();
+})();
+</script>
+<script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("../../sw.js").catch(function () {}); }</script>
 </body>
 </html>

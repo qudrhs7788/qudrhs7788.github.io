@@ -13,6 +13,10 @@
 <meta property="og:description" content="총급여, 신용카드 사용액, 연금저축, 월세 등 주요 항목으로 연말정산 예상 환급액과 추가 납부 세액을 미리 계산합니다.">
 <meta property="og:url" content="https://qudrhs7788.github.io/year-end-tax/">
 <meta property="og:site_name" content="장사 도우미">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#2a5bff">
+<link rel="icon" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../assets/style.css">
@@ -173,5 +177,6 @@ function render() {
 }
 UI.init(render);
 </script>
+<script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("../sw.js").catch(function () {}); }</script>
 </body>
 </html>

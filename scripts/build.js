@@ -33,6 +33,10 @@ function layout(p) {
 <meta property="og:description" content="${p.desc}">
 <meta property="og:url" content="${url}">
 <meta property="og:site_name" content="${SITE}">
+<link rel="manifest" href="${up}manifest.webmanifest">
+<meta name="theme-color" content="#2a5bff">
+<link rel="icon" href="${up}assets/icon-192.png">
+<link rel="apple-touch-icon" href="${up}assets/icon-192.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="${up}assets/style.css">
@@ -52,6 +56,7 @@ ${related}
 </footer>
 </main>
 ${p.script ? `<script src="${up}assets/tax.js"></script>\n<script src="${up}assets/ui.js"></script>\n<script>\n${p.script}\n</script>` : ""}${p.rawScript ? `<script>\n${p.rawScript}\n</script>` : ""}
+<script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("${up}sw.js").catch(function () {}); }</script>
 </body>
 </html>
 `;
@@ -114,6 +119,7 @@ const pages = [
     <h1>오늘 식자재 시세,<br>오른 것과 내린 것</h1>
     <p class="lede">농수축산물 ${pp.home.count}개 품목의 도매·소매 가격을 매일 아침 정리합니다. 가게 운영에 필요한 계산기도 함께 쓰세요.</p>
   </section>
+  ${pp.home.mine}
   <section class="card">
     <h2>이번 주 가격 변동 <small class="mut">도매</small></h2>
     ${pp.home.movers}
@@ -238,7 +244,9 @@ ${SUP.list.map((x) => `  <section class="card" id="${x.id}">
       </select></div>
       <p class="hint">${pp.home.dateK} 조사 전국 평균 가격입니다. 고르면 구매 가격과 단위가 채워지고, 1인분 사용량만 넣으면 됩니다. 실제 구매 가격으로 고쳐 쓰세요.</p>
       <script>window.PRICE_ROWS = ${JSON.stringify(pp.lite.map(([cat, rows]) => rows))};</script>
-    </div>` : ""; })()}
+    </div>
+    <button type="button" class="btn ghost" id="sync">시세에서 가져온 재료를 오늘 가격으로 바꾸기</button>
+    <p class="hint" id="syncnote" hidden></p>` : ""; })()}
   </section>
   <section class="result" id="box" aria-live="polite">
     <span class="label">원가율</span>
@@ -248,6 +256,12 @@ ${SUP.list.map((x) => `  <section class="card" id="${x.id}">
   <section class="card">
     <h2>계산 내역</h2>
     <ul class="rows" id="rows"></ul>
+  </section>
+  <section class="card">
+    <h2>저장한 메뉴</h2>
+    <button type="button" class="btn" id="savemenu">이 메뉴 저장</button>
+    <p class="hint" id="savenote">저장한 메뉴는 첫 화면의 "내 메뉴 원가"에 나오고, 시세가 바뀌면 원가율 변화를 함께 보여줍니다.</p>
+    <ul class="rows" id="saved"></ul>
   </section>
   <section class="card">
     <h2>목표 원가율에 맞는 판매가</h2>
@@ -266,16 +280,21 @@ ${SUP.list.map((x) => `  <section class="card" id="${x.id}">
     <div><h3>배달 수수료와 포장비는요?</h3><p>이 계산기는 재료비만 봅니다. 배달 메뉴는 포장 용기를 재료로 추가하고, 수수료는 남는 금액에서 따로 빼서 보세요.</p></div>
   </section>`,
     rawScript: `(function () {
-  var KEY = "menu-cost-v1";
-  var DEF = [["돼지고기 앞다리", 89000, 10000, 80], ["김치", 22000, 10000, 150], ["두부", 1500, 300, 75], ["대파·양념", 5000, 1000, 30], ["공깃밥", 55000, 20000, 110]];
-  var box = document.getElementById("ings");
+  var KEY = "menu-cost-v1", MK = "menus-v1";
+  var DEF = [["돼지고기 앞다리", 89000, 10000, 80, ""], ["김치", 22000, 10000, 150, ""], ["두부", 1500, 300, 75, ""], ["대파·양념", 5000, 1000, 30, ""], ["공깃밥", 55000, 20000, 110, ""]];
+  var box = document.getElementById("ings"), L = {};
+  (window.PRICE_ROWS || []).forEach(function (g) { g.forEach(function (r) { L[r[0]] = r; }); });
+  function $(id) { return document.getElementById(id); }
   function num(s) { return Number(String(s).replace(/[^0-9.]/g, "")) || 0; }
   function comma(n) { return n === "" ? "" : Number(n).toLocaleString("ko-KR"); }
   function won(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function load(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+  function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function rowHtml(r, i) {
-    return '<div class="ing" data-i="' + i + '">' +
-      '<div class="ing-head"><input class="nm" type="text" aria-label="재료 이름" placeholder="재료 이름" value="' + esc(r[0]) + '"><button type="button" class="del" aria-label="이 재료 삭제">삭제</button></div>' +
+    var ref = r[4] || "";
+    return '<div class="ing" data-i="' + i + '" data-ref="' + esc(ref) + '">' +
+      '<div class="ing-head"><input class="nm" type="text" aria-label="재료 이름" placeholder="재료 이름" value="' + esc(r[0]) + '">' + (ref ? '<span class="linked">시세 연동</span>' : '') + '<button type="button" class="del" aria-label="이 재료 삭제">삭제</button></div>' +
       '<div class="ing-grid">' +
       '<label>구매 가격<span class="inputwrap sm"><input class="mny pc" type="text" inputmode="numeric" value="' + comma(r[1]) + '"><span class="unit">원</span></span></label>' +
       '<label>구매 단위<span class="inputwrap sm"><input class="mny pu" type="text" inputmode="decimal" value="' + comma(r[2]) + '"></span></label>' +
@@ -284,41 +303,43 @@ ${SUP.list.map((x) => `  <section class="card" id="${x.id}">
   }
   function read() {
     return Array.prototype.map.call(box.querySelectorAll(".ing"), function (el) {
-      return [el.querySelector(".nm").value, num(el.querySelector(".pc").value), num(el.querySelector(".pu").value), num(el.querySelector(".us").value)];
+      return [el.querySelector(".nm").value, num(el.querySelector(".pc").value), num(el.querySelector(".pu").value), num(el.querySelector(".us").value), el.getAttribute("data-ref") || ""];
     });
   }
   function draw(list) { box.innerHTML = list.map(rowHtml).join(""); }
-  function save(list) {
-    try { localStorage.setItem(KEY, JSON.stringify({ n: document.getElementById("mname").value, p: num(document.getElementById("price").value), l: list })); } catch (e) {}
-  }
+  function cur() { return { n: $("mname").value, p: num($("price").value), l: read() }; }
+  function costOf(l) { var t = 0; l.forEach(function (r) { if (r[2] > 0) t += r[1] / r[2] * r[3]; }); return t; }
   function render() {
-    var list = read(), price = num(document.getElementById("price").value), total = 0;
+    var list = read(), price = num($("price").value), total = 0;
     Array.prototype.forEach.call(box.querySelectorAll(".ing"), function (el, i) {
       var r = list[i], c = r[2] > 0 ? r[1] / r[2] * r[3] : 0;
       total += c;
       el.querySelector(".ing-cost").textContent = r[2] > 0 ? "1인분 " + won(c) : "구매 단위를 입력하세요";
     });
     var rate = price > 0 ? total / price * 100 : 0;
-    var b = document.getElementById("box");
-    b.className = "result" + (price > 0 && rate > 40 ? " minus" : "");
-    document.getElementById("rate").textContent = price > 0 ? rate.toFixed(1) + "%" : "판매가를 입력하세요";
-    document.getElementById("sub").textContent = price > 0 ? "한 그릇 팔면 재료비를 빼고 " + won(price - total) + " 남습니다" : "";
-    document.getElementById("rows").innerHTML =
+    $("box").className = "result" + (price > 0 && rate > 40 ? " minus" : "");
+    $("rate").textContent = price > 0 ? rate.toFixed(1) + "%" : "판매가를 입력하세요";
+    $("sub").textContent = price > 0 ? "한 그릇 팔면 재료비를 빼고 " + won(price - total) + " 남습니다" : "";
+    $("rows").innerHTML =
       '<li><span class="k">판매가</span><span class="v">' + won(price) + '</span></li>' +
       '<li><span class="k">1인분 재료비</span><span class="v">' + won(total) + '</span></li>' +
       '<li class="sum"><span class="k">재료비를 뺀 금액</span><span class="v">' + won(price - total) + '</span></li>' +
       '<li><span class="k">하루 50그릇 팔 때 <small>재료비를 뺀 금액</small></span><span class="v">' + won((price - total) * 50) + '</span></li>';
-    document.getElementById("targets").innerHTML = [30, 35, 40].map(function (t) {
-      var need = total / (t / 100), up = Math.ceil(need / 100) * 100;
+    $("targets").innerHTML = [30, 35, 40].map(function (t) {
+      var up = Math.ceil(total / (t / 100) / 100) * 100;
       return '<li><span class="k">원가율 ' + t + '%</span><span class="v">' + won(up) + '</span></li>';
     }).join("");
-    save(list);
+    store(KEY, cur());
   }
-  var start = DEF;
-  try {
-    var s = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (s && s.l && s.l.length) { start = s.l; document.getElementById("mname").value = s.n || ""; document.getElementById("price").value = comma(s.p || 0); }
-  } catch (e) {}
+  function drawSaved() {
+    var ms = load(MK) || [];
+    $("saved").innerHTML = ms.map(function (m, i) {
+      var rate = m.p > 0 ? (costOf(m.l || []) / m.p * 100).toFixed(1) + "%" : "-";
+      return '<li><span class="k">' + esc(m.n || "이름 없는 메뉴") + ' <small>판매가 ' + won(m.p || 0) + ' · 원가율 ' + rate + '</small></span><span class="v"><button type="button" class="del" data-load="' + i + '">불러오기</button> <button type="button" class="del" data-drop="' + i + '">삭제</button></span></li>';
+    }).join("");
+  }
+  var s = load(KEY), start = DEF;
+  if (s && s.l && s.l.length) { start = s.l; $("mname").value = s.n || ""; $("price").value = comma(s.p || 0); }
   draw(start);
   document.addEventListener("input", function (e) {
     var t = e.target;
@@ -331,16 +352,37 @@ ${SUP.list.map((x) => `  <section class="card" id="${x.id}">
   box.addEventListener("click", function (e) {
     if (e.target.classList.contains("del")) { var l = read(); l.splice(Number(e.target.closest(".ing").getAttribute("data-i")), 1); draw(l); render(); }
   });
-  var pick = document.getElementById("pick");
+  var pick = $("pick");
   if (pick) pick.addEventListener("change", function () {
     var v = pick.value.split("-"); if (v.length !== 2 || !window.PRICE_ROWS) return;
     var r = window.PRICE_ROWS[Number(v[0])][Number(v[1])]; if (!r) return;
     var l = read().filter(function (x) { return x[0] || x[1] || x[2] || x[3]; });
-    l.push([r[0].replace(/ \\((도매|소매)\\)$/, ""), Math.round(r[1]), r[2], 0]); draw(l); render(); pick.value = "";
+    var name = r[0], cut = name.lastIndexOf(" ("); if (cut > 0) name = name.slice(0, cut);
+    l.push([name, Math.round(r[1]), r[2], 0, r[0]]); draw(l); render(); pick.value = "";
     var u = box.querySelectorAll(".us"); u[u.length - 1].focus();
   });
-  document.getElementById("add").addEventListener("click", function () { var l = read(); l.push(["", 0, 0, 0]); draw(l); render(); var n = box.querySelectorAll(".nm"); n[n.length - 1].focus(); });
-  render();
+  var sync = $("sync");
+  if (sync) sync.addEventListener("click", function () {
+    var l = read(), n = 0;
+    l.forEach(function (r) { if (r[4] && L[r[4]] && Math.round(L[r[4]][1]) !== r[1]) { r[1] = Math.round(L[r[4]][1]); n++; } });
+    draw(l); render();
+    $("syncnote").hidden = false;
+    $("syncnote").textContent = n ? "재료 " + n + "개의 가격을 오늘 시세로 바꿨습니다." : "바꿀 재료가 없습니다. 시세에서 가져온 재료만 바뀝니다.";
+  });
+  $("add").addEventListener("click", function () { var l = read(); l.push(["", 0, 0, 0, ""]); draw(l); render(); var n = box.querySelectorAll(".nm"); n[n.length - 1].focus(); });
+  $("savemenu").addEventListener("click", function () {
+    var ms = load(MK) || [], c = cur(); if (!c.n) c.n = "이름 없는 메뉴";
+    var i = -1; ms.forEach(function (m, k) { if (m.n === c.n) i = k; });
+    if (i >= 0) ms[i] = c; else ms.push(c);
+    store(MK, ms); drawSaved();
+    $("savenote").textContent = '"' + c.n + '" 메뉴를 저장했습니다. 같은 이름으로 저장하면 덮어씁니다.';
+  });
+  $("saved").addEventListener("click", function (e) {
+    var a = e.target.getAttribute("data-load"), d = e.target.getAttribute("data-drop"), ms = load(MK) || [];
+    if (a != null && ms[a]) { $("mname").value = ms[a].n || ""; $("price").value = comma(ms[a].p || 0); draw(ms[a].l || []); render(); window.scrollTo(0, 0); }
+    if (d != null && ms[d]) { ms.splice(Number(d), 1); store(MK, ms); drawSaved(); }
+  });
+  render(); drawSaved();
 })();`
   },
 

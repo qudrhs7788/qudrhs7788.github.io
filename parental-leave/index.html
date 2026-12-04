@@ -13,6 +13,10 @@
 <meta property="og:description" content="2026년 기준 육아휴직 급여를 월별로 계산합니다. 일반, 6+6 부모육아휴직제, 한부모 기준을 지원합니다.">
 <meta property="og:url" content="https://qudrhs7788.github.io/parental-leave/">
 <meta property="og:site_name" content="장사 도우미">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#2a5bff">
+<link rel="icon" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../assets/style.css">
@@ -120,5 +124,6 @@ function render() {
 }
 UI.init(render);
 </script>
+<script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("../sw.js").catch(function () {}); }</script>
 </body>
 </html>

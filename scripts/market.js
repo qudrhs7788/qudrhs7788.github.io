@@ -145,6 +145,67 @@ module.exports = function (h) {
     return out.map((s) => s + ".").join(" ");
   };
 
+  const liteLabel = (it, x) => `${x.item}${kindOf(x) ? " " + kindOf(x) : ""} ${x.unit}${x.rank && x.rank !== kindOf(x) ? " " + x.rank : ""} (${it.wholesale.length ? "도매" : "소매"})`;
+
+  /* ---------- 관심 품목, 내 메뉴 (기기에만 저장) ---------- */
+  const keyOf = (g) => dir(g.kind ? g.item + "-" + g.kind : g.item);
+  const watchScript = `(function () {
+  var b = document.querySelector(".watch"); if (!b) return;
+  var K = "watch-v1", k = b.getAttribute("data-key");
+  function get() { try { return JSON.parse(localStorage.getItem(K) || "[]") || []; } catch (e) { return []; } }
+  function paint() { var on = get().indexOf(k) >= 0; b.setAttribute("aria-pressed", on ? "true" : "false"); b.textContent = on ? "★ 관심 품목에서 빼기" : "☆ 관심 품목에 추가"; }
+  b.addEventListener("click", function () {
+    var l = get(), i = l.indexOf(k); if (i >= 0) l.splice(i, 1); else l.push(k);
+    try { localStorage.setItem(K, JSON.stringify(l)); } catch (e) {}
+    paint();
+  });
+  paint();
+})();`;
+  const watchIndex = {};
+  [...itemList, ...kindList].forEach((g) => {
+    const x = rep(g).row, p = pct(x.today, x.w1);
+    watchIndex[keyOf(g)] = [g.name, x.unit + (x.rank && x.rank !== kindOf(x) ? " · " + x.rank : ""), x.today, p == null ? null : Math.round(p * 10) / 10, "prices/" + hrefOf(g)];
+  });
+  const suggest = ["양파", "배추", "무", "파-대파", "깐마늘-국산", "돼지-삼겹살", "닭", "계란", "쌀", "고등어"].filter((k) => watchIndex[k]);
+  const mineScript = `(function () {
+  var P = window.PRICE_INDEX || {}, L = window.PRICE_LABELS || {}, K = "watch-v1";
+  function get(k, d) { try { return JSON.parse(localStorage.getItem(k) || "null") || d; } catch (e) { return d; } }
+  function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function won(n) { return Math.round(n).toLocaleString("ko-KR"); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function sign(p) { return (p > 0 ? "+" : "") + p.toFixed(1) + "%"; }
+  function paint() {
+    var w = get(K, []).filter(function (k) { return P[k]; });
+    document.getElementById("watchlist").innerHTML = w.length ? w.map(function (k) {
+      var r = P[k], c = r[3] == null ? "mut" : r[3] > 0.05 ? "up" : r[3] < -0.05 ? "down" : "mut";
+      return '<li><span class="k"><a href="' + r[4] + '">' + esc(r[0]) + '</a> <small>' + esc(r[1]) + '</small></span><span class="v ' + c + '">' + (r[3] == null ? "" : sign(r[3]) + " ") + '<small>' + won(r[2]) + '원</small> <button type="button" class="del" data-rm="' + esc(k) + '" aria-label="' + esc(r[0]) + ' 빼기">빼기</button></span></li>';
+    }).join("") : '<li><span class="k">관심 품목을 고르면 오늘 가격과 1주 전 대비 변동을 여기에 모아 보여줍니다.</span></li>';
+    Array.prototype.forEach.call(document.querySelectorAll("#suggest [data-add]"), function (b) { b.hidden = w.indexOf(b.getAttribute("data-add")) >= 0; });
+    var ms = get("menus-v1", []);
+    document.getElementById("mymenus").innerHTML = ms.length ? ms.map(function (m) {
+      var now = 0, prev = 0, linked = 0;
+      (m.l || []).forEach(function (r) {
+        if (!(r[2] > 0)) return;
+        var c = r[1] / r[2] * r[3], ref = r[4] && L[r[4]];
+        now += c;
+        if (ref && ref[0] > 0 && ref[1] > 0) { prev += c * ref[1] / ref[0]; linked++; } else prev += c;
+      });
+      if (!(m.p > 0)) return "";
+      var a = now / m.p * 100, b = prev / m.p * 100, d = a - b;
+      var note = linked ? "1주 전 시세라면 " + b.toFixed(1) + "%" : "시세에서 가져온 재료가 없어 변동을 계산하지 않습니다";
+      return '<li><span class="k"><a href="menu-cost/">' + esc(m.n || "이름 없는 메뉴") + '</a> <small>' + note + '</small></span><span class="v">원가율 ' + a.toFixed(1) + '%' +
+        (linked && Math.abs(d) >= 0.05 ? ' <small class="' + (d > 0 ? "up" : "down") + '">' + (d > 0 ? "+" : "") + d.toFixed(1) + '%p</small>' : '') + '</span></li>';
+    }).join("") : '<li><span class="k">원가 계산기에서 메뉴를 저장하면, 시세 변동에 따라 원가율이 어떻게 달라졌는지 보여줍니다.</span><span class="v"><a href="menu-cost/">계산기 열기</a></span></li>';
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t.getAttribute) return;
+    var a = t.getAttribute("data-add"), r = t.getAttribute("data-rm"), l = get(K, []);
+    if (a) { if (l.indexOf(a) < 0) l.push(a); set(K, l); paint(); }
+    if (r) { var i = l.indexOf(r); if (i >= 0) l.splice(i, 1); set(K, l); paint(); }
+  });
+  paint();
+})();`;
+
   /* ---------- 품목·품종 상세 페이지 ---------- */
   const detail = (g) => {
     const { row: x, label } = rep(g);
@@ -154,6 +215,7 @@ module.exports = function (h) {
     const siblings = g.kind ? g.parent.kinds.filter((o) => o !== g) : itemList.filter((o) => String(o.cat) === String(g.cat) && o !== g);
     const reg = regions.length ? regionTable(g.wholesale, (r) => esc(kindOf(r) || r.item)) : "";
     return {
+      rawScript: watchScript,
       slug: slugOf(g), kind: "item", short: g.name + " 시세",
       title: `${g.name} 시세 · ${label}가격 (${D.short})`,
       desc: esc(`${dateK} 조사 기준 ${what} ${label}가격은 ${won(x.today)}원입니다. ${sent} 등급별 가격과 최근 흐름.`.replace(/\s+/g, " ")),
@@ -162,6 +224,7 @@ module.exports = function (h) {
     <span class="eyebrow">${dateK} 조사 · ${esc(cats[g.cat] || "")}</span>
     <h1>${esc(g.name)} 시세</h1>
     <p class="lede">${esc(what)} ${label}가격은 ${won(x.today)}원입니다. ${esc(sent)}</p>
+    <button type="button" class="btn ghost watch" data-key="${esc(keyOf(g))}" aria-pressed="false">☆ 관심 품목에 추가</button>
   </section>
   <section class="result">
     <span class="label">${esc(what)} · ${label}</span>
@@ -355,14 +418,26 @@ ${byCat.map(([c, list]) => `  <section class="card" id="c${c}">
       <div><h3 class="mini up">1주 전보다 오른 품목</h3>${moverList(ups, "up", "prices/", 4)}</div>
       <div><h3 class="mini down">1주 전보다 내린 품목</h3>${moverList(downs, "down", "prices/", 4)}</div>
     </div>`,
-      quick: quick(""), finder: finder("prices/"), script: finderScript
+      quick: quick(""), finder: finder("prices/"), script: finderScript + "\n" + mineScript,
+      mine: `<section class="card" id="mine">
+    <h2>내 관심 품목</h2>
+    <ul class="rows" id="watchlist"><li><span class="k">관심 품목을 고르면 오늘 가격과 1주 전 대비 변동을 여기에 모아 보여줍니다.</span></li></ul>
+    <div id="suggest" class="field">
+      <p class="hint">자주 쓰는 재료를 눌러 추가하세요. 각 품목 페이지에서도 추가할 수 있습니다.</p>
+      <div class="chips">${suggest.map((k) => `<button type="button" data-add="${esc(k)}">+ ${esc(watchIndex[k][0])}</button>`).join("")}</div>
+    </div>
+    <h2>내 메뉴 원가</h2>
+    <ul class="rows" id="mymenus"><li><span class="k">원가 계산기에서 메뉴를 저장하면, 시세 변동에 따라 원가율이 어떻게 달라졌는지 보여줍니다.</span><span class="v"><a href="menu-cost/">계산기 열기</a></span></li></ul>
+    <p class="hint">관심 품목과 메뉴는 이 기기에만 저장됩니다.</p>
+    <script>window.PRICE_INDEX = ${JSON.stringify(watchIndex)}; window.PRICE_LABELS = ${JSON.stringify(Object.fromEntries(itemList.flatMap((it) => (it.wholesale.length ? it.wholesale : it.retail).map((x) => [liteLabel(it, x), [x.today, x.w1 || 0]]))))};</script>
+  </section>`
     },
     /* 원가 계산기용: [이름, 가격, 수량, 단위종류] */
     lite: byCat.map(([c, list]) => [cats[c], list.flatMap((it) => (it.wholesale.length ? it.wholesale : it.retail).map((x) => {
       const mm = /^([\d.]+)\s*(kg|g|L|ml)?/i.exec(x.unit) || [];
       const n = Number(mm[1]) || 1, u = (mm[2] || "").toLowerCase();
       const qty = u === "kg" || u === "l" ? n * 1000 : n;
-      return [`${x.item}${kindOf(x) ? " " + kindOf(x) : ""} ${x.unit}${x.rank && x.rank !== kindOf(x) ? " " + x.rank : ""} (${it.wholesale.length ? "도매" : "소매"})`, x.today, qty, u === "kg" || u === "g" ? "g" : u === "l" || u === "ml" ? "ml" : "개"];
+      return [liteLabel(it, x), x.today, qty, u === "kg" || u === "g" ? "g" : u === "l" || u === "ml" ? "ml" : "개"];
     }))])
   };
 

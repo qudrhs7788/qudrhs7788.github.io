@@ -13,6 +13,10 @@
 <meta property="og:description" content="부가가치세 계산기. 일반과세자는 매출세액에서 매입세액을 빼고, 간이과세자는 업종별 부가가치율을 적용해 납부세액을 계산합니다.">
 <meta property="og:url" content="https://qudrhs7788.github.io/vat/">
 <meta property="og:site_name" content="장사 도우미">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#2a5bff">
+<link rel="icon" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../assets/style.css">
@@ -114,5 +118,6 @@ function render() {
 }
 UI.init(render); document.addEventListener("input", render); document.addEventListener("change", render);
 </script>
+<script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("../sw.js").catch(function () {}); }</script>
 </body>
 </html>
