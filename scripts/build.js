@@ -63,6 +63,7 @@ function layout(p) {
     ? Object.assign({ "@context": "https://schema.org", "@type": "WebPage", name: plain(p.title), description: plain(p.desc), url, inLanguage: "ko", isPartOf: { "@type": "WebSite", name: SITE, url: BASE_URL } }, p.modified ? { dateModified: p.modified } : {}, p.source ? { isBasedOn: p.source } : {})
     : { "@context": "https://schema.org", "@type": "WebSite", name: SITE, url: BASE_URL, inLanguage: "ko", description: plain(p.desc) }];
   if (p.faq && p.faq.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: p.faq.map(([q, a]) => ({ "@type": "Question", name: plain(q), acceptedAnswer: { "@type": "Answer", text: plain(a) } })) });
+  if (p.ld) ld.push(...p.ld);
   const ldHtml = ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n");
   return `<!DOCTYPE html>
 <html lang="ko">

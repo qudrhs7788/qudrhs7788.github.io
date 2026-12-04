@@ -1,6 +1,7 @@
 /* 메뉴 원가 페이지: 오늘 시세로 계산한 메뉴별 1인분 주재료비.
    market.js가 시세 데이터와 도우미를 넘겨 호출한다. 메뉴와 분류는 menus.js에서 관리한다. */
 const M = require("./menus.js");
+const R = require("./recipes.js");
 
 module.exports = function (h) {
   const { won, esc, d, D, dateK, dir, hrefOfItem } = h;
@@ -61,6 +62,7 @@ module.exports = function (h) {
     $("rate").textContent = price > 0 ? (total / price * 100).toFixed(1) + "%" : "판매가를 넣으세요";
     $("left").textContent = price > 0 ? won(price - total) : "-";
     [30, 35, 40].forEach(function (t) { $("t" + t).textContent = won(Math.ceil(total / (t / 100) / 100) * 100); });
+    (D.s || []).forEach(function (x, i) { var el = document.querySelector('[data-s="' + i + '"]'); if (el) el.textContent = q(serv) + "인분 " + amt(x[0] * serv, x[1]); });
     $("bulk").innerHTML = list + '<li class="sum"><span class="k">' + q(serv) + '인분 재료비 <small>양념·기타 포함</small></span><span class="v">' + won(total * serv) + '</span></li>';
   }
   document.addEventListener("input", function (e) {
@@ -95,6 +97,10 @@ module.exports = function (h) {
     const siblings = cats.find((c) => c.id === m.cat).menus.filter((o) => o !== m);
     const main = m.ings[0];
     const lead = `${dateK} 조사 시세로 계산한 ${m.n} 1인분 주재료비는 ${won(Math.round(m.cost))}원입니다. ${Math.abs(m.pct) <= 0.05 ? "1주 전과 같습니다." : `1주 전보다 ${Math.abs(m.pct).toFixed(1)}% ${m.pct > 0 ? "올랐습니다" : "내렸습니다"}.`}`;
+    const rc = R[m.n];
+    const ld = rc ? [{ "@context": "https://schema.org", "@type": "Recipe", name: m.n, recipeCategory: m.catName, recipeCuisine: "한식", recipeYield: "1인분", totalTime: "PT" + rc.t + "M", inLanguage: "ko",
+      recipeIngredient: [...m.ings.map((r) => `${r.name} ${num(r.use)}${r.u}`), ...rc.s.map(([n, q, u]) => q ? `${n} ${num(q)}${u}` : `${n} 약간`)],
+      recipeInstructions: rc.steps.map((t) => ({ "@type": "HowToStep", text: t })) }] : null;
     const top = m.ings.slice().sort((a, b) => b.cost - a.cost)[0];
     const faq = [
       [`${m.n} 1인분 원가는 얼마인가요?`, `${dateK} 식자재 시세 기준으로 주재료비는 약 ${won(Math.round(m.cost))}원입니다.${m.x ? ` 양념·기타 ${won(m.x)}원(예시)을 더하면 약 ${won(Math.round(total))}원입니다.` : ""} 분량은 성인 1인분을 가정한 예시입니다.`],
@@ -103,10 +109,10 @@ module.exports = function (h) {
       [`${m.n} 원가는 지난주보다 올랐나요?`, Math.abs(m.pct) <= 0.05 ? "1주 전 시세로 계산한 값과 같습니다." : `1주 전 시세로 계산한 ${won(Math.round(m.prev))}원보다 ${Math.abs(m.pct).toFixed(1)}% ${m.pct > 0 ? "올랐습니다" : "내렸습니다"}.`]
     ];
     return {
-      faq, modified: d.date,
+      faq, modified: d.date, ld,
       slug: "menus/" + dir(m.n), kind: "item", short: m.n + " 원가",
       title: `${m.n} 원가 (${D.short} 시세 기준)`,
-      desc: esc(`${lead} ${m.ings.map((r) => r.name).join(", ")} 가격과 원가율, 여러 인분 필요량을 함께 계산합니다.`),
+      desc: esc(`${lead} ${m.ings.map((r) => r.name).join(", ")} 가격과 원가율, 여러 인분 필요량${R[m.n] ? ", 기본 조리법" : ""}을 함께 봅니다.`),
       foot,
       body: () => `<section class="hero">
     <span class="eyebrow">${dateK} 시세 기준 · ${esc(m.catName)}</span>
@@ -159,6 +165,17 @@ ${[30, 35, 40].map((t) => `      <li><span class="k">원가율 ${t}%에 맞는 �
     </ul>
     <p class="hint">손질 전 구매 중량 기준입니다. 다듬으면서 버리는 양은 재료마다 다르니 여유를 두고 주문하세요.</p>
   </section>
+  ${rc ? `<section class="card" id="recipe">
+    <h2>기본 조리법 <small class="mut">예시 · 약 ${rc.t}분</small></h2>
+    <h3 class="mini">양념 분량</h3>
+    <ul class="rows">${rc.s.map(([n, q, u], i) => `
+      <li><span class="k">${esc(n)}</span><span class="v">${q ? `${num(q)}${u} <small data-s="${i}">50인분 ${amount(q * 50, u)}</small>` : "약간"}</span></li>`).join("")}
+    </ul>
+    <p class="hint">왼쪽은 1인분, 오른쪽 작은 글씨는 위 "준비할 양"에 넣은 인분 기준입니다. 주재료 분량은 위의 재료 목록을 따릅니다.</p>
+    <h3 class="mini">조리 순서</h3>
+    <ol class="steps">${rc.steps.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>
+    <p class="hint">특정 업소의 레시피가 아니라 일반적인 조리 순서를 정리한 예시입니다. 여러 인분을 한 번에 만들 때는 익히는 시간과 간을 조금씩 조절하세요.</p>
+  </section>` : ""}
   <section class="card faq">
     <h2>자주 묻는 질문</h2>
     ${faq.map(([q, a]) => `<div><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join("\n    ")}
@@ -176,7 +193,7 @@ ${[30, 35, 40].map((t) => `      <li><span class="k">원가율 ${t}%에 맞는 �
     <h2>${esc(m.catName)} 다른 메뉴</h2>
     <div class="chips">${siblings.map((o) => `<a href="../${enc(o.n)}/">${esc(o.n)}</a>`).join("")}</div>
   </section>` : ""}
-  <script>window.MENU = ${JSON.stringify({ n: m.n, l: m.ings.map((r) => [r.name, r.price, r.qty, r.use, r.label, r.w1, r.u, r.manual ? 1 : 0]) })};</script>`,
+  <script>window.MENU = ${JSON.stringify({ n: m.n, l: m.ings.map((r) => [r.name, r.price, r.qty, r.use, r.label, r.w1, r.u, r.manual ? 1 : 0]), s: rc ? rc.s.map((x) => [x[1], x[2]]) : [] })};</script>`,
       rawScript: script
     };
   };
@@ -205,7 +222,7 @@ ${cats.map((c) => `  <section class="card" id="${c.id}">
     <div class="tablewrap"><table>
       <thead><tr><th>메뉴</th><th>1인분 주재료비</th><th>1주 전 대비</th></tr></thead>
       <tbody>${c.menus.map((m) => `
-        <tr><td class="pn"><div class="mcell">${icon(m, "../")}<div><a href="${enc(m.n)}/">${esc(m.n)}</a>${m.ings.some((r) => r.manual) ? " <small>예시가 포함</small>" : ""}<span>${esc(m.ings.slice(0, 3).map((r) => r.name).join(", "))}${m.ings.length > 3 ? " 등" : ""}</span></div></div></td><td class="em">${won(Math.round(m.cost))}</td><td class="${cls(m.pct)}">${sign(m.pct)}</td></tr>`).join("")}
+        <tr><td class="pn"><div class="mcell">${icon(m, "../")}<div><a href="${enc(m.n)}/">${esc(m.n)}</a>${m.ings.some((r) => r.manual) ? " <small>예시가 포함</small>" : ""}${R[m.n] ? " <small>· 조리법</small>" : ""}<span>${esc(m.ings.slice(0, 3).map((r) => r.name).join(", "))}${m.ings.length > 3 ? " 등" : ""}</span></div></div></td><td class="em">${won(Math.round(m.cost))}</td><td class="${cls(m.pct)}">${sign(m.pct)}</td></tr>`).join("")}
       </tbody>
     </table></div>
   </section>`).join("\n")}

@@ -315,3 +315,8 @@ details.itemgroup .chips { padding-bottom: 14px; }
 .ing-grid .inputwrap.sm input { flex: 1; min-width: 0; width: 100%; text-align: right; }
 select.un { flex: none; font: inherit; font-size: 16px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border: 0; border-radius: 8px; padding: 7px 4px 7px 8px; min-height: 38px; width: 68px; margin-left: 6px; cursor: pointer; }
 select.un:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* 조리 순서 */
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 12px; }
+.steps li { counter-increment: st; position: relative; padding-left: 40px; font-size: 16px; line-height: 1.6; }
+.steps li::before { content: counter(st); position: absolute; left: 0; top: 1px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+#recipe h3.mini { color: var(--ink); font-size: 16px; margin: 4px 0 0; }
