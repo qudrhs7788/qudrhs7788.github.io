@@ -188,7 +188,8 @@ module.exports = function (h) {
       var now = 0, prev = 0, linked = 0;
       (m.l || []).forEach(function (r) {
         if (!(r[2] > 0)) return;
-        var c = r[1] / r[2] * r[3], ref = r[4] && L[r[4]];
+        var fu = function (u) { return u === "kg" || u === "L" ? 1000 : 1; };
+        var c = r[1] / (r[2] * fu(r[5])) * (r[3] * fu(r[6])), ref = r[4] && L[r[4]];
         now += c;
         if (ref && ref[0] > 0 && ref[1] > 0) { prev += c * ref[1] / ref[0]; linked++; } else prev += c;
       });

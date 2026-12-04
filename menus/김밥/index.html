@@ -171,9 +171,12 @@
     var s = t.getAttribute("data-serv");
     if (s) { $("serv").value = s; render(); }
     if (t.id === "take") {
-      var l = D.l.map(function (r, i) { return [r[0], r[1], r[2], n(uses[i].value), r[4]]; });
+      var l = D.l.map(function (r, i) {
+        var u = r[6], big = u === "g" ? "kg" : u === "ml" ? "L" : "", cnt = u !== "g" && u !== "ml";
+        return [r[0], r[1], big && r[2] >= 1000 ? r[2] / 1000 : r[2], n(uses[i].value), r[4], cnt ? "개" : big && r[2] >= 1000 ? big : u, cnt ? "개" : u];
+      });
       var extra = n($("extra").value);
-      if (extra > 0) l.push(["양념·기타", extra, 1, 1, ""]);
+      if (extra > 0) l.push(["양념·기타", extra, 1, 1, "", "개", "개"]);
       try { localStorage.setItem("menu-cost-v1", JSON.stringify({ n: D.n, p: n($("price").value), l: l })); location.href = "../../menu-cost/"; }
       catch (err) { $("takenote").textContent = "이 브라우저에서는 저장할 수 없어 가져가지 못했습니다."; }
     }

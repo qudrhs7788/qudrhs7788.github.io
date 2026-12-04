@@ -307,7 +307,7 @@ ${SUP.list.map((x) => `  <section class="card" id="${x.id}">
   </section>
   <section class="card" aria-label="재료">
     <h2>재료</h2>
-    <p class="hint">구매량과 1인분 사용량은 같은 단위(g, ml, 개)의 숫자로 넣으세요. 예: 10kg 한 박스를 샀다면 구매량 10000, 1인분에 150g을 쓰면 사용량 150.</p>
+    <p class="hint">산 가격과 산 양, 1인분에 쓰는 양을 넣으세요. 단위는 kg, g, L, ml, 개 중에서 고를 수 있습니다. 예: 10kg 한 박스를 89,000원에 사서 1인분에 80g을 쓴다면 구매량 10 kg, 사용량 80 g.</p>
     <div id="ings" class="ings"></div>
     <button type="button" class="btn ghost" id="add">재료 추가</button>
     ${(() => { const pp = pages.find((x) => x.slug === "prices"); return pp ? `<div class="field" id="pickwrap">
@@ -349,13 +349,23 @@ ${SUP.list.map((x) => `  <section class="card" id="${x.id}">
   </section>
   <section class="card faq">
     <h2>자주 묻는 질문</h2>
-    <div><h3>손질하면 버리는 부분은 어떻게 넣나요?</h3><p>실제로 쓰는 양 기준으로 넣으세요. 양파 15kg을 사서 다듬고 13kg을 쓴다면 구매 단위에 13000을 넣으면 됩니다.</p></div>
-    <div><h3>양념이나 육수처럼 여러 재료가 섞인 건요?</h3><p>한 번 만들 때 든 재료비 합계를 구매 가격에, 만들어진 양을 구매 단위에 넣으면 됩니다.</p></div>
+    <div><h3>손질하면 버리는 부분은 어떻게 넣나요?</h3><p>실제로 쓰는 양 기준으로 넣으세요. 양파 15kg을 사서 다듬고 13kg을 쓴다면 구매량에 13 kg을 넣으면 됩니다.</p></div>
+    <div><h3>양념이나 육수처럼 여러 재료가 섞인 건요?</h3><p>한 번 만들 때 든 재료비 합계를 구매 가격에, 만들어진 양을 구매량에 넣으면 됩니다.</p></div>
     <div><h3>배달 수수료와 포장비는요?</h3><p>이 계산기는 재료비만 봅니다. 배달 메뉴는 포장 용기를 재료로 추가하고, 수수료는 남는 금액에서 따로 빼서 보세요.</p></div>
   </section>`,
     rawScript: `(function () {
   var KEY = "menu-cost-v1", MK = "menus-v1";
-  var DEF = [["돼지고기 앞다리", 89000, 10000, 80, ""], ["김치", 22000, 10000, 150, ""], ["두부", 1500, 300, 75, ""], ["대파·양념", 5000, 1000, 30, ""], ["공깃밥", 55000, 20000, 110, ""]];
+  var DEF = [["돼지고기 앞다리", 89000, 10, 80, "", "kg", "g"], ["김치", 22000, 10, 150, "", "kg", "g"], ["두부", 1500, 300, 75, "", "g", "g"], ["대파·양념", 5000, 1, 30, "", "kg", "g"], ["공깃밥(쌀)", 55000, 20, 110, "", "kg", "g"]];
+  var UNITS = ["kg", "g", "L", "ml", "개"], F = { kg: 1000, L: 1000 };
+  function f(u) { return F[u] || 1; }
+  function dim(u) { return u === "kg" || u === "g" ? "w" : u === "L" || u === "ml" ? "v" : "c"; }
+  /* 재료 한 줄의 1인분 금액. 단위 종류가 다르면 -1 */
+  function rowCost(r) {
+    if (!(r[2] > 0)) return 0;
+    if (r[5] && r[6] && dim(r[5]) !== dim(r[6])) return -1;
+    return r[1] / (r[2] * f(r[5])) * (r[3] * f(r[6]));
+  }
+  function opts(sel) { return UNITS.map(function (u) { return '<option' + (u === sel ? ' selected' : '') + '>' + u + '</option>'; }).join(""); }
   var box = document.getElementById("ings"), L = {};
   (window.PRICE_ROWS || []).forEach(function (g) { g.forEach(function (r) { L[r[0]] = r; }); });
   function $(id) { return document.getElementById(id); }
@@ -370,25 +380,34 @@ ${SUP.list.map((x) => `  <section class="card" id="${x.id}">
     return '<div class="ing" data-i="' + i + '" data-ref="' + esc(ref) + '">' +
       '<div class="ing-head"><input class="nm" type="text" aria-label="재료 이름" placeholder="재료 이름" value="' + esc(r[0]) + '">' + (ref ? '<span class="linked">시세 연동</span>' : '') + '<button type="button" class="del" aria-label="이 재료 삭제">삭제</button></div>' +
       '<div class="ing-grid">' +
-      '<label>구매 가격<span class="inputwrap sm"><input class="mny pc" type="text" inputmode="numeric" value="' + comma(r[1]) + '"><span class="unit">원</span></span></label>' +
-      '<label>구매량<span class="inputwrap sm"><input class="mny pu" type="text" inputmode="decimal" value="' + comma(r[2]) + '"></span></label>' +
-      '<label>1인분 사용량<span class="inputwrap sm"><input class="mny us" type="text" inputmode="decimal" value="' + comma(r[3]) + '"></span></label>' +
+      '<label class="full">구매 가격<span class="inputwrap sm"><input class="mny pc" type="text" inputmode="numeric" value="' + comma(r[1]) + '"><span class="unit">원</span></span></label>' +
+      '<label>구매량<span class="inputwrap sm"><input class="mny pu" type="text" inputmode="decimal" value="' + comma(r[2]) + '"><select class="un pun" aria-label="구매량 단위">' + opts(r[5]) + '</select></span></label>' +
+      '<label>1인분 사용량<span class="inputwrap sm"><input class="mny us" type="text" inputmode="decimal" value="' + comma(r[3]) + '"><select class="un usn" aria-label="사용량 단위">' + opts(r[6]) + '</select></span></label>' +
       '</div><p class="ing-cost"></p></div>';
   }
   function read() {
     return Array.prototype.map.call(box.querySelectorAll(".ing"), function (el) {
-      return [el.querySelector(".nm").value, num(el.querySelector(".pc").value), num(el.querySelector(".pu").value), num(el.querySelector(".us").value), el.getAttribute("data-ref") || ""];
+      return [el.querySelector(".nm").value, num(el.querySelector(".pc").value), num(el.querySelector(".pu").value), num(el.querySelector(".us").value), el.getAttribute("data-ref") || "", el.querySelector(".pun").value, el.querySelector(".usn").value];
     });
   }
-  function draw(list) { box.innerHTML = list.map(rowHtml).join(""); }
+  /* 예전에 저장한 재료(단위 없이 g·ml·개 숫자)는 단위를 붙여 준다 */
+  function norm(r) {
+    if (r[5] && r[6]) return r;
+    var kind = r[4] && L[r[4]] ? L[r[4]][3] : "g", o = r.slice(0, 5);
+    if (kind === "개") { o[5] = "개"; o[6] = "개"; return o; }
+    var big = kind === "ml" ? "L" : "kg";
+    if (o[2] >= 1000) { o[2] = o[2] / 1000; o[5] = big; } else o[5] = kind;
+    o[6] = kind; return o;
+  }
+  function draw(list) { box.innerHTML = list.map(norm).map(rowHtml).join(""); }
   function cur() { return { n: $("mname").value, p: num($("price").value), l: read() }; }
-  function costOf(l) { var t = 0; l.forEach(function (r) { if (r[2] > 0) t += r[1] / r[2] * r[3]; }); return t; }
+  function costOf(l) { var t = 0; l.forEach(function (r) { var c = rowCost(r); if (c > 0) t += c; }); return t; }
   function render() {
     var list = read(), price = num($("price").value), total = 0;
     Array.prototype.forEach.call(box.querySelectorAll(".ing"), function (el, i) {
-      var r = list[i], c = r[2] > 0 ? r[1] / r[2] * r[3] : 0;
-      total += c;
-      el.querySelector(".ing-cost").textContent = r[2] > 0 ? "1인분 " + won(c) : "구매 단위를 입력하세요";
+      var r = list[i], c = rowCost(r);
+      if (c > 0) total += c;
+      el.querySelector(".ing-cost").textContent = c < 0 ? "구매량과 사용량의 단위 종류가 다릅니다 (무게, 부피, 개수)" : r[2] > 0 ? "1인분 " + won(c) : "구매량을 입력하세요";
     });
     var rate = price > 0 ? total / price * 100 : 0;
     $("box").className = "result" + (price > 0 && rate > 40 ? " minus" : "");
@@ -432,7 +451,7 @@ ${SUP.list.map((x) => `  <section class="card" id="${x.id}">
     var r = window.PRICE_ROWS[Number(v[0])][Number(v[1])]; if (!r) return;
     var l = read().filter(function (x) { return x[0] || x[1] || x[2] || x[3]; });
     var name = r[0], cut = name.lastIndexOf(" ("); if (cut > 0) name = name.slice(0, cut);
-    l.push([name, Math.round(r[1]), r[2], 0, r[0]]); draw(l); render(); pick.value = "";
+    l.push(norm([name, Math.round(r[1]), r[2], 0, r[0]])); draw(l); render(); pick.value = "";
     var u = box.querySelectorAll(".us"); u[u.length - 1].focus();
   });
   var sync = $("sync");
@@ -443,7 +462,7 @@ ${SUP.list.map((x) => `  <section class="card" id="${x.id}">
     $("syncnote").hidden = false;
     $("syncnote").textContent = n ? "재료 " + n + "개의 가격을 오늘 시세로 바꿨습니다." : "바꿀 재료가 없습니다. 시세에서 가져온 재료만 바뀝니다.";
   });
-  $("add").addEventListener("click", function () { var l = read(); l.push(["", 0, 0, 0, ""]); draw(l); render(); var n = box.querySelectorAll(".nm"); n[n.length - 1].focus(); });
+  $("add").addEventListener("click", function () { var l = read(); l.push(["", 0, 0, 0, "", "kg", "g"]); draw(l); render(); var n = box.querySelectorAll(".nm"); n[n.length - 1].focus(); });
   $("savemenu").addEventListener("click", function () {
     var ms = load(MK) || [], c = cur(); if (!c.n) c.n = "이름 없는 메뉴";
     var i = -1; ms.forEach(function (m, k) { if (m.n === c.n) i = k; });

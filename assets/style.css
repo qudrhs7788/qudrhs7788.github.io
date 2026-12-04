@@ -308,3 +308,10 @@ details.itemgroup .chips { padding-bottom: 14px; }
 .rows.wide .k { font-size: 15px; }
 .ch-val, .ch-lab { font-size: 12px; }
 .seg span { font-size: 15px; padding: 12px 6px; }
+/* 원가 계산기: 단위 선택 */
+.ing-grid { grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 520px) { .ing-grid { grid-template-columns: 1fr 1fr; } .ing-grid label.full { grid-column: 1 / -1; } }
+.ing-grid .inputwrap.sm { display: flex; align-items: center; }
+.ing-grid .inputwrap.sm input { flex: 1; min-width: 0; width: 100%; text-align: right; }
+select.un { flex: none; font: inherit; font-size: 16px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border: 0; border-radius: 8px; padding: 7px 4px 7px 8px; min-height: 38px; width: 68px; margin-left: 6px; cursor: pointer; }
+select.un:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
