@@ -1,0 +1,370 @@
+/* 식자재 시세 페이지 묶음: 전체 시세, 품목별, 품종·부위별, 지역별, 주간 브리핑.
+   data/prices.json이 있을 때만 만들어진다(없으면 빈 배열). */
+const fs = require("fs");
+const path = require("path");
+
+module.exports = function (h) {
+  const { won } = h;
+  const DATA = path.join(__dirname, "..", "data");
+  const file = path.join(DATA, "prices.json");
+  if (!fs.existsSync(file)) return [];
+  let d;
+  try { d = JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) { return []; }
+  if (!d || !Array.isArray(d.wholesale) || !Array.isArray(d.retail) || !(d.wholesale.length + d.retail.length)) return [];
+
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const dk = (s) => { const [y, m, day] = String(s).split("-").map(Number); return { y, m, day, full: `${y}년 ${m}월 ${day}일`, short: `${m}월 ${day}일` }; };
+  const D = dk(d.date), dateK = D.full;
+  const cats = d.categories || {};
+  const source = esc(d.source || "한국농수산식품유통공사 KAMIS 농산물유통정보");
+  const foot = `자료: ${source}. 전국 평균 조사가격이며 실제 구매 가격은 지역, 거래처, 물량에 따라 다릅니다. 매일 아침 자동으로 갱신합니다.`;
+  const pct = (a, b) => (a && b ? (a - b) / b * 100 : null);
+  const sign = (p) => (p > 0 ? "+" : "") + p.toFixed(1) + "%";
+  const cls = (p) => (p > 0.05 ? "up" : p < -0.05 ? "down" : "mut");
+  const chg = (p) => p == null ? '<td class="mut">-</td>' : `<td class="${cls(p)}">${sign(p)}</td>`;
+  // 품종 표기에서 "(4kg)" 같은 단위 꼬리를 떼고, 품목명이나 단위와 같으면 생략
+  const kindOf = (x) => { const k = String(x.kind || "").replace(/\([^)]*\)\s*$/, "").trim(); return k && k !== x.item && k !== x.unit ? k : ""; };
+  const tail = (x) => esc(x.unit) + (x.rank && x.rank !== kindOf(x) ? " · " + esc(x.rank) : "");
+  const dir = (s) => String(s).trim().replace(/[\s/\\?#%&()]+/g, "-").replace(/-+$/, "");
+  const enc = (s) => encodeURIComponent(dir(s));
+
+  /* ---------- 묶기: 품목, 품종·부위 ---------- */
+  const items = new Map();
+  const add = (list, key) => list.forEach((x) => {
+    if (!items.has(x.item)) items.set(x.item, { name: x.item, item: x.item, cat: x.cat, wholesale: [], retail: [], kinds: [] });
+    items.get(x.item)[key].push(x);
+  });
+  add(d.wholesale, "wholesale"); add(d.retail, "retail");
+  const itemList = [...items.values()];
+  for (const it of itemList) {
+    const ks = new Map();
+    for (const [key, list] of [["wholesale", it.wholesale], ["retail", it.retail]]) {
+      for (const x of list) {
+        const k = kindOf(x);
+        if (!k || /^(\d|XL)/.test(k)) continue;   // 20kg, XL10구처럼 포장 단위뿐인 구분은 제외
+        if (!ks.has(k)) ks.set(k, { name: it.item + " " + k, item: it.item, kind: k, cat: it.cat, wholesale: [], retail: [], parent: it });
+        ks.get(k)[key].push(x);
+      }
+    }
+    if (ks.size > 1) it.kinds = [...ks.values()];
+  }
+  const kindList = itemList.flatMap((it) => it.kinds);
+  const slugOf = (g) => "prices/" + dir(g.kind ? g.item + "-" + g.kind : g.item);
+  const hrefOf = (g) => enc(g.kind ? g.item + "-" + g.kind : g.item) + "/";
+  const rep = (g) => {
+    const pick = (l) => l.find((x) => x.rank === "상품") || l[0];
+    return g.wholesale.length ? { row: pick(g.wholesale), label: "도매" } : { row: pick(g.retail), label: "소매" };
+  };
+  const byCat = Object.keys(cats).map((c) => [c, itemList.filter((it) => String(it.cat) === String(c))]).filter((p) => p[1].length);
+
+  /* ---------- 지역별 도매가격 ---------- */
+  const regions = d.regions && typeof d.regions === "object" ? Object.keys(d.regions).filter((r) => Array.isArray(d.regions[r]) && d.regions[r].length) : [];
+  const rkey = (x) => [x.item, x.kind, x.rank].join("|");
+  const rmap = {};
+  regions.forEach((r) => { rmap[r] = new Map(d.regions[r].map((x) => [rkey(x), x.today])); });
+  const regionCells = (x) => {
+    const vals = regions.map((r) => rmap[r].get(rkey(x)) || null), have = vals.filter(Boolean);
+    if (have.length < 2) return null;
+    const lo = Math.min(...have), hi = Math.max(...have);
+    return { html: vals.map((v) => v ? `<td class="${hi > lo && v === lo ? "down" : hi > lo && v === hi ? "up" : ""}">${won(v)}</td>` : '<td class="mut">-</td>').join(""), lo, hi };
+  };
+  const regionTable = (rows, nameCell) => {
+    const body = rows.map((x) => { const c = regionCells(x); return c ? `
+        <tr><td class="pn">${nameCell(x)}<span>${tail(x)}</span></td>${c.html}</tr>` : ""; }).join("");
+    return body ? `<div class="tablewrap"><table>
+      <thead><tr><th>품목</th>${regions.map((r) => `<th>${esc(r)}</th>`).join("")}</tr></thead>
+      <tbody>${body}
+      </tbody>
+    </table></div>` : "";
+  };
+
+  /* ---------- 등락 ---------- */
+  const movers = itemList.filter((it) => it.wholesale.length).map((it) => { const r = rep(it).row; return { it, x: r, p: pct(r.today, r.w1) }; }).filter((v) => v.p != null);
+  const ups = movers.filter((v) => v.p > 0.05).sort((a, b) => b.p - a.p);
+  const downs = movers.filter((v) => v.p < -0.05).sort((a, b) => a.p - b.p);
+  const moverList = (arr, c, base, n) => arr.length ? `<ul class="rows">${arr.slice(0, n).map((v) => `
+      <li><span class="k"><a href="${base}${hrefOf(v.it)}">${esc(v.it.item)}</a>${kindOf(v.x) ? " " + esc(kindOf(v.x)) : ""} <small>${tail(v.x)}</small></span><span class="v ${c}">${sign(v.p)} <small>${won(v.x.today)}원</small></span></li>`).join("")}
+    </ul>` : `<p class="hint">해당 품목이 없습니다.</p>`;
+
+  /* ---------- 품목 찾기 ---------- */
+  const finder = (base) => `<div class="field">
+      <label for="q">품목 찾기</label>
+      <div class="inputwrap"><input id="q" type="search" placeholder="예: 양파, 삼겹살, 고등어" autocomplete="off" style="text-align:left;font-size:17px;font-weight:600"></div>
+    </div>
+    <p class="hint" id="qnone" hidden>찾는 품목이 없습니다. 다른 이름으로 검색해 보세요.</p>
+    ${byCat.map(([c, list]) => `<div class="itemgroup"><h3>${esc(cats[c])}</h3><div class="chips">${list.map((it) => `<a href="${base}${hrefOf(it)}">${esc(it.item)}</a>${it.kinds.map((k) => `<a href="${base}${hrefOf(k)}" data-sub hidden>${esc(k.name)}</a>`).join("")}`).join("")}</div></div>`).join("\n    ")}`;
+  const finderScript = `(function () {
+  var q = document.getElementById("q"); if (!q) return;
+  q.addEventListener("input", function () {
+    var v = q.value.trim(), any = false;
+    Array.prototype.forEach.call(document.querySelectorAll(".itemgroup"), function (g) {
+      var shown = 0;
+      Array.prototype.forEach.call(g.querySelectorAll("a"), function (a) {
+        var sub = a.hasAttribute("data-sub"), ok = v ? a.textContent.indexOf(v) >= 0 : !sub;
+        a.hidden = !ok; if (ok) shown++;
+      });
+      g.hidden = !shown; if (shown) any = true;
+    });
+    document.getElementById("qnone").hidden = any;
+  });
+})();`;
+
+  /* ---------- 표, 차트, 문장 ---------- */
+  const wideTable = (rows) => `<div class="tablewrap"><table>
+      <thead><tr><th>품종 · 등급</th><th>가격</th><th>1일 전</th><th>1주 전</th><th>1개월 전</th><th>1년 전</th><th>평년</th></tr></thead>
+      <tbody>${rows.map((x) => `
+        <tr><td class="pn">${esc(kindOf(x) || x.item)}<span>${tail(x)}</span></td><td class="em">${won(x.today)}</td>${chg(pct(x.today, x.d1))}${chg(pct(x.today, x.w1))}${chg(pct(x.today, x.m1))}${chg(pct(x.today, x.y1))}${chg(pct(x.today, x.avg))}</tr>`).join("")}
+      </tbody>
+    </table></div>`;
+  const catTable = (list, base) => `<div class="tablewrap"><table>
+      <thead><tr><th>품목</th><th>가격</th><th>1주 전</th><th>1년 전</th><th>평년</th></tr></thead>
+      <tbody>${list.map((it) => { const x = rep(it).row; return `
+        <tr><td class="pn"><a href="${base}${hrefOf(it)}">${esc(it.item)}</a>${kindOf(x) ? ` <small>${esc(kindOf(x))}</small>` : ""}<span>${tail(x)}</span></td><td class="em">${won(x.today)}</td>${chg(pct(x.today, x.w1))}${chg(pct(x.today, x.y1))}${chg(pct(x.today, x.avg))}</tr>`; }).join("")}
+      </tbody>
+    </table></div>`;
+  const chart = (x) => {
+    const pts = [["1개월 전", x.m1, 30], ["2주 전", x.w2, 14], ["1주 전", x.w1, 7], ["조사일", x.today, 0]].filter((p) => p[1]);
+    if (pts.length < 3) return "";
+    const W = 320, H = 150, L = 16, R = 16, T = 26, B = 28;
+    const vals = pts.map((p) => p[1]), lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
+    const far = pts[0][2] || 1, X = (i) => L + (W - L - R) * (1 - pts[i][2] / far), Y = (v) => T + (H - T - B) * (1 - (v - lo) / span);
+    const line = pts.map((p, i) => `${X(i).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" ");
+    const anchor = (i) => (i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle");
+    return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="최근 한 달 가격 흐름">
+      <polygon class="ch-area" points="${X(0).toFixed(1)},${H - B} ${line} ${W - R},${H - B}"/>
+      <polyline class="ch-line" points="${line}"/>
+      ${pts.map((p, i) => `<circle class="ch-dot${i === pts.length - 1 ? " last" : ""}" cx="${X(i).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="${i === pts.length - 1 ? 4.5 : 3}"/><text class="ch-val" x="${X(i).toFixed(1)}" y="${(Y(p[1]) - 9).toFixed(1)}" text-anchor="${anchor(i)}">${won(p[1])}</text><text class="ch-lab" x="${X(i).toFixed(1)}" y="${H - 8}" text-anchor="${anchor(i)}">${p[0]}</text>`).join("")}
+    </svg>`;
+  };
+  const summary = (x) => {
+    const w1 = pct(x.today, x.w1), y1 = pct(x.today, x.y1), av = pct(x.today, x.avg), out = [];
+    const flat = (p) => Math.abs(p) <= 0.05;
+    if (w1 != null) out.push(flat(w1) ? "1주 전과 같습니다" : `1주 전보다 ${Math.abs(w1).toFixed(1)}% ${w1 > 0 ? "올랐습니다" : "내렸습니다"}`);
+    if (y1 != null) out.push(flat(y1) ? "1년 전과 같습니다" : `1년 전보다는 ${Math.abs(y1).toFixed(1)}% ${y1 > 0 ? "높습니다" : "낮습니다"}`);
+    if (av != null) out.push(flat(av) ? "평년과 같은 수준입니다" : `평년보다는 ${Math.abs(av).toFixed(1)}% ${av > 0 ? "높습니다" : "낮습니다"}`);
+    return out.map((s) => s + ".").join(" ");
+  };
+
+  /* ---------- 품목·품종 상세 페이지 ---------- */
+  const detail = (g) => {
+    const { row: x, label } = rep(g);
+    const k = kindOf(x), w1 = pct(x.today, x.w1), y1 = pct(x.today, x.y1);
+    const what = `${g.item}${k ? ` ${k}` : ""} ${x.unit}${x.rank && x.rank !== k ? " " + x.rank : ""}`;
+    const sent = summary(x);
+    const siblings = g.kind ? g.parent.kinds.filter((o) => o !== g) : itemList.filter((o) => String(o.cat) === String(g.cat) && o !== g);
+    const reg = regions.length ? regionTable(g.wholesale, (r) => esc(kindOf(r) || r.item)) : "";
+    return {
+      slug: slugOf(g), kind: "item", short: g.name + " 시세",
+      title: `${g.name} 시세 · ${label}가격 (${D.short})`,
+      desc: esc(`${dateK} 조사 기준 ${what} ${label}가격은 ${won(x.today)}원입니다. ${sent} 등급별 가격과 최근 흐름.`.replace(/\s+/g, " ")),
+      foot,
+      body: () => `<section class="hero">
+    <span class="eyebrow">${dateK} 조사 · ${esc(cats[g.cat] || "")}</span>
+    <h1>${esc(g.name)} 시세</h1>
+    <p class="lede">${esc(what)} ${label}가격은 ${won(x.today)}원입니다. ${esc(sent)}</p>
+  </section>
+  <section class="result">
+    <span class="label">${esc(what)} · ${label}</span>
+    <span class="big">${won(x.today)}원</span>
+    <span class="sub">${[w1 != null ? "1주 전 대비 " + sign(w1) : "", y1 != null ? "1년 전 대비 " + sign(y1) : ""].filter(Boolean).join(" · ") || "비교할 이전 가격이 없습니다"}</span>
+  </section>
+  ${chart(x) ? `<section class="card">
+    <h2>최근 한 달 흐름</h2>
+    ${chart(x)}
+    <p class="hint">${esc(what)} ${label}가격, 단위: 원.</p>
+  </section>` : ""}
+  ${!g.kind && g.kinds.length ? `<section class="card">
+    <h2>품종·부위별로 보기</h2>
+    <div class="chips">${g.kinds.map((o) => `<a href="../${hrefOf(o)}">${esc(o.kind)}</a>`).join("")}</div>
+  </section>` : ""}
+  ${g.wholesale.length ? `<section class="card">
+    <h2>${esc(g.name)} 도매가격</h2>
+    ${wideTable(g.wholesale)}
+  </section>` : ""}
+  ${g.retail.length ? `<section class="card">
+    <h2>${esc(g.name)} 소매가격</h2>
+    ${wideTable(g.retail)}
+    <p class="hint">마트와 전통시장에서 조사한 소비자 가격입니다.</p>
+  </section>` : ""}
+  ${reg ? `<section class="card">
+    <h2>지역별 도매가격</h2>
+    ${reg}
+    <p class="hint">단위: 원. 푸른색은 가장 싼 지역, 붉은색은 가장 비싼 지역입니다. <a href="../regions/">전체 지역별 시세</a></p>
+  </section>` : ""}
+  <section class="card prose">
+    <h2>가격 읽는 법</h2>
+    <ul>
+      <li>가격 단위는 원이고, 각 줄의 조사 단위와 등급을 함께 확인하세요.</li>
+      <li>1일 전부터 평년까지의 칸은 그때 가격과 비교한 등락률입니다. 평년은 최근 5년 가운데 최고와 최저를 뺀 3년 평균입니다.</li>
+      <li>전국 평균 조사가격이라 실제 납품가나 매장 가격과는 차이가 있습니다.</li>
+    </ul>
+    <p>${esc(g.item)} 가격이 메뉴 원가에 주는 영향은 <a href="../../menu-cost/">메뉴 원가·마진 계산기</a>에서 확인하고, 구매처는 <a href="../../suppliers/">식자재 구매처 비교</a>에서 살펴보세요.</p>
+  </section>
+  ${g.kind ? `<section class="card">
+    <h2>${esc(g.item)}의 다른 품종·부위</h2>
+    <div class="chips"><a href="../${hrefOf(g.parent)}">${esc(g.item)} 전체</a>${siblings.map((o) => `<a href="../${hrefOf(o)}">${esc(o.kind)}</a>`).join("")}</div>
+    <p><a href="../">전체 시세 보기</a></p>
+  </section>` : siblings.length ? `<section class="card">
+    <h2>${esc(cats[g.cat] || "같은 부류")}의 다른 품목</h2>
+    <div class="chips">${siblings.map((o) => `<a href="../${hrefOf(o)}">${esc(o.item)}</a>`).join("")}</div>
+    <p><a href="../">전체 시세 보기</a></p>
+  </section>` : ""}`
+    };
+  };
+
+  /* ---------- 주간 브리핑 ---------- */
+  let snaps = [];
+  try {
+    const bd = path.join(DATA, "briefings");
+    snaps = fs.readdirSync(bd).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(fs.readFileSync(path.join(bd, f), "utf8"))).filter((s) => s && s.key && s.total).sort((a, b) => (a.key < b.key ? 1 : -1));
+  } catch (e) { snaps = []; }
+  const itemHref = (name, base) => items.has(name) ? `<a href="${base}prices/${hrefOf(items.get(name))}">${esc(name)}</a>` : esc(name);
+  const snapTable = (rows, base) => `<div class="tablewrap"><table>
+      <thead><tr><th>품목</th><th>1주 전</th><th>조사일</th><th>변동</th></tr></thead>
+      <tbody>${rows.map((r) => `
+        <tr><td class="pn">${itemHref(r.item, base)}${r.kind ? ` <small>${esc(r.kind)}</small>` : ""}<span>${esc(r.unit)}${r.rank && r.rank !== r.kind ? " · " + esc(r.rank) : ""}</span></td><td>${won(r.w1)}</td><td class="em">${won(r.today)}</td><td class="${cls(r.p)}">${sign(r.p)}</td></tr>`).join("")}
+      </tbody>
+    </table></div>`;
+  const mood = (c) => c.up > c.down * 1.5 ? "오른 품목이 더 많았습니다" : c.down > c.up * 1.5 ? "내린 품목이 더 많았습니다" : "오른 품목과 내린 품목이 비슷했습니다";
+  const briefingPage = (s) => {
+    const sd = dk(s.date), u = s.ups[0], dn = s.downs[0];
+    const lead = `${sd.full} 조사 기준으로 1주 전과 비교할 수 있는 도매 품목 ${s.total.all}개 가운데 ${s.total.up}개가 오르고 ${s.total.down}개가 내렸습니다.`;
+    return {
+      slug: "briefing/" + s.key, kind: "item", short: s.label + " 시세 브리핑",
+      title: `${s.label} 식자재 시세 브리핑`,
+      desc: esc(`${lead}${u ? ` 가장 많이 오른 품목은 ${u.item}(${sign(u.p)})` : ""}${dn ? `, 가장 많이 내린 품목은 ${dn.item}(${sign(dn.p)})입니다.` : "."}`),
+      foot: `자료: ${source}. 전국 평균 도매 조사가격을 1주 전과 비교해 자동으로 정리한 내용입니다.`,
+      body: () => `<section class="hero">
+    <span class="eyebrow">${sd.full} 조사 기준</span>
+    <h1>${esc(s.label)} 식자재 시세 브리핑</h1>
+    <p class="lede">${esc(lead)}</p>
+  </section>
+  <section class="card">
+    <h2>부류별 흐름</h2>
+    <ul class="rows wide">${s.cats.map((c) => `
+      <li><span class="k">${esc(c.name)}</span><span class="v">비교 품목 ${c.all}개 중 ${c.up}개 상승, ${c.down}개 하락. ${mood(c)}.</span></li>`).join("")}
+    </ul>
+  </section>
+  ${s.ups.length ? `<section class="card">
+    <h2>많이 오른 재료</h2>
+    ${snapTable(s.ups, "../../")}
+    <p class="hint">단위: 원. 이 재료를 많이 쓰는 메뉴는 <a href="../../menu-cost/">원가 계산기</a>로 원가율을 다시 확인해 보세요.</p>
+  </section>` : ""}
+  ${s.downs.length ? `<section class="card">
+    <h2>많이 내린 재료</h2>
+    ${snapTable(s.downs, "../../")}
+    <p class="hint">단위: 원. 값이 내린 재료는 이번 주 반찬이나 계절 메뉴에 활용해 볼 만합니다.</p>
+  </section>` : ""}
+  <section class="card prose">
+    <h2>이 브리핑은 어떻게 만드나요</h2>
+    <p>매주 첫 조사일의 전국 평균 도매가격을 1주 전 가격과 비교해 자동으로 정리합니다. 품목마다 대표 품종의 상품 등급을 기준으로 삼았습니다. 가격이 움직인 이유(날씨, 출하량 등)는 다루지 않습니다.</p>
+    <p><a href="../../prices/">오늘의 전체 시세</a> · <a href="../">지난 브리핑 모음</a></p>
+  </section>`
+    };
+  };
+  const briefingIndex = snaps.length ? [{
+    slug: "briefing", kind: "info", short: "주간 시세 브리핑",
+    title: "주간 식자재 시세 브리핑",
+    tile: "한 주 동안 많이 오른 재료와 내린 재료를 매주 정리합니다. 최신: " + snaps[0].label,
+    desc: "매주 식자재 도매가격이 1주 전보다 얼마나 오르고 내렸는지 정리한 주간 시세 브리핑 모음입니다.",
+    foot: `자료: ${source}.`,
+    body: () => `<section class="hero">
+    <span class="eyebrow">매주 갱신</span>
+    <h1>주간 식자재 시세 브리핑</h1>
+    <p class="lede">한 주 동안 많이 오른 재료와 내린 재료를 정리합니다. 발주와 메뉴 구성에 참고하세요.</p>
+  </section>
+  <section class="card">
+    <h2>브리핑 목록</h2>
+    <ul class="rows">${snaps.map((s) => `
+      <li><span class="k"><a href="${s.key}/">${esc(s.label)}</a> <small>${dk(s.date).full} 조사 기준</small></span><span class="v"><span class="up">▲${s.total.up}</span> <span class="down">▼${s.total.down}</span></span></li>`).join("")}
+    </ul>
+  </section>`
+  }] : [];
+
+  /* ---------- 지역별 시세 ---------- */
+  const regionPage = regions.length ? [{
+    slug: "prices/regions", kind: "info", short: "지역별 식자재 시세",
+    title: `지역별 식자재 도매가격 (${D.short})`,
+    tile: `${regions.join(", ")} 도매시장의 품목별 가격을 나란히 비교합니다.`,
+    desc: `${dateK} 조사 기준 ${regions.join(", ")} 도매시장의 채소, 과일, 수산물 등 품목별 도매가격 비교.`,
+    foot,
+    body: () => `<section class="hero">
+    <span class="eyebrow">${dateK} 조사</span>
+    <h1>지역별 식자재 도매가격</h1>
+    <p class="lede">${regions.join(", ")} 도매시장의 가격을 품목별로 나란히 놓았습니다. 같은 품목이라도 지역에 따라 값이 다릅니다.</p>
+  </section>
+${byCat.map(([c, list]) => { const t = regionTable(list.filter((it) => it.wholesale.length).map((it) => rep(it).row), (r) => `<a href="../${hrefOf(items.get(r.item))}">${esc(r.item)}</a>${kindOf(r) ? ` <small>${esc(kindOf(r))}</small>` : ""}`); return t ? `  <section class="card">
+    <h2>${esc(cats[c])}</h2>
+    ${t}
+  </section>` : ""; }).join("\n")}
+  <section class="card prose">
+    <h2>표 읽는 법</h2>
+    <ul>
+      <li>단위는 원이며 품목마다 대표 품종의 도매가격입니다.</li>
+      <li>줄마다 가장 싼 지역은 푸른색, 가장 비싼 지역은 붉은색으로 표시했습니다.</li>
+      <li>그날 조사되지 않은 지역은 빈칸(-)입니다.</li>
+    </ul>
+    <p><a href="../">전국 평균 시세 보기</a></p>
+  </section>`
+  }] : [];
+
+  /* ---------- 전체 시세 ---------- */
+  const quick = (base) => `<div class="chips">${regions.length ? `<a href="${base}prices/regions/">지역별 시세</a>` : ""}${snaps.length ? `<a href="${base}briefing/">주간 브리핑</a>` : ""}</div>`;
+  const index = {
+    slug: "prices", kind: "info", short: "오늘의 식자재 시세",
+    title: `식자재 도매 시세 (${D.short} 조사)`,
+    tile: `${D.short} 조사 기준 농수축산물 ${itemList.length}개 품목의 도매·소매 가격과 등락을 정리했습니다.`,
+    desc: `${dateK} 조사 기준 채소, 과일, 축산물, 수산물 등 ${itemList.length}개 품목의 도매가격과 소매가격. 1주 전, 1년 전, 평년 대비 등락률을 함께 봅니다.`,
+    foot,
+    body: () => `<section class="hero">
+    <span class="eyebrow">${dateK} 조사</span>
+    <h1>오늘의 식자재 시세</h1>
+    <p class="lede">전국 도매시장과 소매점 조사가격입니다. 품목을 누르면 품종·등급별 가격과 최근 흐름을 볼 수 있습니다.</p>
+    ${quick("../")}
+  </section>
+  <section class="card">
+    ${finder("")}
+  </section>
+  <section class="card">
+    <h2>1주 전보다 많이 오른 품목 <small class="mut">도매</small></h2>
+    ${moverList(ups, "up", "", 7)}
+  </section>
+  <section class="card">
+    <h2>1주 전보다 많이 내린 품목 <small class="mut">도매</small></h2>
+    ${moverList(downs, "down", "", 7)}
+  </section>
+${byCat.map(([c, list]) => `  <section class="card" id="c${c}">
+    <h2>${esc(cats[c])}</h2>
+    ${catTable(list, "")}
+  </section>`).join("\n")}
+  <section class="card prose">
+    <h2>표 읽는 법</h2>
+    <ul>
+      <li>품목마다 대표 품종의 가격을 실었습니다. 도매가격이 있으면 도매, 없으면 소매가격입니다. 다른 품종과 등급은 품목을 눌러 확인하세요.</li>
+      <li>가격 단위는 원이며, 품목마다 조사 단위(20kg, 10kg, 1포기 등)가 다릅니다. 1주 전, 1년 전, 평년 칸은 그때 가격과 비교한 등락률입니다.</li>
+      <li>평년은 최근 5년 가운데 가장 높은 해와 낮은 해를 뺀 3년 평균입니다.</li>
+      <li>붉은색은 비교 시점보다 오른 것, 푸른색은 내린 것입니다.</li>
+    </ul>
+    <p>시세가 오른 재료가 메뉴 원가에 얼마나 영향을 주는지는 <a href="../menu-cost/">메뉴 원가·마진 계산기</a>에서 확인해 보세요.</p>
+  </section>`,
+    rawScript: finderScript,
+    /* 첫 화면용 조각 */
+    home: {
+      dateK, count: itemList.length,
+      movers: `<div class="grid2">
+      <div><h3 class="mini up">1주 전보다 오른 품목</h3>${moverList(ups, "up", "prices/", 4)}</div>
+      <div><h3 class="mini down">1주 전보다 내린 품목</h3>${moverList(downs, "down", "prices/", 4)}</div>
+    </div>`,
+      quick: quick(""), finder: finder("prices/"), script: finderScript
+    },
+    /* 원가 계산기용: [이름, 가격, 수량, 단위종류] */
+    lite: byCat.map(([c, list]) => [cats[c], list.flatMap((it) => (it.wholesale.length ? it.wholesale : it.retail).map((x) => {
+      const mm = /^([\d.]+)\s*(kg|g|L|ml)?/i.exec(x.unit) || [];
+      const n = Number(mm[1]) || 1, u = (mm[2] || "").toLowerCase();
+      const qty = u === "kg" || u === "l" ? n * 1000 : n;
+      return [`${x.item}${kindOf(x) ? " " + kindOf(x) : ""} ${x.unit}${x.rank && x.rank !== kindOf(x) ? " " + x.rank : ""} (${it.wholesale.length ? "도매" : "소매"})`, x.today, qty, u === "kg" || u === "g" ? "g" : u === "l" || u === "ml" ? "ml" : "개"];
+    }))])
+  };
+
+  return [index, ...regionPage, ...briefingIndex, ...snaps.map(briefingPage), ...itemList.map(detail), ...kindList.map(detail)];
+};

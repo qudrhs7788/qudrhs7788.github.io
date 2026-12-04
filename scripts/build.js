@@ -118,6 +118,7 @@ const pages = [
     <h2>이번 주 가격 변동 <small class="mut">도매</small></h2>
     ${pp.home.movers}
     <a class="btn" href="prices/">전체 시세 보기</a>
+    ${pp.home.quick}
   </section>
   <section class="card">
     ${pp.home.finder}
@@ -128,7 +129,7 @@ const pages = [
   </section>`;
       return `${top}
   <h2 class="section-title">식자재와 메뉴</h2>
-  <ul class="tiles">${tile("suppliers", "비교")}${tile("menu-cost", "계산기")}${tile("break-even", "계산기")}
+  <ul class="tiles">${pages.find((x) => x.slug === "briefing") ? tile("briefing", "브리핑") : ""}${pages.find((x) => x.slug === "prices/regions") ? tile("prices/regions", "시세") : ""}${tile("suppliers", "비교")}${tile("menu-cost", "계산기")}${tile("break-even", "계산기")}
   </ul>
   <h2 class="section-title">직원과 인건비</h2>
   <ul class="tiles">${tile("labor-cost", "계산기")}${tile("weekly-holiday-pay", "계산기")}${tile("minimum-wage-2027", "정보")}${tile("salary", "계산기")}${tile("insurance-rates", "정보")}${tile("severance", "계산기")}${tile("freelancer-tax", "계산기")}
@@ -229,6 +230,15 @@ ${SUP.list.map((x) => `  <section class="card" id="${x.id}">
     <p class="hint">구매 단위와 사용량은 g, ml, 개 중 같은 단위의 숫자로 넣으세요. 예: 10kg 한 박스는 10000, 1인분 150g은 150.</p>
     <div id="ings" class="ings"></div>
     <button type="button" class="btn ghost" id="add">재료 추가</button>
+    ${(() => { const pp = pages.find((x) => x.slug === "prices"); return pp ? `<div class="field" id="pickwrap">
+      <label for="pick">오늘 시세에서 재료 가져오기</label>
+      <div class="inputwrap"><select id="pick" style="flex:1;font:inherit;font-size:16px;font-weight:600;border:0;background:transparent;color:inherit;padding:13px 0">
+        <option value="">품목을 고르세요</option>${pp.lite.map(([cat, rows], ci) => `
+        <optgroup label="${cat}">${rows.map((r, ri) => `<option value="${ci}-${ri}">${r[0].replace(/"/g, "")} ${Math.round(r[1]).toLocaleString("ko-KR")}원</option>`).join("")}</optgroup>`).join("")}
+      </select></div>
+      <p class="hint">${pp.home.dateK} 조사 전국 평균 가격입니다. 고르면 구매 가격과 단위가 채워지고, 1인분 사용량만 넣으면 됩니다. 실제 구매 가격으로 고쳐 쓰세요.</p>
+      <script>window.PRICE_ROWS = ${JSON.stringify(pp.lite.map(([cat, rows]) => rows))};</script>
+    </div>` : ""; })()}
   </section>
   <section class="result" id="box" aria-live="polite">
     <span class="label">원가율</span>
@@ -320,6 +330,14 @@ ${SUP.list.map((x) => `  <section class="card" id="${x.id}">
   });
   box.addEventListener("click", function (e) {
     if (e.target.classList.contains("del")) { var l = read(); l.splice(Number(e.target.closest(".ing").getAttribute("data-i")), 1); draw(l); render(); }
+  });
+  var pick = document.getElementById("pick");
+  if (pick) pick.addEventListener("change", function () {
+    var v = pick.value.split("-"); if (v.length !== 2 || !window.PRICE_ROWS) return;
+    var r = window.PRICE_ROWS[Number(v[0])][Number(v[1])]; if (!r) return;
+    var l = read().filter(function (x) { return x[0] || x[1] || x[2] || x[3]; });
+    l.push([r[0].replace(/ \\((도매|소매)\\)$/, ""), Math.round(r[1]), r[2], 0]); draw(l); render(); pick.value = "";
+    var u = box.querySelectorAll(".us"); u[u.length - 1].focus();
   });
   document.getElementById("add").addEventListener("click", function () { var l = read(); l.push(["", 0, 0, 0]); draw(l); render(); var n = box.querySelectorAll(".nm"); n[n.length - 1].focus(); });
   render();
@@ -795,9 +813,9 @@ UI.init(render);`
 ];
 
 pages.push(...require("./pages-owner.js")({ money, stepper, TAX, won, SITE }));
-pages.push(...require("./pages-market.js")({ won }));
+pages.push(...require("./market.js")({ won }));
 // 시세가 있으면 예전 품목 폴더를 지우고 새로 만든다
-if (pages.some((x) => x.slug === "prices")) fs.rmSync(path.join(ROOT, "prices"), { recursive: true, force: true });
+if (pages.some((x) => x.slug === "prices")) { fs.rmSync(path.join(ROOT, "prices"), { recursive: true, force: true }); fs.rmSync(path.join(ROOT, "briefing"), { recursive: true, force: true }); }
 
 for (const p of pages) {
   const html = layout({ ...p, body: p.body() });

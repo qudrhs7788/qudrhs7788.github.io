@@ -9,6 +9,7 @@ const ID = process.env.KAMIS_CERT_ID || "";
 const DATA = path.join(__dirname, "..", "data");
 const CATS = { 100: "식량작물", 200: "채소류", 300: "특용작물", 400: "과일류", 500: "축산물", 600: "수산물" };
 const CLS = { "02": "wholesale", "01": "retail" };
+const REGIONS = { 1101: "서울", 2100: "부산", 2200: "대구", 2401: "광주", 2501: "대전" };   // 도매가격을 조사하는 지역
 const status = { ranAt: new Date().toISOString(), ok: false, date: null, message: "", calls: [] };
 
 function kstDate(daysBack) {
@@ -23,12 +24,12 @@ function num(v) {
 }
 function text(v) { return typeof v === "string" ? v.trim() : (Array.isArray(v) || v == null ? "" : String(v)); }
 
-async function call(cls, cat, day) {
+async function call(cls, cat, day, region) {
   const q = new URLSearchParams({
     action: "dailyPriceByCategoryList", p_product_cls_code: cls, p_item_category_code: String(cat),
-    p_regday: day, p_convert_kg_yn: "N", p_cert_key: KEY, p_cert_id: ID, p_returntype: "json"
+    p_regday: day, p_convert_kg_yn: "N", ...(region ? { p_country_code: String(region) } : {}), p_cert_key: KEY, p_cert_id: ID, p_returntype: "json"
   });
-  const rec = { date: day, cls: CLS[cls], cat: Number(cat), http: null, errorCode: null, count: 0, note: "" };
+  const rec = { date: day, cls: CLS[cls], cat: Number(cat), region: region ? REGIONS[region] : "전국", http: null, errorCode: null, count: 0, note: "" };
   status.calls.push(rec);
   let body = null;
   for (const scheme of ["https", "http"]) {
@@ -72,6 +73,18 @@ async function main() {
     }
   }
   if (!result.wholesale.length && !result.retail.length) { status.message = "가격 항목이 비어 있습니다."; return; }
+  // 지역별 도매가격 (실패해도 전국 시세는 그대로 저장)
+  result.regions = {};
+  for (const code of Object.keys(REGIONS)) {
+    const list = [];
+    for (const cat of Object.keys(CATS)) {
+      try {
+        const rows = await call("02", cat, day, code);
+        list.push(...rows.filter((x) => x.today).map((x) => ({ item: x.item, kind: x.kind, rank: x.rank, unit: x.unit, today: x.today })));
+      } catch (e) { /* 다음 부류로 */ }
+    }
+    if (list.length) result.regions[REGIONS[code]] = list;
+  }
   fs.writeFileSync(path.join(DATA, "prices.json"), JSON.stringify(result));
   // 날짜별 가격을 쌓아 둔다 (품목|품종|등급별 최근 200일). 나중에 긴 기간 그래프에 쓴다.
   const hf = path.join(DATA, "price-history.json");
@@ -86,8 +99,10 @@ async function main() {
     }
   }
   fs.writeFileSync(hf, JSON.stringify(hist));
+  // 주간 브리핑: 그 주의 첫 수집 때 한 번 요약을 남긴다
+  try { require("./briefing.js").saveIfNew(result); } catch (e) { status.message += " (브리핑 저장 실패)"; }
   status.ok = true; status.date = day;
-  status.message = "도매 " + result.wholesale.length + "건, 소매 " + result.retail.length + "건";
+  status.message = "도매 " + result.wholesale.length + "건, 소매 " + result.retail.length + "건, 지역 " + Object.keys(result.regions).length + "곳";
 }
 
 main().catch((e) => { status.message = "오류: " + String(e && e.message || e).slice(0, 200); })
