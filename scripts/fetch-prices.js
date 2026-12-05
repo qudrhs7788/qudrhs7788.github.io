@@ -52,6 +52,8 @@ async function call(cls, cat, day, region) {
     today: num(it.dpr1), d1: num(it.dpr2), w1: num(it.dpr3), w2: num(it.dpr4), m1: num(it.dpr5), y1: num(it.dpr6), avg: num(it.dpr7)
   })).filter((x) => x.item);
   rec.count = out.length;
+  rec.priced = out.filter((x) => x.today).length;   // 조사일 가격이 실제로 들어 있는 줄 수
+  if (!region && items[0]) rec.sample = [text(items[0].day1), text(items[0].dpr1), text(items[0].day2), text(items[0].dpr2)].join(" | ").slice(0, 120);
   return out;
 }
 
@@ -59,7 +61,7 @@ async function main() {
   fs.mkdirSync(DATA, { recursive: true });
   if (!KEY || !ID) { status.message = "KAMIS_CERT_KEY 또는 KAMIS_CERT_ID 시크릿이 없습니다."; return; }
   let day = null;
-  for (let back = 1; back <= 7; back++) {
+  for (let back = 0; back <= 7; back++) {   // 오늘 자료가 이미 올라와 있으면 오늘 것부터 쓴다
     const d = kstDate(back);
     const probe = await call("02", 200, d);
     if (probe.some((x) => x.today)) { day = d; break; }
