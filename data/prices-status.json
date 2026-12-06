@@ -1,9 +1,29 @@
 {
- "ranAt": "2026-12-05T03:43:43.805Z",
+ "ranAt": "2026-12-06T03:23:12.792Z",
  "ok": true,
  "date": "2026-12-03",
  "message": "도매 195건, 소매 167건, 지역 5곳",
  "calls": [
+  {
+   "date": "2026-12-06",
+   "cls": "wholesale",
+   "cat": 200,
+   "region": "전국",
+   "http": 200,
+   "errorCode": "001",
+   "count": 0,
+   "note": ""
+  },
+  {
+   "date": "2026-12-05",
+   "cls": "wholesale",
+   "cat": 200,
+   "region": "전국",
+   "http": 200,
+   "errorCode": "001",
+   "count": 0,
+   "note": ""
+  },
   {
    "date": "2026-12-04",
    "cls": "wholesale",
@@ -12,7 +32,9 @@
    "http": 200,
    "errorCode": "000",
    "count": 87,
-   "note": ""
+   "note": "",
+   "priced": 0,
+   "sample": "당일 (12/04) | - | 1일전 (12/03) | 7,915"
   },
   {
    "date": "2026-12-03",
@@ -22,7 +44,9 @@
    "http": 200,
    "errorCode": "000",
    "count": 87,
-   "note": ""
+   "note": "",
+   "priced": 87,
+   "sample": "당일 (12/03) | 7,915 | 1일전 (12/02) | 8,050"
   },
   {
    "date": "2026-12-03",
@@ -32,7 +56,9 @@
    "http": 200,
    "errorCode": "000",
    "count": 20,
-   "note": ""
+   "note": "",
+   "priced": 20,
+   "sample": "당일 (12/03) | 59,520 | 1일전 (12/02) | 59,520"
   },
   {
    "date": "2026-12-03",
@@ -42,7 +68,9 @@
    "http": 200,
    "errorCode": "000",
    "count": 87,
-   "note": ""
+   "note": "",
+   "priced": 87,
+   "sample": "당일 (12/03) | 7,915 | 1일전 (12/02) | 8,050"
   },
   {
    "date": "2026-12-03",
@@ -52,7 +80,9 @@
    "http": 200,
    "errorCode": "000",
    "count": 16,
-   "note": ""
+   "note": "",
+   "priced": 16,
+   "sample": "당일 (12/03) | 666,400 | 1일전 (12/02) | 668,400"
   },
   {
    "date": "2026-12-03",
@@ -62,7 +92,9 @@
    "http": 200,
    "errorCode": "000",
    "count": 21,
-   "note": ""
+   "note": "",
+   "priced": 19,
+   "sample": "당일 (12/03) | 56,440 | 1일전 (12/02) | 55,440"
   },
   {
    "date": "2026-12-03",
@@ -72,7 +104,9 @@
    "http": 200,
    "errorCode": "000",
    "count": 29,
-   "note": ""
+   "note": "",
+   "priced": 28,
+   "sample": "당일 (12/03) | 20,081 | 1일전 (12/02) | 20,084"
   },
   {
    "date": "2026-12-03",
@@ -82,7 +116,9 @@
    "http": 200,
    "errorCode": "000",
    "count": 25,
-   "note": ""
+   "note": "",
+   "priced": 25,
+   "sample": "당일 (12/03) | 61,020 | 1일전 (12/02) | 61,020"
   },
   {
    "date": "2026-12-03",
@@ -92,7 +128,9 @@
    "http": 200,
    "errorCode": "000",
    "count": 13,
-   "note": ""
+   "note": "",
+   "priced": 13,
+   "sample": "당일 (12/03) | 63,292 | 1일전 (12/02) | 63,292"
   },
   {
    "date": "2026-12-03",
@@ -102,7 +140,9 @@
    "http": 200,
    "errorCode": "000",
    "count": 49,
-   "note": ""
+   "note": "",
+   "priced": 48,
+   "sample": "당일 (12/03) | 2,708 | 1일전 (12/02) | 2,691"
   },
   {
    "date": "2026-12-03",
@@ -112,7 +152,9 @@
    "http": 200,
    "errorCode": "000",
    "count": 11,
-   "note": ""
+   "note": "",
+   "priced": 11,
+   "sample": "당일 (12/03) | 15,900 | 1일전 (12/02) | 16,095"
   },
   {
    "date": "2026-12-03",
@@ -122,7 +164,9 @@
    "http": 200,
    "errorCode": "000",
    "count": 25,
-   "note": ""
+   "note": "",
+   "priced": 22,
+   "sample": "당일 (12/03) | 17,626 | 1일전 (12/02) | 18,152"
   },
   {
    "date": "2026-12-03",
@@ -132,7 +176,9 @@
    "http": 200,
    "errorCode": "000",
    "count": 29,
-   "note": ""
+   "note": "",
+   "priced": 28,
+   "sample": "당일 (12/03) | 20,081 | 1일전 (12/02) | 20,084"
   },
   {
    "date": "2026-12-03",
@@ -142,7 +188,9 @@
    "http": 200,
    "errorCode": "000",
    "count": 47,
-   "note": ""
+   "note": "",
+   "priced": 45,
+   "sample": "당일 (12/03) | 5,253 | 1일전 (12/02) | 5,166"
   },
   {
    "date": "2026-12-03",
@@ -152,7 +200,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 20,
-   "note": ""
+   "note": "",
+   "priced": 20
   },
   {
    "date": "2026-12-03",
@@ -162,7 +211,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 83,
-   "note": ""
+   "note": "",
+   "priced": 82
   },
   {
    "date": "2026-12-03",
@@ -172,7 +222,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 16,
-   "note": ""
+   "note": "",
+   "priced": 16
   },
   {
    "date": "2026-12-03",
@@ -182,7 +233,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 19,
-   "note": ""
+   "note": "",
+   "priced": 17
   },
   {
    "date": "2026-12-03",
@@ -192,7 +244,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 29,
-   "note": ""
+   "note": "",
+   "priced": 28
   },
   {
    "date": "2026-12-03",
@@ -202,7 +255,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 25,
-   "note": ""
+   "note": "",
+   "priced": 25
   },
   {
    "date": "2026-12-03",
@@ -212,7 +266,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 15,
-   "note": ""
+   "note": "",
+   "priced": 15
   },
   {
    "date": "2026-12-03",
@@ -222,7 +277,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 77,
-   "note": ""
+   "note": "",
+   "priced": 76
   },
   {
    "date": "2026-12-03",
@@ -232,7 +288,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 14,
-   "note": ""
+   "note": "",
+   "priced": 14
   },
   {
    "date": "2026-12-03",
@@ -242,7 +299,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 16,
-   "note": ""
+   "note": "",
+   "priced": 16
   },
   {
    "date": "2026-12-03",
@@ -252,7 +310,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 29,
-   "note": ""
+   "note": "",
+   "priced": 28
   },
   {
    "date": "2026-12-03",
@@ -262,7 +321,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 25,
-   "note": ""
+   "note": "",
+   "priced": 25
   },
   {
    "date": "2026-12-03",
@@ -272,7 +332,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 17,
-   "note": ""
+   "note": "",
+   "priced": 17
   },
   {
    "date": "2026-12-03",
@@ -282,7 +343,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 80,
-   "note": ""
+   "note": "",
+   "priced": 80
   },
   {
    "date": "2026-12-03",
@@ -292,7 +354,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 13,
-   "note": ""
+   "note": "",
+   "priced": 13
   },
   {
    "date": "2026-12-03",
@@ -302,7 +365,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 18,
-   "note": ""
+   "note": "",
+   "priced": 16
   },
   {
    "date": "2026-12-03",
@@ -312,7 +376,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 29,
-   "note": ""
+   "note": "",
+   "priced": 28
   },
   {
    "date": "2026-12-03",
@@ -322,7 +387,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 24,
-   "note": ""
+   "note": "",
+   "priced": 24
   },
   {
    "date": "2026-12-03",
@@ -332,7 +398,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 15,
-   "note": ""
+   "note": "",
+   "priced": 15
   },
   {
    "date": "2026-12-03",
@@ -342,7 +409,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 77,
-   "note": ""
+   "note": "",
+   "priced": 73
   },
   {
    "date": "2026-12-03",
@@ -352,7 +420,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 14,
-   "note": ""
+   "note": "",
+   "priced": 14
   },
   {
    "date": "2026-12-03",
@@ -362,7 +431,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 18,
-   "note": ""
+   "note": "",
+   "priced": 18
   },
   {
    "date": "2026-12-03",
@@ -372,7 +442,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 29,
-   "note": ""
+   "note": "",
+   "priced": 28
   },
   {
    "date": "2026-12-03",
@@ -382,7 +453,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 25,
-   "note": ""
+   "note": "",
+   "priced": 25
   },
   {
    "date": "2026-12-03",
@@ -392,7 +464,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 15,
-   "note": ""
+   "note": "",
+   "priced": 15
   },
   {
    "date": "2026-12-03",
@@ -402,7 +475,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 72,
-   "note": ""
+   "note": "",
+   "priced": 66
   },
   {
    "date": "2026-12-03",
@@ -412,7 +486,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 12,
-   "note": ""
+   "note": "",
+   "priced": 12
   },
   {
    "date": "2026-12-03",
@@ -422,7 +497,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 20,
-   "note": ""
+   "note": "",
+   "priced": 18
   },
   {
    "date": "2026-12-03",
@@ -432,7 +508,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 29,
-   "note": ""
+   "note": "",
+   "priced": 28
   },
   {
    "date": "2026-12-03",
@@ -442,7 +519,8 @@
    "http": 200,
    "errorCode": "000",
    "count": 21,
-   "note": ""
+   "note": "",
+   "priced": 21
   }
  ]
 }
