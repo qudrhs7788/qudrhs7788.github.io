@@ -2,7 +2,10 @@ name: 식자재 시세 수집
 
 on:
   schedule:
-    - cron: "30 22 * * *"   # 매일 한국 시간 오전 7시 30분
+    # 하루 세 번 (한국 시간 06:17, 12:17, 17:17). GitHub 예약 실행은 몇 시간 늦어질 수 있어 여러 번 돌린다.
+    - cron: "17 21 * * *"
+    - cron: "17 3 * * *"
+    - cron: "17 8 * * *"
   workflow_dispatch:
 
 permissions:
