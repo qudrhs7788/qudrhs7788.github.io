@@ -208,7 +208,7 @@ ${[30, 35, 40].map((t) => `      <li><span class="k">원가율 ${t}%에 맞는 �
     body: () => `<section class="hero">
     <span class="eyebrow">${dateK} 시세 기준 · 매일 갱신</span>
     <h1>메뉴별 원가</h1>
-    <p class="lede">오늘 시세로 계산한 1인분 주재료비입니다. 메뉴를 누르면 분량과 판매가를 고쳐 원가율을 볼 수 있습니다.</p>
+    <p class="lede">오늘 시세로 계산한 1인분 주재료비입니다. 메뉴를 누르면 원가율 계산과 기본 조리법을 볼 수 있습니다.</p>
     <div class="chips">${cats.map((c) => `<a href="#${c.id}">${esc(c.name)}</a>`).join("")}<a href="../menu-cost/">내 메뉴 직접 계산하기</a></div>
   </section>
   <section class="card">
@@ -222,7 +222,7 @@ ${cats.map((c) => `  <section class="card" id="${c.id}">
     <div class="tablewrap"><table>
       <thead><tr><th>메뉴</th><th>1인분 주재료비</th><th>1주 전 대비</th></tr></thead>
       <tbody>${c.menus.map((m) => `
-        <tr><td class="pn"><div class="mcell">${icon(m, "../")}<div><a href="${enc(m.n)}/">${esc(m.n)}</a>${m.ings.some((r) => r.manual) ? " <small>예시가 포함</small>" : ""}${R[m.n] ? " <small>· 조리법</small>" : ""}<span>${esc(m.ings.slice(0, 3).map((r) => r.name).join(", "))}${m.ings.length > 3 ? " 등" : ""}</span></div></div></td><td class="em">${won(Math.round(m.cost))}</td><td class="${cls(m.pct)}">${sign(m.pct)}</td></tr>`).join("")}
+        <tr><td class="pn"><div class="mcell">${icon(m, "../")}<div><a href="${enc(m.n)}/">${esc(m.n)}</a>${m.ings.some((r) => r.manual) ? " <small>예시가 포함</small>" : ""}<span>${esc(m.ings.slice(0, 3).map((r) => r.name).join(", "))}${m.ings.length > 3 ? " 등" : ""}</span></div></div></td><td class="em">${won(Math.round(m.cost))}</td><td class="${cls(m.pct)}">${sign(m.pct)}</td></tr>`).join("")}
       </tbody>
     </table></div>
   </section>`).join("\n")}
