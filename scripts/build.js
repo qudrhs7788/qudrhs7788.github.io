@@ -69,7 +69,7 @@ function layout(p) {
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">${p.noindex ? '\n<meta name="robots" content="noindex">' : ""}
 <title>${p.title}${p.slug ? " | " + SITE : ""}</title>
 <meta name="description" content="${p.desc}">
 <meta name="google-site-verification" content="2Y_k-1xH0o_hJFX5LqlXi3c5dYWXifCvO_8VsIPym78">
@@ -984,7 +984,7 @@ for (const p of pages) {
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  pages.map((p) => `  <url><loc>${BASE_URL}${p.slug ? encodeURI(p.slug) + "/" : ""}</loc><lastmod>${today}</lastmod></url>`).join("\n") +
+  pages.filter((p) => !p.noindex).map((p) => `  <url><loc>${BASE_URL}${p.slug ? encodeURI(p.slug) + "/" : ""}</loc><lastmod>${today}</lastmod></url>`).join("\n") +
   `\n</urlset>\n`);
 /* 검색엔진과 AI 검색용 크롤러를 이름으로도 허용해 둔다 */
 const BOTS = ["Googlebot", "Bingbot", "Yeti", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Perplexity-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "Google-Extended", "Applebot"];

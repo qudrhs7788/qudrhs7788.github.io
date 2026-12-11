@@ -490,6 +490,104 @@ ${byCat.map(([c, list]) => `  <section class="card" id="c${c}">
 
   index.home.menus = menu.home;
 
+  /* ---------- 블로그에 옮겨 쓸 주간 글 (운영자용, 검색 제외) ---------- */
+  const SITE_URL = "https://qudrhs7788.github.io/";
+  const blogPages = (() => {
+    const s = snaps.slice().sort((a, b) => (a.key < b.key ? 1 : -1))[0];
+    if (!s) return [];
+    const nm = (x) => `${x.item}${x.kind && x.kind !== x.item ? " " + x.kind : ""}`;
+    const line = (x) => `<li><b>${esc(nm(x))}</b> ${esc(x.unit)}${x.rank && x.rank !== x.kind ? " " + esc(x.rank) : ""}: ${won(x.w1)}원 → ${won(x.today)}원 (${sign(x.p)})</li>`;
+    const up = s.ups.slice(0, 5), dn = s.downs.slice(0, 5), mu = s.menus || { ups: [], downs: [] };
+    const dk = (() => { const [y, m, dd] = s.date.split("-").map(Number); return `${y}년 ${m}월 ${dd}일`; })();
+    const title = `${s.label} 식자재 시세${up[0] ? `: ${up[0].item} ${Math.abs(up[0].p).toFixed(1)}% 오르고` : ":"}${dn[0] ? ` ${dn[0].item} ${Math.abs(dn[0].p).toFixed(1)}% 내려` : ""}`;
+    const tags = ["식자재시세", "식자재가격", "도매가격", "농산물시세", "식당창업", "자영업", "원가관리", ...up.slice(0, 2).map((x) => x.item + "가격"), ...dn.slice(0, 2).map((x) => x.item + "가격")];
+    const link = (href, t) => `<a href="${SITE_URL}${href}">${t}</a>`;
+    const post = `<p>${dk} 조사 기준으로 식당에서 많이 쓰는 식자재 ${s.total.all}개 품목의 도매가격을 1주 전과 비교했습니다. ${s.total.up}개가 오르고 ${s.total.down}개가 내렸으며 ${s.total.flat}개는 변동이 없었습니다.</p>
+${up.length ? `<h3>1주 전보다 많이 오른 식자재</h3>
+<ul>
+${up.map(line).join("\n")}
+</ul>` : ""}
+${dn.length ? `<h3>1주 전보다 많이 내린 식자재</h3>
+<ul>
+${dn.map(line).join("\n")}
+</ul>` : ""}
+<h3>부류별 흐름</h3>
+<ul>
+${s.cats.map((c) => `<li><b>${esc(c.name)}</b>: ${c.all}개 품목 중 ${c.up}개 상승, ${c.down}개 하락</li>`).join("\n")}
+</ul>
+${mu.ups.length || mu.downs.length ? `<h3>원가가 움직인 메뉴</h3>
+<p>이번 주 시세로 계산한 1인분 주재료비입니다. 분량은 예시 기준입니다.</p>
+<ul>
+${[...mu.ups.slice(0, 3), ...mu.downs.slice(0, 3)].map((m) => `<li><b>${esc(m.n)}</b>: ${won(m.prev)}원 → ${won(m.cost)}원 (${sign(m.p)})</li>`).join("\n")}
+</ul>` : ""}
+<h3>더 자세히 보기</h3>
+<ul>
+<li>${link("briefing/" + s.key + "/", s.label + " 주간 시세 브리핑 전체")}</li>
+<li>${link("prices/", "품목별 오늘 시세와 최근 흐름")}</li>
+<li>${link("menus/", "메뉴별 1인분 원가")}</li>
+</ul>
+<p>자료: 한국농수산식품유통공사 KAMIS 농산물유통정보의 전국 평균 도매가격(상품 등급 기준). 실제 구매 가격은 지역과 거래처에 따라 다릅니다.</p>`;
+    return [{
+      slug: "blog-post", kind: "site", noindex: true, short: "블로그용 주간 글",
+      title: "블로그용 주간 글 (운영자용)",
+      desc: "티스토리 등 블로그에 옮겨 쓸 주간 식자재 시세 글입니다.",
+      foot: "이 페이지는 운영자용이며 검색에 노출되지 않습니다.",
+      body: () => `<section class="hero">
+    <span class="eyebrow">운영자용 · ${esc(s.label)}</span>
+    <h1>블로그용 주간 글</h1>
+    <p class="lede">아래 단추로 제목, 본문, 태그를 차례로 복사해 블로그 글쓰기 화면에 붙여 넣으세요. 매주 첫 조사일 시세로 새로 만들어집니다.</p>
+  </section>
+  <section class="card">
+    <h2>1. 제목</h2>
+    <p id="bt" class="copybox">${esc(title)}</p>
+    <button type="button" class="btn" data-copy="bt">제목 복사</button>
+  </section>
+  <section class="card">
+    <h2>2. 본문</h2>
+    <div id="bb" class="copybox prose">${post}</div>
+    <button type="button" class="btn" data-copy="bb" data-rich="1">본문 복사</button>
+    <button type="button" class="btn ghost" data-copy="bb" data-html="1">HTML로 복사</button>
+    <p class="hint">"본문 복사"는 글쓰기 화면(기본 모드)에 그대로 붙여 넣는 용도입니다. 서식이 깨지면 글쓰기 화면을 HTML 모드로 바꾸고 "HTML로 복사"를 쓰세요.</p>
+  </section>
+  <section class="card">
+    <h2>3. 태그</h2>
+    <p id="bg" class="copybox">${esc(tags.join(", "))}</p>
+    <button type="button" class="btn" data-copy="bg">태그 복사</button>
+    <p class="hint" id="copied" aria-live="polite"></p>
+  </section>
+  <section class="card prose">
+    <h2>올릴 때 참고</h2>
+    <ul>
+      <li>카테고리는 "식자재 시세"처럼 따로 만들어 기존 글과 구분하는 것이 좋습니다.</li>
+      <li>글 앞뒤에 직접 한두 문장을 덧붙이면 자동으로 만든 글처럼 보이지 않습니다. 예: 이번 주 눈에 띄는 품목에 대한 생각.</li>
+      <li>본문 끝의 링크 세 개는 지우지 마세요. 블로그에서 사이트로 들어오는 길입니다.</li>
+    </ul>
+  </section>`,
+      rawScript: `(function () {
+  function done(t) { document.getElementById("copied").textContent = t; }
+  function legacy(el) {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    s.removeAllRanges(); return ok;
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target; if (!b.getAttribute || !b.getAttribute("data-copy")) return;
+    var el = document.getElementById(b.getAttribute("data-copy")), label = b.textContent.replace(" 복사", "").replace("로", "");
+    var ok = function () { done(label + " 복사했습니다. 블로그 글쓰기 화면에 붙여 넣으세요."); };
+    var fail = function () { done(legacy(el) ? label + " 복사했습니다." : "복사하지 못했습니다. 글을 길게 눌러 직접 복사해 주세요."); };
+    try {
+      if (b.getAttribute("data-rich") && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+        navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([el.innerHTML], { type: "text/html" }), "text/plain": new Blob([el.innerText], { type: "text/plain" }) })]).then(ok, fail);
+      } else if (b.getAttribute("data-rich")) { fail(); }
+      else if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(b.getAttribute("data-html") ? el.innerHTML.trim() : el.innerText.trim()).then(ok, fail); }
+      else fail();
+    } catch (err) { fail(); }
+  });
+})();`
+    }];
+  })();
+
   /* ---------- 부류별 시세, 1kg 가격표, 기간별 변동 ---------- */
   const catSlug = (c) => "prices/" + dir(cats[c]);
   const nameCell = (it, x) => `<td class="pn"><a href="../${hrefOf(it)}">${esc(it.item)}</a>${kindOf(x) ? ` <small>${esc(kindOf(x))}</small>` : ""}<span>${tail(x)}</span></td>`;
@@ -583,5 +681,5 @@ ${byCat.map(([c, list]) => { const l = list.filter((it) => kgRows.some((v) => v.
   };
   const spanPages = [spanPage("m1", "monthly", "1개월 전", "한 달 시세 변동"), spanPage("y1", "yearly", "1년 전", "1년 시세 변동")].filter(Boolean);
 
-  return [index, ...catPages, kgPage, ...spanPages, ...menu.pages, ...regionPage, ...briefingIndex, ...snaps.map(briefingPage), ...itemList.map(detail), ...kindList.map(detail)];
+  return [index, ...blogPages, ...catPages, kgPage, ...spanPages, ...menu.pages, ...regionPage, ...briefingIndex, ...snaps.map(briefingPage), ...itemList.map(detail), ...kindList.map(detail)];
 };
