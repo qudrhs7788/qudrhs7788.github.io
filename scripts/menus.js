@@ -102,14 +102,19 @@ function unitOf(unit) {
 /* 시세에서 재료 한 줄을 찾는다. 도매가 있으면 도매, 없으면 소매. 지정 등급(없으면 상품)과 1주 전 가격이 있는 줄을 우선한다 */
 function find(prices, [item, kind, , , rank]) {
   const w = prices.wholesale.filter((x) => x.item === item);
-  const pool = (w.length ? w : prices.retail.filter((x) => x.item === item)).filter((x) => x.today > 0 && (!kind || String(x.kind).includes(kind)));
+  const all = [...w, ...prices.retail.filter((x) => x.item === item)].filter((x) => x.today > 0);
+  const src = w.some((x) => x.today > 0) ? w.filter((x) => x.today > 0) : all;
+  let pool = src.filter((x) => !kind || String(x.kind).includes(kind)), fallback = false;
+  /* 지정한 품종의 가격이 그날 없으면(계절·조사 공백) 같은 품목의 다른 품종, 그것도 없으면 소매가격으로 대신한다 */
+  if (!pool.length) { pool = all.filter((x) => !kind || String(x.kind).includes(kind)); if (!pool.length) { pool = src.length ? src : all; fallback = true; } }
   if (!pool.length) return null;
   const score = (x) => (x.rank === (rank || "상품") ? 2 : 0) + (x.w1 > 0 ? 1 : 0);
   const row = pool.slice().sort((a, b) => score(b) - score(a))[0];
   /* 원가 계산기의 "시세 연동" 이름과 같은 형식 */
   const k = kindOf(row);
   const label = `${row.item}${k ? " " + k : ""} ${row.unit}${row.rank && row.rank !== k ? " " + row.rank : ""} (${w.length ? "도매" : "소매"})`;
-  return { row, label, market: w.length ? "도매" : "소매" };
+  const isW = w.includes(row);
+  return { row, label: label.replace(/\((도매|소매)\)$/, isW ? "(도매)" : "(소매)"), market: isW ? "도매" : "소매", fallback, alt: `${row.item}${k ? " " + k : ""}` };
 }
 
 /* 오늘 시세로 메뉴별 1인분 주재료비를 계산한다. 첫 재료(주재료)가 시세에 없으면 그 메뉴는 뺀다 */
@@ -129,7 +134,7 @@ function compute(prices) {
         const { qty, u } = unitOf(f.row.unit), use = spec[2];
         const cost = f.row.today / qty * use;
         const prev = f.row.w1 > 0 ? f.row.w1 / qty * use : cost;
-        ings.push({ name: spec[3], item: spec[0], use, u, qty, price: f.row.today, w1: f.row.w1 > 0 ? f.row.w1 : 0, unit: f.row.unit, rank: f.row.rank, label: f.label, market: f.market, cost, prev });
+        ings.push({ name: f.fallback ? f.alt : spec[3], item: spec[0], use, u, qty, price: f.row.today, w1: f.row.w1 > 0 ? f.row.w1 : 0, unit: f.row.unit, rank: f.row.rank, label: f.label, market: f.market, cost, prev });
       });
       if (missing.includes("main") || !ings.length) return null;
       const cost = ings.reduce((s, r) => s + r.cost, 0), prev = ings.reduce((s, r) => s + r.prev, 0);
