@@ -279,7 +279,10 @@ ${SUP.list.map((x) => `  <section class="card" id="${x.id}">
       <li><span class="k">${f[0]}</span><span class="v">${f[1]}</span></li>`).join("")}${x.rating && x.rating[2] ? `
       <li><span class="k">앱 평점</span><span class="v">${x.rating[0]} ${x.rating[1]}점 (평가 ${x.rating[2]}개)</span></li>` : ""}
     </ul>
-    <a class="btn" href="${x.link[1]}" rel="noopener nofollow">${x.link[0]} 열기</a>
+    <div class="btnrow">
+      <a class="btn" href="${encodeURI(SUP.detail[x.id].slug)}/">장점과 확인할 점 자세히</a>
+      <a class="btn ghost" href="${x.link[1]}" rel="noopener nofollow">${x.link[0]} 열기</a>
+    </div>
     <p class="hint">출처: ${x.src.map((l) => `<a href="${l[1]}" rel="noopener nofollow">${l[0]}</a>`).join(" · ")}</p>
   </section>`).join("\n")}
   <section class="card prose">
@@ -963,6 +966,50 @@ UI.init(render);`
   }
 ];
 
+/* ---------- 구매처별 상세 페이지 ---------- */
+pages.push(...SUP.list.map((x) => {
+  const dt = SUP.detail[x.id], nm = x.name;
+  return {
+    slug: "suppliers/" + dt.slug, kind: "item", short: nm + " 장단점",
+    title: `${nm} 장단점과 이용 전 확인할 점 (배송비·주문 마감)`,
+    desc: `${nm}(${x.type})의 특징, 배송 조건, 장점과 주문 전에 확인할 점을 공개 자료 기준으로 정리했습니다. ${x.oneLine}.`,
+    foot: `${nm}의 공식 소개, 앱 소개, 보도 등 공개 자료를 ${dt.checked}에 확인해 정리했습니다. 직접 이용한 후기가 아니며 이 업체로부터 대가를 받지 않았습니다. 조건은 수시로 바뀌니 주문 전에 ${nm}에서 다시 확인하세요.`,
+    faq: dt.faq,
+    body: () => `<section class="hero">
+    <span class="eyebrow">${x.type} · ${dt.checked} 확인</span>
+    <h1>${nm} 장단점과 이용 전 확인할 점</h1>
+    <p class="lede">${x.oneLine}. 공개 자료에서 확인한 내용만 정리했고, 직접 이용한 후기가 아닙니다.</p>
+  </section>
+  <section class="card">
+    <h2>한눈에 보기</h2>
+    <ul class="rows wide"><li><span class="k">운영</span><span class="v">${x.operator}</span></li>${x.facts.map((f) => `
+      <li><span class="k">${f[0]}</span><span class="v">${f[1]}</span></li>`).join("")}${x.rating && x.rating[2] ? `
+      <li><span class="k">앱 평점</span><span class="v">${x.rating[0]} ${x.rating[1]}점 (평가 ${x.rating[2]}개)</span></li>` : ""}
+      <li class="sum"><span class="k">이런 때 먼저 볼 곳</span><span class="v">${x.fit}</span></li>
+    </ul>
+    <a class="btn" href="${x.link[1]}" rel="noopener nofollow">${x.link[0]} 열기</a>
+  </section>
+  <section class="card prose">
+    <h2>공개 자료로 본 장점</h2>
+    <ul>${dt.good.map((t) => `<li>${t}</li>`).join("")}</ul>
+  </section>
+  <section class="card prose">
+    <h2>주문 전에 확인할 점</h2>
+    <ul>${dt.check.map((t) => `<li>${t}</li>`).join("")}</ul>
+    <p>"확인하지 못했습니다"라고 적은 항목은 공개 자료에 없던 내용입니다. 없다는 뜻이 아니니 앱이나 고객센터에서 확인하세요.</p>
+  </section>
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    ${dt.faq.map(([q, a]) => `<div><h3>${q}</h3><p>${a}</p></div>`).join("\n    ")}
+  </section>
+  <section class="card">
+    <h2>다른 구매처</h2>
+    <div class="chips">${SUP.list.filter((o) => o !== x).map((o) => `<a href="../${encodeURI(SUP.detail[o.id].slug)}/">${o.name}</a>`).join("")}<a href="../">7곳 한눈에 비교</a></div>
+    <p class="hint">구매 단가를 정했다면 <a href="../../menu-cost/">원가 계산기</a>로 메뉴 원가율을, <a href="../../order-list/">발주 목록</a>으로 필요한 양을 계산해 보세요.</p>
+    <p class="hint">출처: ${x.src.map((l) => `<a href="${l[1]}" rel="noopener nofollow">${l[0]}</a>`).join(" · ")}</p>
+  </section>`
+  };
+}));
 pages.push(...require("./pages-owner.js")({ money, stepper, TAX, won, SITE }));
 pages.push(...require("./market.js")({ won }));
 // 시세가 있으면 예전 품목 폴더를 지우고 새로 만든다
