@@ -369,6 +369,199 @@ UI.init(render); ${LISTEN}`
 UI.init(render); ${LISTEN}`
     },
 
+    /* ---------- 배달앱 수수료 ---------- */
+    {
+      slug: "delivery-fee", kind: "calc", short: "배달앱 수수료 계산기",
+      title: "배달앱 수수료 계산기 (배민·쿠팡이츠·요기요)",
+      tile: "주문 한 건에서 중개수수료, 결제수수료, 배달비를 빼고 실제로 얼마가 남는지 계산합니다.",
+      desc: "배달앱 수수료 계산기. 배달의민족, 쿠팡이츠, 요기요, 땡겨요 주문 한 건에서 중개수수료, 결제정산수수료, 가게 부담 배달비, 부가세를 빼고 정산받는 금액과 재료비를 뺀 이익을 계산합니다.",
+      foot: "수수료율과 배달비는 2026년 12월에 공개 자료로 확인한 값이며 앱, 요금제, 매출 구간, 지역에 따라 다릅니다. 정확한 값은 각 앱의 사장님 사이트 정산 내역에서 확인해 고쳐 넣으세요.",
+      faq: [
+        ["배달의민족과 쿠팡이츠 중개수수료는 몇 %인가요?", "2026년 12월 기준으로 두 앱 모두 매출 구간에 따라 2.0%, 6.8%, 7.8%를 적용합니다(부가세 별도). 매출 상위 35%는 7.8%, 35~80% 구간은 6.8%, 하위 20%는 2.0%입니다."],
+        ["배달 주문 한 건에 수수료가 얼마나 나가나요?", "25,000원 주문에 중개수수료 7.8%, 결제정산수수료 3%, 가게 부담 배달비 2,900원을 적용하면 부가세를 포함해 약 6,160원이 빠져 주문 금액의 약 25%가 됩니다. 요율과 배달비에 따라 달라집니다."],
+        ["가게가 부담한 할인 금액에도 수수료가 붙나요?", "배달의민족은 가게가 부담한 음식값 할인에 이어 배달팁 할인 금액도 수수료 계산에서 빼기로 2026년 11월에 발표했습니다. 다른 앱은 기준이 다를 수 있으니 정산 내역으로 확인하세요."]
+      ],
+      body: () => `<section class="hero">
+    <span class="eyebrow">2026년 12월 요율 기준</span>
+    <h1>배달앱 수수료 계산기</h1>
+    <p class="lede">배달 주문 한 건에서 수수료와 배달비를 빼고 실제로 얼마가 남는지 계산합니다.</p>
+  </section>
+  <section class="card" aria-label="주문">
+    <h2>주문 한 건</h2>
+    <div class="grid2">
+    ${money("order", "주문 금액 (음식값)", "25,000", "원", "")}
+    ${money("disc", "가게가 부담한 할인", "0", "원", "쿠폰, 즉시 할인 등")}
+    </div>
+  </section>
+  <section class="card" aria-label="수수료">
+    <h2>앱 수수료와 배달비</h2>
+    <div class="field"><label for="app">앱과 매출 구간</label>
+      <div class="inputwrap"><select id="app" style="flex:1;font:inherit;font-size:17px;font-weight:700;border:0;background:transparent;color:inherit;padding:13px 0">
+        <option value="7.8|2900">배민·쿠팡이츠 상위 35% (7.8%)</option>
+        <option value="6.8|2900" selected>배민·쿠팡이츠 35~80% (6.8%)</option>
+        <option value="2.0|2900">배민·쿠팡이츠 하위 20% (2.0%)</option>
+        <option value="9.7|2900">요기요 기본 (9.7%)</option>
+        <option value="2.0|3000">땡겨요 (2.0%)</option>
+      </select></div>
+      <p class="hint">고르면 아래 중개수수료율이 채워집니다. 배달비와 요율은 가게마다 다르니 정산 내역을 보고 고쳐 넣으세요.</p></div>
+    <div class="grid2">
+    ${numf("rate", "중개수수료율", "6.8", "%", "부가세 별도", "0.1")}
+    ${numf("pg", "결제정산수수료율", "3.0", "%", "예시 값. 정산 내역에서 확인, 부가세 별도", "0.1")}
+    </div>
+    <div class="grid2">
+    ${money("dlv", "가게 부담 배달비", "2,900", "원", "주문 한 건당, 부가세 별도")}
+    ${money("pack", "포장 용기·수저 등", "500", "원", "")}
+    </div>
+    <div class="field"><label for="cost">재료 원가율</label>
+      <div class="inputwrap"><input id="cost" type="number" inputmode="decimal" step="0.5" value="35"><span class="unit">%</span></div>
+      <p class="hint">주문 금액 대비 재료비 비율입니다. 모르면 <a href="../menu-cost/">원가 계산기</a>로 먼저 계산해 보세요.</p></div>
+  </section>
+  <section class="result" id="box" aria-live="polite">
+    <span class="label">이 주문에서 정산받는 금액</span>
+    <span class="big" id="net">0원</span>
+    <span class="sub" id="sub"></span>
+  </section>
+  <section class="card">
+    <h2>빠지는 돈</h2>
+    <ul class="rows" id="rows"></ul>
+  </section>
+  <section class="card">
+    <h2>재료비까지 빼면</h2>
+    <ul class="rows" id="profit"></ul>
+    <p class="hint">인건비, 임대료 같은 고정비는 빼지 않은 금액입니다. 전체 손익은 <a href="../monthly-profit/">월 손익 계산기</a>에서 볼 수 있습니다.</p>
+  </section>
+  <section class="card prose">
+    <h2>2026년 12월 기준 앱별 수수료</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>앱</th><th>중개수수료</th><th>기준</th></tr></thead>
+      <tbody>
+        <tr><td>배달의민족</td><td>2.0 ~ 7.8%</td><td>매출 구간</td></tr>
+        <tr><td>쿠팡이츠</td><td>2.0 ~ 7.8%</td><td>매출 구간</td></tr>
+        <tr><td>요기요</td><td>4.7 ~ 9.7%</td><td>주문 수</td></tr>
+        <tr><td>땡겨요</td><td>2.0%</td><td>단일 요율</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li>배달의민족과 쿠팡이츠는 매출 상위 35%에 7.8%, 35~80% 구간에 6.8%, 하위 20%에 2.0%를 적용하고, 가게 부담 배달비는 구간과 지역에 따라 1,900~3,400원 수준입니다.</li>
+      <li>수수료와 배달비에는 부가세 10%가 따로 붙습니다. 일반과세자는 이 부가세를 매입세액으로 공제받을 수 있습니다.</li>
+      <li>배달의민족은 가게가 부담한 할인 금액을 수수료 계산에서 빼기로 했습니다(음식값 할인에 이어 2026년 11월 배달팁 할인까지 확대 발표). 이 계산기는 할인 금액을 뺀 금액에 수수료를 매깁니다.</li>
+      <li>광고비(클릭 광고, 깃발 등)는 포함하지 않았습니다. 중소기업중앙회의 2026년 실태조사에서는 배달앱 입점업체의 거래비용이 매출의 평균 26.2%로 나타났습니다.</li>
+    </ul>
+    <p>출처: 각 사 공개 요금 안내와 2026년 언론 보도. 요율은 바뀔 수 있으니 실제 정산 내역을 기준으로 하세요.</p>
+  </section>`,
+      script: `function render() {
+  var w = TAX.won, g = function (id) { return Number(document.getElementById(id).value) || 0; };
+  var order = UI.num("order"), disc = Math.min(UI.num("disc"), order), base = order - disc;
+  var fee = base * g("rate") / 100, pg = base * g("pg") / 100, dlv = UI.num("dlv"), pack = UI.num("pack");
+  var vat = (fee + pg + dlv) * 0.1, out = fee + pg + dlv + vat, net = base - out;
+  var mat = order * g("cost") / 100, left = net - mat - pack, hall = order - mat;
+  var box = document.getElementById("box"); box.className = net < 0 ? "result minus" : "result";
+  document.getElementById("net").textContent = (net < 0 ? "−" : "") + w(Math.abs(net));
+  document.getElementById("sub").textContent = order > 0 ? "주문 금액의 " + (net / order * 100).toFixed(1) + "% · 앱에 나가는 돈 " + w(out) + " (" + (out / order * 100).toFixed(1) + "%)" : "";
+  function li(k, s, v, sum) { return '<li' + (sum ? ' class="sum"' : '') + '><span class="k">' + k + (s ? ' <small>' + s + '</small>' : '') + '</span><span class="v">' + v + '</span></li>'; }
+  document.getElementById("rows").innerHTML =
+    li("주문 금액", "", w(order)) + (disc ? li("가게 부담 할인", "", "−" + w(disc)) : "") +
+    li("중개수수료", g("rate") + "%", "−" + w(fee)) + li("결제정산수수료", g("pg") + "%", "−" + w(pg)) +
+    li("가게 부담 배달비", "", "−" + w(dlv)) + li("부가세", "수수료와 배달비의 10%", "−" + w(vat)) +
+    li("정산받는 금액", "", w(net), true);
+  document.getElementById("profit").innerHTML =
+    li("재료비", "주문 금액의 " + g("cost") + "%", "−" + w(mat)) + li("포장 용기 등", "", "−" + w(pack)) +
+    li("배달 한 건에 남는 돈", "", (left < 0 ? "−" : "") + w(Math.abs(left)), true) +
+    li("같은 메뉴를 홀에서 팔면", "재료비만 뺀 금액", w(hall)) +
+    li("홀보다 덜 남는 금액", "", w(hall - left));
+}
+document.getElementById("app").addEventListener("change", function () { var v = this.value.split("|"); document.getElementById("rate").value = v[0]; UI.set("dlv", v[1]); });
+UI.init(render); ${LISTEN}`
+    },
+
+    /* ---------- 월 손익 ---------- */
+    {
+      slug: "monthly-profit", kind: "calc", short: "식당 월 손익 계산기",
+      title: "식당 월 손익 계산기 (순이익 계산)",
+      tile: "홀과 배달 매출, 재료비, 인건비, 임대료를 넣으면 한 달에 실제로 남는 돈과 이익률을 계산합니다.",
+      desc: "식당·카페 월 손익 계산기. 홀 매출과 배달 매출, 재료 원가율, 인건비, 임대료, 배달앱 비용, 카드 수수료를 넣으면 한 달 영업이익과 이익률, 비용 구성을 계산합니다.",
+      foot: "부가가치세와 종합소득세, 사장님 본인 인건비는 포함하지 않았습니다. 필요하면 기타 비용에 넣으세요. 기본값은 예시입니다.",
+      faq: [
+        ["식당 순이익은 어떻게 계산하나요?", "한 달 매출에서 재료비, 인건비, 임대료, 공과금, 배달앱 비용, 카드 수수료, 기타 비용을 뺍니다. 남은 금액이 영업이익이고, 여기서 세금과 대출 원금을 내면 실제 손에 남는 돈이 됩니다."],
+        ["배달앱 비용은 매출의 몇 %로 잡아야 하나요?", "중소기업중앙회의 2026년 실태조사에서는 배달앱 입점업체의 거래비용(중개수수료, 배달비, 광고비 등)이 배달 매출의 평균 26.2%였습니다. 가게의 정산 내역으로 실제 비율을 확인해 넣는 것이 정확합니다."]
+      ],
+      body: () => `<section class="hero">
+    <span class="eyebrow">식당·카페 사장님용</span>
+    <h1>월 손익 계산기</h1>
+    <p class="lede">한 달 매출과 비용을 넣으면 실제로 남는 돈과 이익률을 계산합니다.</p>
+  </section>
+  <section class="card" aria-label="매출">
+    <h2>한 달 매출</h2>
+    <div class="grid2">
+    ${money("hall", "홀·포장 매출", "2,000", "만원", "")}
+    ${money("deli", "배달앱 매출", "1,000", "만원", "")}
+    </div>
+  </section>
+  <section class="card" aria-label="매출에 따라 나가는 돈">
+    <h2>팔 때마다 나가는 돈</h2>
+    <div class="grid2">
+    ${numf("cost", "재료 원가율", "35", "%", "전체 매출 대비", "0.5")}
+    ${numf("app", "배달앱 비용", "26", "%", "배달 매출 대비. 수수료, 배달비, 광고비", "0.5")}
+    </div>
+    ${numf("card", "카드 수수료", "1.0", "%", "홀·포장 매출 대비. 매출 규모에 따라 다릅니다", "0.1")}
+  </section>
+  <section class="card" aria-label="고정비">
+    <h2>매달 고정으로 나가는 돈</h2>
+    <div class="grid2">
+    ${money("labor", "인건비", "600", "만원", "4대보험 사업주 부담 포함")}
+    ${money("rent", "임대료·관리비", "250", "만원", "")}
+    </div>
+    <div class="grid2">
+    ${money("util", "전기·가스·수도", "100", "만원", "")}
+    ${money("etc", "기타 비용", "100", "만원", "통신, 렌탈, 소모품, 이자 등")}
+    </div>
+  </section>
+  <section class="result" id="box" aria-live="polite">
+    <span class="label">한 달에 남는 돈 (영업이익)</span>
+    <span class="big" id="net">0원</span>
+    <span class="sub" id="sub"></span>
+  </section>
+  <section class="card">
+    <h2>비용 구성</h2>
+    <ul class="rows" id="rows"></ul>
+  </section>
+  <section class="card">
+    <h2>매출이 달라지면</h2>
+    <ul class="rows" id="scen"></ul>
+    <p class="hint">홀과 배달 매출이 같은 비율로 늘거나 줄고, 고정비는 그대로라고 가정했습니다.</p>
+  </section>
+  <section class="card prose">
+    <h2>읽는 법</h2>
+    <ul>
+      <li>영업이익은 세금과 사장님 본인 급여를 빼기 전 금액입니다. 본인 급여를 따로 잡으려면 인건비에 더해 넣으세요.</li>
+      <li>재료비와 인건비를 합친 비율이 매출의 60~65%를 넘으면 임대료와 수수료를 내고 남기기가 빠듯하다고 보는 경우가 많습니다. 업종과 상권에 따라 다르니 참고 기준으로만 보세요.</li>
+      <li>부가가치세는 매출에 포함되어 들어왔다가 나중에 내는 돈입니다. <a href="../vat/">부가세 계산기</a>로 따로 계산해 떼어 두세요.</li>
+    </ul>
+    <p>배달 한 건의 수수료는 <a href="../delivery-fee/">배달앱 수수료 계산기</a>, 본전 매출은 <a href="../break-even/">손익분기점 계산기</a>, 인건비는 <a href="../labor-cost/">알바 인건비 계산기</a>에서 계산할 수 있습니다.</p>
+  </section>`,
+      script: `function render() {
+  var M = 10000, w = TAX.won, g = function (id) { return (Number(document.getElementById(id).value) || 0) / 100; };
+  var hall = UI.num("hall") * M, deli = UI.num("deli") * M, sales = hall + deli;
+  var fixed = [["인건비", UI.num("labor") * M], ["임대료·관리비", UI.num("rent") * M], ["전기·가스·수도", UI.num("util") * M], ["기타 비용", UI.num("etc") * M]];
+  var fx = fixed.reduce(function (s, r) { return s + r[1]; }, 0);
+  function calc(k) { var h = hall * k, d = deli * k, s = h + d; return s - s * g("cost") - d * g("app") - h * g("card") - fx; }
+  var vars = [["재료비", sales * g("cost")], ["배달앱 비용", deli * g("app")], ["카드 수수료", hall * g("card")]];
+  var net = calc(1), box = document.getElementById("box"); box.className = net < 0 ? "result minus" : "result";
+  document.getElementById("net").textContent = (net < 0 ? "−" : "") + w(Math.abs(net));
+  document.getElementById("sub").textContent = sales > 0 ? "매출 " + w(sales) + " · 이익률 " + (net / sales * 100).toFixed(1) + "%" : "매출을 입력하세요";
+  function li(k, v, sum) { return '<li' + (sum ? ' class="sum"' : '') + '><span class="k">' + k + (sales > 0 && !sum ? ' <small>매출의 ' + (v / sales * 100).toFixed(1) + '%</small>' : '') + '</span><span class="v">' + w(v) + '</span></li>'; }
+  var prime = sales > 0 ? (vars[0][1] + fixed[0][1]) / sales * 100 : 0;
+  document.getElementById("rows").innerHTML = vars.concat(fixed).map(function (r) { return li(r[0], r[1]); }).join("") +
+    li("비용 합계", sales - net, true) +
+    '<li><span class="k">재료비 + 인건비 비율</span><span class="v">' + prime.toFixed(1) + '%</span></li>';
+  document.getElementById("scen").innerHTML = [0.8, 0.9, 1.1, 1.2].map(function (k) {
+    var p = calc(k);
+    return '<li><span class="k">매출 ' + (k < 1 ? "−" : "+") + Math.round(Math.abs(k - 1) * 100) + '% <small>' + w(sales * k) + '</small></span><span class="v">' + (p < 0 ? "−" : "+") + w(Math.abs(p)) + '</span></li>';
+  }).join("");
+}
+UI.init(render); ${LISTEN}`
+    },
+
     /* ---------- 퇴직금 ---------- */
     {
       slug: "severance", kind: "calc", short: "퇴직금 계산기",

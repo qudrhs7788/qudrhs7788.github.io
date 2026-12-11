@@ -221,7 +221,10 @@ const pages = [
   </section>`;
       return `${top}
   <h2 class="section-title" id="calc">식자재와 메뉴</h2>
-  <ul class="tiles">${pages.find((x) => x.slug === "menus") ? tile("menus", "메뉴") : ""}${pages.find((x) => x.slug === "briefing") ? tile("briefing", "브리핑") : ""}${pages.find((x) => x.slug === "prices/regions") ? tile("prices/regions", "시세") : ""}${tile("suppliers", "비교")}${tile("menu-cost", "계산기")}${tile("break-even", "계산기")}
+  <ul class="tiles">${pages.find((x) => x.slug === "menus") ? tile("menus", "메뉴") : ""}${pages.find((x) => x.slug === "briefing") ? tile("briefing", "브리핑") : ""}${pages.find((x) => x.slug === "prices/regions") ? tile("prices/regions", "시세") : ""}${tile("suppliers", "비교")}${tile("menu-cost", "계산기")}
+  </ul>
+  <h2 class="section-title">매출과 이익</h2>
+  <ul class="tiles">${tile("monthly-profit", "계산기")}${tile("delivery-fee", "계산기")}${tile("break-even", "계산기")}
   </ul>
   <h2 class="section-title">직원과 인건비</h2>
   <ul class="tiles">${tile("labor-cost", "계산기")}${tile("weekly-holiday-pay", "계산기")}${tile("minimum-wage-2027", "정보")}${tile("salary", "계산기")}${tile("insurance-rates", "정보")}${tile("severance", "계산기")}${tile("freelancer-tax", "계산기")}
@@ -965,7 +968,14 @@ pages.push(...require("./market.js")({ won }));
 if (pages.some((x) => x.slug === "prices")) { fs.rmSync(path.join(ROOT, "prices"), { recursive: true, force: true }); fs.rmSync(path.join(ROOT, "briefing"), { recursive: true, force: true }); fs.rmSync(path.join(ROOT, "menus"), { recursive: true, force: true }); }
 
 for (const p of pages) {
-  const html = layout({ ...p, body: p.body() });
+  /* 질문과 답이 있는데 본문에 아직 없으면 끝에 붙인다 (구조화 데이터와 화면 내용을 맞춘다) */
+  let body = p.body();
+  if (p.faq && p.faq.length && !body.includes('class="card faq"')) body += `
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    ${p.faq.map(([q, a]) => `<div><h3>${q}</h3><p>${a}</p></div>`).join("\n    ")}
+  </section>`;
+  const html = layout({ ...p, body });
   const dir = path.join(ROOT, p.slug);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), html);
