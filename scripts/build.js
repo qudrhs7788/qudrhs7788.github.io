@@ -6,7 +6,7 @@ const TAX = require("../assets/tax.js");
 const SUP = require("./suppliers.js");
 
 const ROOT = path.join(__dirname, "..");
-const SITE = "장사 도우미";
+const SITE = "오늘원가";
 const BASE_URL = "https://qudrhs7788.github.io/";
 const UPDATED = "2026년 12월";
 const won = (n) => Math.round(n).toLocaleString("ko-KR");

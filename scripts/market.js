@@ -647,7 +647,7 @@ ${mu.ups.length || mu.downs.length ? `<h3>원가가 움직인 메뉴</h3>
 <ul>
 ${[...mu.ups.slice(0, 3), ...mu.downs.slice(0, 3)].map((m) => `<li><b>${esc(m.n)}</b>: ${won(m.prev)}원 → ${won(m.cost)}원 (${sign(m.p)})</li>`).join("\n")}
 </ul>` : ""}
-<h3>더 자세히 보기</h3>
+<h3>오늘원가에서 더 자세히 보기</h3>
 <ul>
 <li>${link("briefing/" + s.key + "/", s.label + " 주간 시세 브리핑 전체")}</li>
 <li>${link("prices/", "품목별 오늘 시세와 최근 흐름")}</li>
