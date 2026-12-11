@@ -662,8 +662,8 @@ UI.init(render); ${LISTEN}`
     },
     {
       slug: "privacy", kind: "site", short: "개인정보처리방침", title: "개인정보처리방침",
-      desc: SITE + "의 개인정보처리방침입니다. 회원가입이 없고, 입력한 숫자는 서버로 전송되지 않습니다. 방문 통계에는 Google 애널리틱스를 사용합니다.",
-      foot: "시행일: 2026년 12월 11일 (방문 통계 도구 도입에 따라 개정)",
+      desc: SITE + "의 개인정보처리방침입니다. 회원가입이 없고, 입력한 숫자는 서버로 전송되지 않습니다. 방문 통계에는 Google 애널리틱스를, 광고에는 Google 애드센스를 사용합니다.",
+      foot: "시행일: 2026년 12월 11일 (방문 통계와 광고 도구 도입에 따라 개정)",
       body: () => `<section class="hero">
     <h1>개인정보처리방침</h1>
     <p class="lede">${SITE}는 회원가입을 받지 않으며, 방문자의 이름·연락처 같은 개인정보를 수집하지 않습니다.</p>
@@ -686,7 +686,12 @@ UI.init(render); ${LISTEN}`
       <li>Google의 정보 처리 방식은 <a href="https://policies.google.com/technologies/partner-sites?hl=ko" rel="noopener" target="_blank">Google 개인정보처리방침 안내</a>에서 확인할 수 있습니다.</li>
     </ul>
     <h2>4-1. 광고</h2>
-    <p>현재 이 사이트는 광고를 싣지 않습니다. 앞으로 광고(예: Google 애드센스)를 도입하면, 사용하는 서비스와 쿠키, 거부 방법을 이 페이지에 먼저 안내하겠습니다.</p>
+    <p>이 사이트는 Google 애드센스(Google LLC 제공) 광고를 싣기 위한 코드를 사용합니다. 광고가 표시되는 경우 Google과 제휴 광고 사업자는 쿠키를 사용해 방문자가 이 사이트나 다른 사이트를 방문한 기록을 바탕으로 광고를 보여줄 수 있습니다.</p>
+    <ul>
+      <li>맞춤 광고 끄기: <a href="https://adssettings.google.com/?hl=ko" rel="noopener" target="_blank">Google 광고 설정</a>에서 맞춤 광고를 끌 수 있습니다. 브라우저 설정에서 쿠키를 차단해도 됩니다.</li>
+      <li>Google이 광고에서 정보를 사용하는 방식은 <a href="https://policies.google.com/technologies/ads?hl=ko" rel="noopener" target="_blank">Google 광고 정책 안내</a>에서 확인할 수 있습니다.</li>
+      <li>광고는 사이트 내용과 구분되도록 표시하며, 계산 결과나 시세 내용은 광고주의 영향을 받지 않습니다.</li>
+    </ul>
     <h2>5. 문의</h2>
     <p>개인정보와 관련한 문의는 <a href="../contact/">문의 페이지</a>에 안내된 방법으로 보내 주세요.</p>
     <h2>6. 변경</h2>
