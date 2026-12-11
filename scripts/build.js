@@ -75,6 +75,8 @@ function layout(p) {
 <meta name="google-site-verification" content="2Y_k-1xH0o_hJFX5LqlXi3c5dYWXifCvO_8VsIPym78">
 <meta name="naver-site-verification" content="d7eef8fa942895db8be284f56f6bc8d4748539f9">
 <meta name="msvalidate.01" content="09BE47281511CA4E8264E2A9A2AA27EB">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XH398QXXSH"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag("js", new Date()); gtag("config", "G-XH398QXXSH");</script>
 <link rel="canonical" href="${url}">
 ${ldHtml}
 <meta property="og:type" content="website">
