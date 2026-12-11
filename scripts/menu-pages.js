@@ -248,8 +248,164 @@ ${cats.map((c) => `  <section class="card" id="${c.id}">
     <div class="chips"><a href="menus/">메뉴 ${all.length}개 전체 보기</a></div>
   </section>`;
 
+  /* ---------- 발주 목록 ---------- */
+  const ING = {}, keyOf = (r) => r.manual ? "m|" + r.name + "|" + r.unit : r.label;
+  all.forEach((m) => m.ings.forEach((r) => { ING[keyOf(r)] = [r.name, r.u, r.price, r.qty, r.unit, r.manual ? r.name + "|" + r.unit : ""]; }));
+  const orderData = { date: dateK, ing: ING, cats: cats.map((c) => [c.name, c.menus.map((m) => [m.n, m.ings.map((r) => [keyOf(r), r.use]), (R[m.n] ? R[m.n].s : []).filter((x) => x[1] > 0)])]) };
+  const orderScript = `(function () {
+  var D = window.ORDER, ING = D.ing, K = "order-v1", MENUS = {};
+  D.cats.forEach(function (c) { c[1].forEach(function (m) { MENUS[m[0]] = m; }); });
+  function $(id) { return document.getElementById(id); }
+  function get(k, d) { try { return JSON.parse(localStorage.getItem(k) || "null") || d; } catch (e) { return d; } }
+  function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function n(s) { return Number(String(s).replace(/[^0-9.]/g, "")) || 0; }
+  function won(v) { return Math.round(v).toLocaleString("ko-KR") + "원"; }
+  function q(v) { return (Math.round(v * 100) / 100).toLocaleString("ko-KR"); }
+  function amt(v, u) { return u === "g" && v >= 1000 ? q(v / 1000) + "kg" : u === "ml" && v >= 1000 ? q(v / 1000) + "L" : u === "g" || u === "ml" ? q(Math.ceil(v)) + u : q(Math.ceil(v - 1e-9)) + u; }
+  /* 직접 입력 재료는 이 기기에 저장한 가격을 쓴다 */
+  var mp = get("menu-manual-v1", {});
+  Object.keys(ING).forEach(function (k) { var r = ING[k]; if (r[5] && mp[r[5]] > 0) r[2] = mp[r[5]]; });
+  /* 원가 계산기에 저장한 내 메뉴 */
+  var mine = get("menus-v1", []), F = { kg: 1000, L: 1000 };
+  mine.forEach(function (m, i) {
+    var l = [];
+    (m.l || []).forEach(function (r) {
+      if (!(r[2] > 0) || !(r[3] > 0)) return;
+      var pu = r[5] || "g", uu = r[6] || "g", base = pu === "kg" || pu === "g" ? "g" : pu === "L" || pu === "ml" ? "ml" : "개";
+      var key = r[4] && ING[r[4]] ? r[4] : "my|" + r[0] + "|" + base;
+      if (!ING[key]) ING[key] = [r[0], base, r[1], r[2] * (F[pu] || 1), "", ""];
+      l.push([key, r[3] * (F[uu] || 1)]);
+    });
+    if (l.length) MENUS["my:" + i] = [(m.n || "이름 없는 메뉴") + " (내 메뉴)", l, []];
+  });
+  var st = get(K, null) || { rows: [["제육볶음", 50], ["된장찌개", 50]], extra: 10, sea: false };
+  st.rows = (st.rows || []).filter(function (r) { return MENUS[r[0]]; });
+  $("extra").value = st.extra; $("sea").checked = !!st.sea;
+  var add = $("add");
+  add.innerHTML = '<option value="">메뉴 추가하기</option>' +
+    (Object.keys(MENUS).some(function (k) { return k.indexOf("my:") === 0; }) ? '<optgroup label="내 메뉴">' + Object.keys(MENUS).filter(function (k) { return k.indexOf("my:") === 0; }).map(function (k) { return '<option value="' + k + '">' + esc(MENUS[k][0]) + '</option>'; }).join("") + '</optgroup>' : '') +
+    D.cats.map(function (c) { return '<optgroup label="' + esc(c[0]) + '">' + c[1].map(function (m) { return '<option value="' + esc(m[0]) + '">' + esc(m[0]) + '</option>'; }).join("") + '</optgroup>'; }).join("");
+  var text = "";
+  function drawRows() {
+    $("chosen").innerHTML = st.rows.length ? st.rows.map(function (r, i) {
+      return '<li><span class="k"><b>' + esc(MENUS[r[0]][0]) + '</b></span><span class="v"><label class="inputwrap sm"><input class="sv" data-i="' + i + '" type="text" inputmode="numeric" value="' + r[1] + '" aria-label="' + esc(MENUS[r[0]][0]) + ' 인분"><span class="unit">인분</span></label><button type="button" class="del" data-rm="' + i + '">빼기</button></span></li>';
+    }).join("") : '<li><span class="k">아래에서 메뉴를 골라 담으세요.</span></li>';
+  }
+  function render() {
+    st.extra = n($("extra").value); st.sea = $("sea").checked; set(K, st);
+    var k = 1 + st.extra / 100, tot = {}, sea = {}, sum = 0, serv = 0;
+    st.rows.forEach(function (r) {
+      var m = MENUS[r[0]]; serv += r[1];
+      m[1].forEach(function (x) { var t = tot[x[0]] || (tot[x[0]] = { a: 0, m: [] }); t.a += x[1] * r[1] * k; if (t.m.indexOf(m[0]) < 0) t.m.push(m[0]); });
+      m[2].forEach(function (x) { var key = x[0] + "|" + x[2]; sea[key] = (sea[key] || 0) + x[1] * r[1]; });
+    });
+    var list = Object.keys(tot).map(function (key) { var g = ING[key], t = tot[key]; return { g: g, a: t.a, m: t.m, c: g[3] > 0 ? g[2] / g[3] * t.a : 0 }; }).sort(function (a, b) { return b.c - a.c; });
+    list.forEach(function (x) { sum += x.c; });
+    $("total").textContent = st.rows.length ? "약 " + won(sum) : "0원";
+    $("sub").textContent = st.rows.length ? st.rows.length + "개 메뉴 · 모두 " + q(serv) + "인분 · " + D.date + " 시세 기준" + (st.extra ? " · 여유분 " + st.extra + "% 포함" : "") : "메뉴를 담으면 재료별 합계가 나옵니다";
+    $("list").innerHTML = list.map(function (x) {
+      var g = x.g, box = g[4] && (g[1] === "g" || g[1] === "ml" ? g[3] >= 1000 : g[3] > 1) && x.a >= g[3] * 0.5 ? g[4] + " 단위로 " + Math.ceil(x.a / g[3] - 1e-9) + "개 · " : "";
+      return '<li><span class="k">' + esc(g[0]) + ' <small>' + esc(box + x.m.join(", ")) + '</small></span><span class="v">' + amt(x.a, g[1]) + ' <small>' + won(x.c) + '</small></span></li>';
+    }).join("") + (list.length ? '<li class="sum"><span class="k">예상 재료비</span><span class="v">' + won(sum) + '</span></li>' : '');
+    var sl = Object.keys(sea).map(function (key) { var p = key.split("|"); return [p[0], sea[key], p[1]]; }).sort(function (a, b) { return b[1] - a[1]; });
+    $("seabox").hidden = !st.sea || !sl.length;
+    $("sealist").innerHTML = sl.map(function (x) { return '<li><span class="k">' + esc(x[0]) + '</span><span class="v">' + amt(x[1], x[2]) + '</span></li>'; }).join("");
+    var d = new Date();
+    text = "[발주 목록] " + (d.getMonth() + 1) + "월 " + d.getDate() + "일\\n" +
+      st.rows.map(function (r) { return MENUS[r[0]][0] + " " + r[1] + "인분"; }).join(", ") + "\\n\\n" +
+      list.map(function (x) { return "- " + x.g[0] + " " + amt(x.a, x.g[1]); }).join("\\n") +
+      (st.sea && sl.length ? "\\n\\n[양념]\\n" + sl.map(function (x) { return "- " + x[0] + " " + amt(x[1], x[2]); }).join("\\n") : "") +
+      "\\n\\n예상 재료비 약 " + won(sum) + " (" + D.date + " 시세 기준" + (st.extra ? ", 여유분 " + st.extra + "% 포함" : "") + ")";
+  }
+  add.addEventListener("change", function () {
+    if (!add.value) return;
+    var hit = st.rows.filter(function (r) { return r[0] === add.value; })[0];
+    if (!hit) st.rows.push([add.value, 30]);
+    add.value = ""; drawRows(); render();
+  });
+  document.addEventListener("input", function (e) {
+    var t = e.target;
+    if (t.classList && t.classList.contains("sv")) { st.rows[Number(t.getAttribute("data-i"))][1] = Math.round(n(t.value)); }
+    render();
+  });
+  document.addEventListener("change", render);
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t.getAttribute) return;
+    var rm = t.getAttribute("data-rm");
+    if (rm != null) { st.rows.splice(Number(rm), 1); drawRows(); render(); return; }
+    function say(m) { $("said").textContent = m; }
+    if (t.id === "copy") {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { say("목록을 복사했습니다. 카카오톡이나 문자에 붙여 넣으세요."); }, function () { say("복사하지 못했습니다."); });
+      else say("이 브라우저에서는 복사할 수 없습니다. 인쇄를 이용해 주세요.");
+    }
+    if (t.id === "share") { navigator.share({ title: "발주 목록", text: text }).catch(function () {}); }
+    if (t.id === "print") window.print();
+    if (t.id === "clear") { st.rows = []; drawRows(); render(); }
+  });
+  if (!navigator.share) $("share").hidden = true;
+  drawRows(); render();
+})();`;
+  const orderPage = {
+    slug: "order-list", kind: "calc", short: "발주 목록 만들기", modified: d.date,
+    title: "식자재 발주 목록 만들기 (메뉴별 인분 → 재료 합계)",
+    tile: "내일 팔 메뉴와 인분을 넣으면 재료별 필요량과 예상 금액을 합쳐 발주 목록으로 만들어 줍니다.",
+    desc: `메뉴와 인분 수를 넣으면 재료별 필요량을 합산하고 ${dateK} 시세로 예상 재료비를 계산하는 식자재 발주 목록 도구. 카카오톡으로 복사하거나 인쇄할 수 있습니다.`,
+    foot,
+    faq: [
+      ["발주량은 어떻게 계산되나요?", "메뉴마다 1인분 분량에 인분 수를 곱하고, 여러 메뉴에 겹치는 재료는 합칩니다. 여유분을 넣으면 그 비율만큼 더합니다. 분량은 예시 기준이며 메뉴 페이지나 원가 계산기에 저장한 내 메뉴는 저장한 분량을 씁니다."],
+      ["예상 금액은 실제 구매 금액과 같은가요?", "아닙니다. 전국 평균 조사가격으로 계산한 참고 금액입니다. 실제 금액은 거래처, 등급, 구매 단위에 따라 다릅니다."]
+    ],
+    body: () => `<section class="hero noprint">
+    <span class="eyebrow">${dateK} 시세 기준</span>
+    <h1>발주 목록 만들기</h1>
+    <p class="lede">팔 메뉴와 인분을 넣으면 재료별 필요량을 합쳐 줍니다. 목록은 이 기기에 저장되어 다음에 열어도 남아 있습니다.</p>
+  </section>
+  <section class="card noprint">
+    <h2>메뉴와 인분</h2>
+    <ul class="rows mrows" id="chosen"></ul>
+    <div class="field"><label for="add">메뉴 담기</label>
+      <div class="inputwrap"><select id="add" style="flex:1;font:inherit;font-size:17px;font-weight:700;border:0;background:transparent;color:inherit;padding:13px 0"></select></div>
+      <p class="hint">원가 계산기에 저장한 메뉴가 있으면 "내 메뉴"로 함께 나옵니다.</p></div>
+    <div class="field"><label for="extra">여유분</label>
+      <div class="inputwrap"><input id="extra" type="text" inputmode="numeric" value="10" autocomplete="off"><span class="unit">%</span></div>
+      <p class="hint">다듬으며 버리는 양과 예비분입니다. 필요 없으면 0으로 두세요.</p></div>
+    <label class="check"><input type="checkbox" id="sea"> 양념 분량도 함께 보기</label>
+    <button type="button" class="del" id="clear">모두 비우기</button>
+  </section>
+  <section class="result" aria-live="polite">
+    <span class="label">예상 재료비</span>
+    <span class="big" id="total">0원</span>
+    <span class="sub" id="sub"></span>
+  </section>
+  <section class="card">
+    <h2>재료별 발주량</h2>
+    <ul class="rows" id="list"></ul>
+    <div id="seabox" hidden>
+      <h3 class="mini">양념</h3>
+      <ul class="rows" id="sealist"></ul>
+    </div>
+    <div class="btnrow noprint">
+      <button type="button" class="btn" id="copy">목록 복사</button>
+      <button type="button" class="btn ghost" id="share">공유</button>
+      <button type="button" class="btn ghost" id="print">인쇄</button>
+    </div>
+    <p class="hint noprint" id="said" aria-live="polite">"목록 복사"를 누르면 카카오톡이나 문자에 붙여 넣을 수 있는 글로 복사됩니다.</p>
+  </section>
+  <section class="card prose noprint">
+    <h2>기준</h2>
+    <ul>
+      <li>분량은 손질 전 구매 중량 기준의 예시입니다. 가게 분량이 다르면 <a href="../menu-cost/">원가 계산기</a>에서 내 메뉴로 저장한 뒤 여기서 "내 메뉴"를 고르세요.</li>
+      <li>"15kg 단위로 2개"는 시세 조사 단위(상자, 망)로 나눴을 때의 개수입니다. 실제 거래 단위와 다를 수 있습니다.</li>
+      <li>금액은 전국 평균 조사가격으로 계산한 참고 값입니다. 양념은 금액에 포함하지 않습니다.</li>
+    </ul>
+  </section>
+  <script>window.ORDER = ${JSON.stringify(orderData)};</script>`,
+    rawScript: orderScript
+  };
+
   /* 품목별로 그 재료를 쓰는 메뉴 */
   const byItem = {};
   all.forEach((m) => m.ings.forEach((r) => { if (r.item) (byItem[r.item] = byItem[r.item] || []).push({ n: m.n, href: "menus/" + enc(m.n) + "/" }); }));
-  return { pages: [index, ...all.map(page)], home, byItem };
+  return { pages: [index, orderPage, ...all.map(page)], home, byItem };
 };

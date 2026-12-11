@@ -97,7 +97,7 @@ ${ldHtml}
 <body>
 <header class="top"><div class="top-in">
   <a class="brand" href="${up || "./"}"><i></i>${SITE}</a>
-  <nav><a href="${up}prices/">시세</a><a href="${up}menus/">메뉴</a><a href="${up}suppliers/">구매처</a><a href="${up}labor-cost/">인건비</a></nav>
+  <nav><a href="${up}prices/">시세</a><a href="${up}menus/">메뉴</a><a href="${up}order-list/">발주</a><a href="${up}my/">내 가게</a><a href="${up}suppliers/">구매처</a></nav>
   <button type="button" class="fz" id="fz" aria-pressed="false">글자 크게</button>
 </div></header>
 <main class="wrap">
@@ -113,11 +113,11 @@ ${related}
   ["", "홈", '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>'],
   ["prices/", "시세", '<path d="M4 20V10h3v10zM10.500 20V4h3v16zM17 20v-7h3v7z"/>'],
   ["menus/", "메뉴", '<path d="M3 11h18a9 8 0 0 1-18 0zM9 20h6v1.500H9zM8 8c-1-1 1-2 0-3.500M12 8c-1-1 1-2 0-3.500M16 8c-1-1 1-2 0-3.500" stroke="currentColor" stroke-width="1.200" stroke-linecap="round"/>'],
-  ["#calc", "계산기", '<path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1.500 2.500v4h9v-4zM8 12.500v2h2v-2zm3 0v2h2v-2zm3 0v2h2v-2zM8 16v2h2v-2zm3 0v2h2v-2zm3 0v2h2v-2z" fill-rule="evenodd"/>'],
-  ["suppliers/", "구매처", '<path d="M3 6h11v9H3zM14 9h4l3 3v3h-7zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>']
+  ["order-list/", "발주", '<path d="M6 2h12a1 1 0 0 1 1 1v18l-3-2-2 2-2-2-2 2-2-2-3 2V3a1 1 0 0 1 1-1zm2 5v2h8V7zm0 4v2h8v-2zm0 4v2h5v-2z" fill-rule="evenodd"/>'],
+  ["my/", "내 가게", '<path d="M3 9l1.500-5h15L21 9a3 3 0 0 1-2 2.800V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8.200A3 3 0 0 1 3 9zm4 4v6h4v-4h2v4h4v-6z" fill-rule="evenodd"/>']
 ].map(([h, t, d]) => {
-  const here = h === "" ? !p.slug : h === "#calc" ? ["calc"].includes(p.kind) : p.slug === h.slice(0, -1) || p.slug.startsWith(h);
-  return `<a href="${h === "#calc" ? (up || "./") + "#calc" : (up + h) || "./"}"${here ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${d}</svg>${t}</a>`;
+  const here = h === "" ? !p.slug : h === "my/" ? p.slug === "my" || p.slug === "menu-cost" : p.slug === h.slice(0, -1) || p.slug.startsWith(h);
+  return `<a href="${(up + h) || "./"}"${here ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${d}</svg>${t}</a>`;
 }).join("")}</nav>
 <script>(function () {
   var b = document.getElementById("fz"), h = document.documentElement;
@@ -201,8 +201,8 @@ const pages = [
   <nav class="bigbtns" aria-label="바로 가기">
     <a href="prices/"><b>오늘 시세</b><span>품목별 가격과 등락</span></a>
     <a href="menus/"><b>메뉴별 원가</b><span>오늘 시세로 계산</span></a>
-    <a href="menu-cost/"><b>원가 계산기</b><span>내 메뉴 원가율</span></a>
-    <a href="labor-cost/"><b>인건비 계산기</b><span>직원 한 명 비용</span></a>
+    <a href="order-list/"><b>발주 목록</b><span>메뉴별 인분 → 재료 합계</span></a>
+    <a href="my/"><b>내 가게</b><span>내 메뉴 원가율 점검</span></a>
   </nav>
   ${INSTALL_HTML}
   ${pp.home.mine}
@@ -220,22 +220,22 @@ const pages = [
     <h1>식자재부터 인건비까지,<br>가게 숫자를 한곳에서</h1>
     <p class="lede">어디서 살지 비교하고, 메뉴 원가와 직원 급여를 바로 계산하세요. 가입 없이 무료입니다.</p>
   </section>`;
+      const has = (slug) => pages.find((x) => x.slug === slug);
       return `${top}
   <h2 class="section-title" id="calc">식자재와 메뉴</h2>
-  <ul class="tiles">${pages.find((x) => x.slug === "menus") ? tile("menus", "메뉴") : ""}${pages.find((x) => x.slug === "briefing") ? tile("briefing", "브리핑") : ""}${pages.find((x) => x.slug === "prices/regions") ? tile("prices/regions", "시세") : ""}${tile("suppliers", "비교")}${tile("menu-cost", "계산기")}
+  <ul class="tiles">${has("menus") ? tile("menus", "메뉴") : ""}${has("order-list") ? tile("order-list", "발주") : ""}${tile("menu-cost", "계산기")}${has("my") ? tile("my", "내 가게") : ""}${has("briefing") ? tile("briefing", "브리핑") : ""}${has("prices/regions") ? tile("prices/regions", "시세") : ""}${tile("suppliers", "비교")}
   </ul>
   <h2 class="section-title">매출과 이익</h2>
-  <ul class="tiles">${tile("monthly-profit", "계산기")}${tile("delivery-fee", "계산기")}${tile("break-even", "계산기")}
+  <ul class="tiles">${tile("monthly-profit", "계산기")}${tile("delivery-fee", "계산기")}${tile("break-even", "계산기")}${tile("vat", "계산기")}
   </ul>
   <h2 class="section-title">직원과 인건비</h2>
-  <ul class="tiles">${tile("labor-cost", "계산기")}${tile("weekly-holiday-pay", "계산기")}${tile("minimum-wage-2027", "정보")}${tile("salary", "계산기")}${tile("insurance-rates", "정보")}${tile("severance", "계산기")}${tile("freelancer-tax", "계산기")}
+  <ul class="tiles">${tile("labor-cost", "계산기")}${tile("weekly-holiday-pay", "계산기")}${tile("minimum-wage-2027", "정보")}${tile("severance", "계산기")}${tile("insurance-rates", "정보")}
   </ul>
-  <h2 class="section-title">세금</h2>
-  <ul class="tiles">${tile("vat", "계산기")}${tile("year-end-tax", "계산기")}
-  </ul>
-  <h2 class="section-title">그 밖의 정보</h2>
-  <ul class="tiles">${tile("salary-table", "정보")}${tile("salary-2027", "정보")}${tile("parental-leave", "계산기")}
-  </ul>`;
+  <details class="more">
+    <summary>급여·세금 계산기 더 보기 <small>직장인용 6개</small></summary>
+    <ul class="tiles">${tile("salary", "계산기")}${tile("year-end-tax", "계산기")}${tile("freelancer-tax", "계산기")}${tile("salary-table", "정보")}${tile("salary-2027", "정보")}${tile("parental-leave", "계산기")}
+    </ul>
+  </details>`;
     }
   },
 

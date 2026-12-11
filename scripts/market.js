@@ -475,7 +475,7 @@ ${byCat.map(([c, list]) => `  <section class="card" id="c${c}">
     </div>
     <h2>내 메뉴 원가</h2>
     <ul class="rows" id="mymenus"><li><span class="k">원가 계산기에서 메뉴를 저장하면, 시세 변동에 따라 원가율이 어떻게 달라졌는지 보여줍니다.</span><span class="v"><a href="menu-cost/">계산기 열기</a></span></li></ul>
-    <p class="hint">관심 품목과 메뉴는 이 기기에만 저장됩니다.</p>
+    <p class="hint">관심 품목과 메뉴는 이 기기에만 저장됩니다. <a href="my/">내 가게에서 모아 보기</a></p>
     <script>window.PRICE_INDEX = ${JSON.stringify(watchIndex)}; window.PRICE_LABELS = ${JSON.stringify(Object.fromEntries(itemList.flatMap((it) => (it.wholesale.length ? it.wholesale : it.retail).map((x) => [liteLabel(it, x), [x.today, x.w1 || 0]]))))};</script>
   </section>`
     },
@@ -489,6 +489,133 @@ ${byCat.map(([c, list]) => `  <section class="card" id="c${c}">
   };
 
   index.home.menus = menu.home;
+
+  /* ---------- 내 가게: 저장한 메뉴와 관심 품목을 한 화면에 ---------- */
+  const myScript = `(function () {
+  var P = window.PRICE_INDEX || {}, L = window.PRICE_LABELS || {}, KEYS = ["watch-v1", "menus-v1", "menu-cost-v1", "menu-manual-v1", "order-v1", "target-v1"];
+  function $(id) { return document.getElementById(id); }
+  function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }
+  function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function won(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function sign(p) { return (p > 0 ? "+" : "") + p.toFixed(1) + "%"; }
+  function fu(u) { return u === "kg" || u === "L" ? 1000 : 1; }
+  $("target").value = get("target-v1", 35);
+  function paint() {
+    var target = Number($("target").value) || 0; set("target-v1", target);
+    var ms = get("menus-v1", []), rates = [], over = 0;
+    $("menus").innerHTML = ms.length ? ms.map(function (m) {
+      var now = 0, saved = 0, linked = 0;
+      (m.l || []).forEach(function (r) {
+        if (!(r[2] > 0)) return;
+        var per = (r[3] * fu(r[6])) / (r[2] * fu(r[5])), ref = r[4] && L[r[4]];
+        saved += r[1] * per;
+        if (ref && ref[0] > 0) { now += ref[0] * per; linked++; } else now += r[1] * per;
+      });
+      var name = esc(m.n || "이름 없는 메뉴"), diff = now - saved;
+      var info = "재료비 " + won(now) + (m.p > 0 ? " · 판매가 " + won(m.p) : "") + (linked && Math.abs(diff) >= 1 ? ' · 저장할 때보다 <span class="' + (diff > 0 ? "up" : "down") + '">' + (diff > 0 ? "+" : "−") + won(Math.abs(diff)) + '</span>' : "");
+      if (!(m.p > 0)) return '<li class="mli"><span class="k"><a href="../menu-cost/">' + name + '</a> <small>' + info + '</small></span><span class="v mut">판매가 없음</span></li>';
+      var rate = now / m.p * 100, bad = target > 0 && rate > target; rates.push(rate); if (bad) over++;
+      return '<li class="mli"><span class="k"><a href="../menu-cost/">' + name + '</a> <small>' + info + '</small>' +
+        (bad ? '<small class="up">목표에 맞추려면 판매가 ' + won(Math.ceil(now / (target / 100) / 100) * 100) + '</small>' : '') + '</span>' +
+        '<span class="v">' + rate.toFixed(1) + '% ' + (bad ? '<span class="badge warn">목표 초과</span>' : '<span class="badge">양호</span>') + '</span></li>';
+    }).join("") : '<li><span class="k">아직 저장한 메뉴가 없습니다. 원가 계산기에서 메뉴를 만들어 저장하거나, 메뉴별 원가에서 메뉴를 골라 "원가 계산기로 가져가서 고치기"를 누른 뒤 저장하세요.</span></li>';
+    var box = $("box");
+    if (rates.length) {
+      var avg = rates.reduce(function (a, b) { return a + b; }, 0) / rates.length;
+      box.className = over ? "result minus" : "result";
+      $("avg").textContent = avg.toFixed(1) + "%";
+      $("sub").textContent = "메뉴 " + rates.length + "개 평균 · " + (over ? over + "개가 목표 " + target + "%를 넘습니다" : "모두 목표 " + target + "% 안쪽입니다");
+    } else { box.className = "result"; $("avg").textContent = "-"; $("sub").textContent = "판매가가 있는 메뉴를 저장하면 평균 원가율이 나옵니다"; }
+    var w = get("watch-v1", []).filter(function (k) { return P[k]; });
+    $("watch").innerHTML = w.length ? w.map(function (k) {
+      var r = P[k], c = r[3] == null ? "mut" : r[3] > 0.05 ? "up" : r[3] < -0.05 ? "down" : "mut";
+      return '<li><span class="k"><a href="../' + r[4] + '">' + esc(r[0]) + '</a> <small>' + esc(r[1]) + '</small></span><span class="v ' + c + '">' + (r[3] == null ? "" : sign(r[3]) + " ") + '<small>' + won(r[2]) + '</small> <button type="button" class="del" data-rm="' + esc(k) + '" aria-label="' + esc(r[0]) + ' 빼기">빼기</button></span></li>';
+    }).join("") : '<li><span class="k">관심 품목이 없습니다. 아래에서 자주 쓰는 재료를 눌러 추가하세요.</span></li>';
+    Array.prototype.forEach.call(document.querySelectorAll("#suggest [data-add]"), function (b) { b.hidden = w.indexOf(b.getAttribute("data-add")) >= 0; });
+  }
+  document.addEventListener("input", function (e) { if (e.target.id === "target") paint(); });
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t.getAttribute) return;
+    var a = t.getAttribute("data-add"), r = t.getAttribute("data-rm"), l = get("watch-v1", []);
+    if (a) { if (l.indexOf(a) < 0) l.push(a); set("watch-v1", l); paint(); }
+    if (r) { var i = l.indexOf(r); if (i >= 0) l.splice(i, 1); set("watch-v1", l); paint(); }
+    if (t.id === "export") {
+      var o = {}; KEYS.forEach(function (k) { var v = get(k, null); if (v != null) o[k] = v; });
+      var d = new Date(), a2 = document.createElement("a");
+      a2.href = URL.createObjectURL(new Blob([JSON.stringify(o)], { type: "application/json" }));
+      a2.download = "내가게-" + d.getFullYear() + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2) + ".json";
+      document.body.appendChild(a2); a2.click(); a2.remove();
+      $("said").textContent = "파일로 내려받았습니다. 다른 기기에서 '가져오기'로 불러올 수 있습니다.";
+    }
+    if (t.id === "import") $("file").click();
+  });
+  $("file").addEventListener("change", function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var o = JSON.parse(rd.result), n = 0;
+        KEYS.forEach(function (k) { if (o[k] != null && typeof o[k] !== "function") { set(k, o[k]); n++; } });
+        if (!n) throw new Error("empty");
+        $("target").value = get("target-v1", 35); paint();
+        $("said").textContent = "불러왔습니다. 이 기기에 있던 내용은 파일 내용으로 바뀌었습니다.";
+      } catch (e) { $("said").textContent = "이 사이트에서 내보낸 파일이 아니어서 불러오지 못했습니다."; }
+    };
+    rd.readAsText(f); this.value = "";
+  });
+  paint();
+})();`;
+  const myPage = {
+    slug: "my", kind: "site", short: "내 가게",
+    title: "내 가게: 내 메뉴 원가율과 관심 품목",
+    tile: "저장한 메뉴의 오늘 원가율과 목표 초과 여부, 관심 품목 가격을 한 화면에서 봅니다.",
+    desc: "저장한 메뉴의 원가율을 오늘 식자재 시세로 다시 계산해 목표 원가율을 넘는 메뉴를 알려 주고, 관심 품목 가격 변동을 함께 보여줍니다.",
+    foot: "메뉴와 관심 품목은 이 기기의 브라우저에만 저장됩니다. 브라우저 기록을 지우면 함께 지워지니 가끔 내보내기로 보관하세요.",
+    body: () => `<section class="hero">
+    <span class="eyebrow">${dateK} 시세 기준</span>
+    <h1>내 가게</h1>
+    <p class="lede">저장한 메뉴를 오늘 시세로 다시 계산해 원가율이 목표를 넘는 메뉴를 알려 줍니다.</p>
+  </section>
+  <section class="result" id="box" aria-live="polite">
+    <span class="label">내 메뉴 평균 원가율</span>
+    <span class="big" id="avg">-</span>
+    <span class="sub" id="sub"></span>
+  </section>
+  <section class="card">
+    <h2>내 메뉴</h2>
+    <div class="field"><label for="target">목표 원가율</label>
+      <div class="inputwrap"><input id="target" type="number" inputmode="decimal" step="1" value="35"><span class="unit">%</span></div>
+      <p class="hint">이 비율을 넘는 메뉴에 표시를 붙입니다. 업종에 따라 30~40% 사이로 잡는 경우가 많습니다.</p></div>
+    <ul class="rows" id="menus"></ul>
+    <p class="hint">시세에서 가져온 재료는 오늘 가격으로 다시 계산합니다. 직접 넣은 재료는 저장한 가격 그대로입니다.</p>
+    <div class="btnrow">
+      <a class="btn" href="../menu-cost/">원가 계산기</a>
+      <a class="btn ghost" href="../order-list/">발주 목록</a>
+      <a class="btn ghost" href="../menus/">메뉴별 원가</a>
+    </div>
+  </section>
+  <section class="card">
+    <h2>관심 품목</h2>
+    <ul class="rows" id="watch"></ul>
+    <div id="suggest" class="field">
+      <p class="hint">자주 쓰는 재료를 눌러 추가하세요. 각 품목 페이지에서도 추가할 수 있습니다.</p>
+      <div class="chips">${suggest.map((k) => `<button type="button" data-add="${esc(k)}">+ ${esc(watchIndex[k][0])}</button>`).join("")}</div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>보관과 옮기기</h2>
+    <p class="hint">저장한 메뉴, 관심 품목, 발주 목록을 파일 하나로 내려받아 두거나 다른 기기로 옮길 수 있습니다.</p>
+    <div class="btnrow">
+      <button type="button" class="btn ghost" id="export">내보내기</button>
+      <button type="button" class="btn ghost" id="import">가져오기</button>
+    </div>
+    <input type="file" id="file" accept="application/json,.json" hidden>
+    <p class="hint" id="said" aria-live="polite"></p>
+  </section>
+  <script>window.PRICE_INDEX = ${JSON.stringify(watchIndex)}; window.PRICE_LABELS = ${JSON.stringify(Object.fromEntries(itemList.flatMap((it) => (it.wholesale.length ? it.wholesale : it.retail).map((x) => [liteLabel(it, x), [x.today, x.w1 || 0]]))))};</script>`,
+    rawScript: myScript
+  };
 
   /* ---------- 블로그에 옮겨 쓸 주간 글 (운영자용, 검색 제외) ---------- */
   const SITE_URL = "https://qudrhs7788.github.io/";
@@ -681,5 +808,5 @@ ${byCat.map(([c, list]) => { const l = list.filter((it) => kgRows.some((v) => v.
   };
   const spanPages = [spanPage("m1", "monthly", "1개월 전", "한 달 시세 변동"), spanPage("y1", "yearly", "1년 전", "1년 시세 변동")].filter(Boolean);
 
-  return [index, ...blogPages, ...catPages, kgPage, ...spanPages, ...menu.pages, ...regionPage, ...briefingIndex, ...snaps.map(briefingPage), ...itemList.map(detail), ...kindList.map(detail)];
+  return [index, myPage, ...blogPages, ...catPages, kgPage, ...spanPages, ...menu.pages, ...regionPage, ...briefingIndex, ...snaps.map(briefingPage), ...itemList.map(detail), ...kindList.map(detail)];
 };
