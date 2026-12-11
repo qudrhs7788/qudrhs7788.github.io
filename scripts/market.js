@@ -546,7 +546,7 @@ ${byCat.map(([c, list]) => `  <section class="card" id="c${c}">
       a2.href = URL.createObjectURL(new Blob([JSON.stringify(o)], { type: "application/json" }));
       a2.download = "내가게-" + d.getFullYear() + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2) + ".json";
       document.body.appendChild(a2); a2.click(); a2.remove();
-      $("said").textContent = "파일로 내려받았습니다. 다른 기기에서 '가져오기'로 불러올 수 있습니다.";
+      $("said").textContent = "백업 파일을 내려받았습니다. 다른 기기에서는 '백업 파일 불러오기'로 불러오세요.";
     }
     if (t.id === "import") $("file").click();
   });
@@ -571,7 +571,7 @@ ${byCat.map(([c, list]) => `  <section class="card" id="c${c}">
     title: "내 가게: 내 메뉴 원가율과 관심 품목",
     tile: "저장한 메뉴의 오늘 원가율과 목표 초과 여부, 관심 품목 가격을 한 화면에서 봅니다.",
     desc: "저장한 메뉴의 원가율을 오늘 식자재 시세로 다시 계산해 목표 원가율을 넘는 메뉴를 알려 주고, 관심 품목 가격 변동을 함께 보여줍니다.",
-    foot: "메뉴와 관심 품목은 이 기기의 브라우저에만 저장됩니다. 브라우저 기록을 지우면 함께 지워지니 가끔 내보내기로 보관하세요.",
+    foot: "메뉴와 관심 품목은 이 기기의 브라우저에만 저장됩니다. 브라우저 기록을 지우면 함께 지워지니 가끔 파일로 백업해 두세요.",
     body: () => `<section class="hero">
     <span class="eyebrow">${dateK} 시세 기준</span>
     <h1>내 가게</h1>
@@ -604,11 +604,11 @@ ${byCat.map(([c, list]) => `  <section class="card" id="c${c}">
     </div>
   </section>
   <section class="card">
-    <h2>보관과 옮기기</h2>
-    <p class="hint">저장한 메뉴, 관심 품목, 발주 목록을 파일 하나로 내려받아 두거나 다른 기기로 옮길 수 있습니다.</p>
+    <h2>내 자료 백업</h2>
+    <p class="hint">저장한 메뉴, 관심 품목, 발주 목록을 파일로 받아 두면 휴대폰을 바꾸거나 브라우저 기록을 지워도 다시 불러올 수 있습니다.</p>
     <div class="btnrow">
-      <button type="button" class="btn ghost" id="export">내보내기</button>
-      <button type="button" class="btn ghost" id="import">가져오기</button>
+      <button type="button" class="btn ghost" id="export">파일로 백업</button>
+      <button type="button" class="btn ghost" id="import">백업 파일 불러오기</button>
     </div>
     <input type="file" id="file" accept="application/json,.json" hidden>
     <p class="hint" id="said" aria-live="polite"></p>
