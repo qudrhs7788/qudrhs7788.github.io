@@ -1,5 +1,5 @@
 {
- "ranAt": "2026-12-15T23:15:11.549Z",
+ "ranAt": "2026-12-16T03:47:03.673Z",
  "ok": false,
  "date": null,
  "message": "최근 7일 안에 가격이 있는 날을 찾지 못했습니다. calls의 http와 errorCode를 확인하세요.",
@@ -51,10 +51,12 @@
    "cls": "wholesale",
    "cat": 200,
    "region": "전국",
-   "http": 500,
-   "errorCode": "no-data",
-   "count": 0,
-   "note": ""
+   "http": 200,
+   "errorCode": "000",
+   "count": 83,
+   "note": "",
+   "priced": 0,
+   "sample": "당일 (12/12) | - | 1일전 (12/11) | 8,925"
   },
   {
    "date": "2026-12-11",
