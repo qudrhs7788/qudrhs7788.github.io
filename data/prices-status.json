@@ -1,9 +1,21 @@
 {
- "ranAt": "2026-12-20T14:36:52.702Z",
+ "ranAt": "2026-12-21T00:23:03.611Z",
  "ok": true,
  "date": "2026-12-18",
- "message": "도매 171건, 소매 152건, 지역 5곳",
+ "message": "도매 65건, 소매 141건, 지역 5곳",
  "calls": [
+  {
+   "date": "2026-12-21",
+   "cls": "wholesale",
+   "cat": 200,
+   "region": "전국",
+   "http": 200,
+   "errorCode": "000",
+   "count": 87,
+   "note": "",
+   "priced": 0,
+   "sample": "당일 (12/21) | - | 1일전 (12/20) | -"
+  },
   {
    "date": "2026-12-20",
    "cls": "wholesale",
@@ -43,6 +55,18 @@
    "cls": "wholesale",
    "cat": 100,
    "region": "전국",
+   "http": 200,
+   "errorCode": "000",
+   "count": 20,
+   "note": "",
+   "priced": 20,
+   "sample": "당일 (12/18) | 59,520 | 1일전 (12/17) | 59,520"
+  },
+  {
+   "date": "2026-12-18",
+   "cls": "wholesale",
+   "cat": 200,
+   "region": "전국",
    "http": 500,
    "errorCode": "no-data",
    "count": 0,
@@ -51,26 +75,12 @@
   {
    "date": "2026-12-18",
    "cls": "wholesale",
-   "cat": 200,
-   "region": "전국",
-   "http": 200,
-   "errorCode": "000",
-   "count": 83,
-   "note": "",
-   "priced": 82,
-   "sample": "당일 (12/18) | 7,818 | 1일전 (12/17) | 7,818"
-  },
-  {
-   "date": "2026-12-18",
-   "cls": "wholesale",
    "cat": 300,
    "region": "전국",
-   "http": 200,
-   "errorCode": "000",
-   "count": 16,
-   "note": "",
-   "priced": 16,
-   "sample": "당일 (12/18) | 646,200 | 1일전 (12/17) | 646,200"
+   "http": 500,
+   "errorCode": "no-data",
+   "count": 0,
+   "note": ""
   },
   {
    "date": "2026-12-18",
@@ -89,12 +99,10 @@
    "cls": "wholesale",
    "cat": 500,
    "region": "전국",
-   "http": 200,
-   "errorCode": "000",
-   "count": 29,
-   "note": "",
-   "priced": 28,
-   "sample": "당일 (12/18) | 19,779 | 1일전 (12/17) | 19,747"
+   "http": 500,
+   "errorCode": "no-data",
+   "count": 0,
+   "note": ""
   },
   {
    "date": "2026-12-18",
@@ -135,12 +143,10 @@
    "cls": "retail",
    "cat": 300,
    "region": "전국",
-   "http": 200,
-   "errorCode": "000",
-   "count": 11,
-   "note": "",
-   "priced": 11,
-   "sample": "당일 (12/18) | 15,971 | 1일전 (12/17) | 15,971"
+   "http": 500,
+   "errorCode": "no-data",
+   "count": 0,
+   "note": ""
   },
   {
    "date": "2026-12-18",
@@ -193,11 +199,10 @@
    "cls": "wholesale",
    "cat": 200,
    "region": "서울",
-   "http": 200,
-   "errorCode": "000",
-   "count": 79,
-   "note": "",
-   "priced": 79
+   "http": 500,
+   "errorCode": "no-data",
+   "count": 0,
+   "note": ""
   },
   {
    "date": "2026-12-18",
@@ -215,10 +220,11 @@
    "cls": "wholesale",
    "cat": 400,
    "region": "서울",
-   "http": 500,
-   "errorCode": "no-data",
-   "count": 0,
-   "note": ""
+   "http": 200,
+   "errorCode": "000",
+   "count": 18,
+   "note": "",
+   "priced": 18
   },
   {
    "date": "2026-12-18",
@@ -247,10 +253,11 @@
    "cls": "wholesale",
    "cat": 100,
    "region": "부산",
-   "http": 500,
-   "errorCode": "no-data",
-   "count": 0,
-   "note": ""
+   "http": 200,
+   "errorCode": "000",
+   "count": 15,
+   "note": "",
+   "priced": 15
   },
   {
    "date": "2026-12-18",
@@ -268,22 +275,20 @@
    "cls": "wholesale",
    "cat": 300,
    "region": "부산",
-   "http": 200,
-   "errorCode": "000",
-   "count": 14,
-   "note": "",
-   "priced": 14
+   "http": 500,
+   "errorCode": "no-data",
+   "count": 0,
+   "note": ""
   },
   {
    "date": "2026-12-18",
    "cls": "wholesale",
    "cat": 400,
    "region": "부산",
-   "http": 200,
-   "errorCode": "000",
-   "count": 16,
-   "note": "",
-   "priced": 16
+   "http": 500,
+   "errorCode": "no-data",
+   "count": 0,
+   "note": ""
   },
   {
    "date": "2026-12-18",
@@ -323,21 +328,21 @@
    "cls": "wholesale",
    "cat": 200,
    "region": "대구",
-   "http": 500,
-   "errorCode": "no-data",
-   "count": 0,
-   "note": ""
+   "http": 200,
+   "errorCode": "000",
+   "count": 76,
+   "note": "",
+   "priced": 74
   },
   {
    "date": "2026-12-18",
    "cls": "wholesale",
    "cat": 300,
    "region": "대구",
-   "http": 200,
-   "errorCode": "000",
-   "count": 13,
-   "note": "",
-   "priced": 13
+   "http": 500,
+   "errorCode": "no-data",
+   "count": 0,
+   "note": ""
   },
   {
    "date": "2026-12-18",
@@ -376,10 +381,11 @@
    "cls": "wholesale",
    "cat": 100,
    "region": "광주",
-   "http": 500,
-   "errorCode": "no-data",
-   "count": 0,
-   "note": ""
+   "http": 200,
+   "errorCode": "000",
+   "count": 15,
+   "note": "",
+   "priced": 15
   },
   {
    "date": "2026-12-18",
@@ -407,10 +413,11 @@
    "cls": "wholesale",
    "cat": 400,
    "region": "광주",
-   "http": 500,
-   "errorCode": "no-data",
-   "count": 0,
-   "note": ""
+   "http": 200,
+   "errorCode": "000",
+   "count": 18,
+   "note": "",
+   "priced": 18
   },
   {
    "date": "2026-12-18",
@@ -439,22 +446,20 @@
    "cls": "wholesale",
    "cat": 100,
    "region": "대전",
-   "http": 200,
-   "errorCode": "000",
-   "count": 15,
-   "note": "",
-   "priced": 15
+   "http": 500,
+   "errorCode": "no-data",
+   "count": 0,
+   "note": ""
   },
   {
    "date": "2026-12-18",
    "cls": "wholesale",
    "cat": 200,
    "region": "대전",
-   "http": 200,
-   "errorCode": "000",
-   "count": 64,
-   "note": "",
-   "priced": 60
+   "http": 500,
+   "errorCode": "no-data",
+   "count": 0,
+   "note": ""
   },
   {
    "date": "2026-12-18",
@@ -483,21 +488,21 @@
    "cls": "wholesale",
    "cat": 500,
    "region": "대전",
-   "http": 200,
-   "errorCode": "000",
-   "count": 29,
-   "note": "",
-   "priced": 28
+   "http": 500,
+   "errorCode": "no-data",
+   "count": 0,
+   "note": ""
   },
   {
    "date": "2026-12-18",
    "cls": "wholesale",
    "cat": 600,
    "region": "대전",
-   "http": 500,
-   "errorCode": "no-data",
-   "count": 0,
-   "note": ""
+   "http": 200,
+   "errorCode": "000",
+   "count": 22,
+   "note": "",
+   "priced": 22
   }
  ]
 }
