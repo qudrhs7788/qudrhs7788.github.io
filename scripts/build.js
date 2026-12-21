@@ -61,7 +61,7 @@ function layout(p) {
   const plain = (t) => String(t).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
   const ld = [p.slug
     ? Object.assign({ "@context": "https://schema.org", "@type": "WebPage", name: plain(p.title), description: plain(p.desc), url, inLanguage: "ko", isPartOf: { "@type": "WebSite", name: SITE, url: BASE_URL } }, p.modified ? { dateModified: p.modified } : {}, p.source ? { isBasedOn: p.source } : {})
-    : { "@context": "https://schema.org", "@type": "WebSite", name: SITE, url: BASE_URL, inLanguage: "ko", description: plain(p.desc) }];
+    : { "@context": "https://schema.org", "@type": "WebSite", name: SITE, url: BASE_URL, inLanguage: "ko", description: plain(p.desc), potentialAction: { "@type": "SearchAction", target: BASE_URL + "search/?q={search_term_string}", "query-input": "required name=search_term_string" } }];
   if (p.faq && p.faq.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: p.faq.map(([q, a]) => ({ "@type": "Question", name: plain(q), acceptedAnswer: { "@type": "Answer", text: plain(a) } })) });
   if (p.ld) ld.push(...p.ld);
   const ldHtml = ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n");
@@ -97,9 +97,18 @@ ${ldHtml}
 <body>
 <header class="top"><div class="top-in">
   <a class="brand" href="${up || "./"}"><i></i>${SITE}</a>
-  <nav><a href="${up}prices/">시세</a><a href="${up}menus/">메뉴</a><a href="${up}order-list/">발주</a><a href="${up}my/">내 가게</a><a href="${up}suppliers/">구매처</a></nav>
   <button type="button" class="fz" id="fz" aria-pressed="false">글자 크게</button>
-</div></header>
+</div>
+<form class="sbar" action="${up}search/" method="get" role="search">
+  <div class="sbox"><input type="search" name="q" id="sq" placeholder="품목·메뉴·계산기 검색" aria-label="사이트 검색" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="검색">${svg("search")}</button></div>
+</form>
+</header>
+<nav class="gnb" aria-label="분류"><div class="gnb-in">${[
+  ["", "홈"], ["prices/", "시세"], ["menus/", "메뉴 원가"], ["order-list/", "발주"], ["my/", "내 가게"], ["guides/", "가이드"], ["menu-cost/", "원가 계산기"], ["suppliers/", "구매처"], ["briefing/", "주간 브리핑"]
+].map(([h, t]) => {
+  const here = h === "" ? !p.slug : p.slug === h.slice(0, -1) || p.slug.startsWith(h);
+  return `<a href="${(up + h) || "./"}"${here ? ' aria-current="page"' : ""}>${t}</a>`;
+}).join("")}</div></nav>
 <main class="wrap">
 ${p.body}
 ${related}
@@ -124,6 +133,9 @@ ${related}
   function paint() { var on = h.classList.contains("big"); b.setAttribute("aria-pressed", on ? "true" : "false"); b.textContent = on ? "글자 보통" : "글자 크게"; }
   b.addEventListener("click", function () { var on = h.classList.toggle("big"); try { localStorage.setItem("big-text", on ? "1" : "0"); } catch (e) {} paint(); });
   paint();
+  /* 지금 보는 분류 탭이 화면 안에 오도록 옆으로 민다 */
+  var cur = document.querySelector(".gnb a[aria-current]");
+  if (cur && cur.scrollIntoView) { var g = document.querySelector(".gnb"); g.scrollLeft = Math.max(0, cur.offsetLeft - 16); }
   /* 화면보다 넓은 표에는 옆으로 밀어 보라는 안내를 붙인다 */
   function hints() {
     Array.prototype.forEach.call(document.querySelectorAll(".tablewrap"), function (w) {
@@ -183,6 +195,22 @@ const diff27 = (a) => { const o = { annual: a * 10000, nontaxMonthly: 200000, fa
 const ex = (m) => TAX.insurance(m);
 const insRow = (m) => { const i = ex(m * 10000); return `<tr><td>${won(m)}만원</td><td>${won(i.pension)}</td><td>${won(i.health)}</td><td>${won(i.care)}</td><td>${won(i.employ)}</td><td class="em">${won(i.total)}</td></tr>`; };
 
+/* 바로 가기와 분류 탭에 쓰는 아이콘 (24x24) */
+const ICON = {
+  price: '<path d="M4 20V10h3v10zM10.500 20V4h3v16zM17 20v-7h3v7z"/>',
+  menu: '<path d="M3 11h18a9 8 0 0 1-18 0zM9 20h6v1.500H9z"/><path d="M8 8c-1-1 1-2 0-3.500M12 8c-1-1 1-2 0-3.500M16 8c-1-1 1-2 0-3.500" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round"/>',
+  order: '<path d="M6 2h12a1 1 0 0 1 1 1v18l-3-2-2 2-2-2-2 2-2-2-3 2V3a1 1 0 0 1 1-1zm2 5v2h8V7zm0 4v2h8v-2zm0 4v2h5v-2z" fill-rule="evenodd"/>',
+  my: '<path d="M3 9l1.500-5h15L21 9a3 3 0 0 1-2 2.800V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8.200A3 3 0 0 1 3 9zm4 4v6h4v-4h2v4h4v-6z" fill-rule="evenodd"/>',
+  calc: '<path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1.500 2.500v4h9v-4zM8 12.500v2h2v-2zm3 0v2h2v-2zm3 0v2h2v-2zM8 16v2h2v-2zm3 0v2h2v-2zm3 0v2h2v-2z" fill-rule="evenodd"/>',
+  guide: '<path d="M5 3h10a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3zm3 13a1 1 0 0 0 0 2h8v-2zM8 7v2h7V7zm0 4v2h5v-2z" fill-rule="evenodd"/>',
+  shop: '<path d="M3 6h11v9H3zM14 9h4l3 3v3h-7zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>',
+  brief: '<path d="M4 4h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2zm3 3v4h7V7zm0 6v2h7v-2zm11-4h2v9a1 1 0 0 1-2 0z" fill-rule="evenodd"/>',
+  search: '<path d="M10.500 3a7.500 7.500 0 0 1 5.900 12.100l4.300 4.300-1.400 1.400-4.300-4.300A7.500 7.500 0 1 1 10.500 3zm0 2a5.500 5.500 0 1 0 0 11 5.500 5.500 0 0 0 0-11z"/>'
+};
+const svg = (k) => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${ICON[k]}</svg>`;
+const GUIDES = require("./guides.js");
+const GUIDE_DATE = "2026-12-21";
+
 const pages = [
   /* ---------- 첫 화면 ---------- */
   {
@@ -195,14 +223,19 @@ const pages = [
       const pp = pages.find((x) => x.slug === "prices");
       const top = pp ? `<section class="hero">
     <span class="eyebrow">${pp.home.dateK} 조사 · 매일 갱신</span>
-    <h1>오늘 식자재 시세,<br>오른 것과 내린 것</h1>
-    <p class="lede">농수축산물 ${pp.home.count}개 품목의 도매·소매 가격을 매일 아침 정리합니다. 가게 운영에 필요한 계산기도 함께 쓰세요.</p>
+    <h1>오늘 식자재 시세와 메뉴 원가</h1>
+    <p class="lede">농수축산물 ${pp.home.count}개 품목의 가격을 매일 받아 메뉴 원가와 발주량으로 계산합니다.</p>
+    <div class="chips hot">${["양파", "대파", "삼겹살", "계란", "제육볶음 원가", "원가율", "배달 수수료", "식봄"].map((w) => `<a href="search/?q=${encodeURIComponent(w)}">${w}</a>`).join("")}</div>
   </section>
-  <nav class="bigbtns" aria-label="바로 가기">
-    <a href="prices/"><b>오늘 시세</b><span>품목별 가격과 등락</span></a>
-    <a href="menus/"><b>메뉴별 원가</b><span>오늘 시세로 계산</span></a>
-    <a href="order-list/"><b>발주 목록</b><span>메뉴별 인분 → 재료 합계</span></a>
-    <a href="my/"><b>내 가게</b><span>내 메뉴 원가율 점검</span></a>
+  <nav class="svc" aria-label="바로 가기">
+    <a href="prices/"><i>${svg("price")}</i>오늘 시세</a>
+    <a href="menus/"><i>${svg("menu")}</i>메뉴 원가</a>
+    <a href="order-list/"><i>${svg("order")}</i>발주 목록</a>
+    <a href="my/"><i>${svg("my")}</i>내 가게</a>
+    <a href="menu-cost/"><i>${svg("calc")}</i>원가 계산기</a>
+    <a href="guides/"><i>${svg("guide")}</i>가이드</a>
+    <a href="suppliers/"><i>${svg("shop")}</i>구매처</a>
+    <a href="briefing/"><i>${svg("brief")}</i>주간 브리핑</a>
   </nav>
   ${INSTALL_HTML}
   ${pp.home.mine}
@@ -214,6 +247,13 @@ const pages = [
   </section>
   ${pp.home.menus || ""}
   <section class="card">
+    <h2>읽을거리 <small class="mut">식당 운영 가이드</small></h2>
+    <ul class="rows glist">${GUIDES.slice(0, 5).map((g) => `
+      <li><a href="guides/${encodeURI(g.slug)}/"><b>${g.title}</b><span>${g.tile}</span></a></li>`).join("")}
+    </ul>
+    <div class="chips"><a href="guides/">가이드 ${GUIDES.length}편 전체 보기</a></div>
+  </section>
+  <section class="card">
     ${pp.home.finder}
   </section>` : `<section class="hero">
     <span class="eyebrow">식당·카페 사장님을 위한</span>
@@ -223,7 +263,7 @@ const pages = [
       const has = (slug) => pages.find((x) => x.slug === slug);
       return `${top}
   <h2 class="section-title" id="calc">식자재와 메뉴</h2>
-  <ul class="tiles">${has("menus") ? tile("menus", "메뉴") : ""}${has("order-list") ? tile("order-list", "발주") : ""}${tile("menu-cost", "계산기")}${has("my") ? tile("my", "내 가게") : ""}${has("briefing") ? tile("briefing", "브리핑") : ""}${has("prices/regions") ? tile("prices/regions", "시세") : ""}${tile("suppliers", "비교")}
+  <ul class="tiles">${has("menus") ? tile("menus", "메뉴") : ""}${tile("guides", "가이드")}${has("order-list") ? tile("order-list", "발주") : ""}${tile("menu-cost", "계산기")}${has("my") ? tile("my", "내 가게") : ""}${has("briefing") ? tile("briefing", "브리핑") : ""}${has("prices/regions") ? tile("prices/regions", "시세") : ""}${tile("suppliers", "비교")}
   </ul>
   <h2 class="section-title">매출과 이익</h2>
   <ul class="tiles">${tile("monthly-profit", "계산기")}${tile("delivery-fee", "계산기")}${tile("break-even", "계산기")}${tile("vat", "계산기")}
@@ -1010,6 +1050,99 @@ pages.push(...SUP.list.map((x) => {
   </section>`
   };
 }));
+/* ---------- 운영 가이드 ---------- */
+pages.push({
+  slug: "guides", kind: "info", short: "식당 운영 가이드",
+  title: "식당 운영 가이드: 원가와 식자재",
+  tile: "원가율, 메뉴 가격, 발주, 손질 손실, 재고 조사처럼 원가와 식자재를 다루는 방법을 풀어 쓴 글입니다.",
+  desc: `원가율 계산, 메뉴 가격 정하기, 식자재 발주와 검수, 손질 손실률, 재고 조사 등 식당 원가와 식자재 관리를 다룬 가이드 ${GUIDES.length}편.`,
+  foot: "가이드의 숫자 기준은 업계에서 흔히 쓰는 어림값이며 가게마다 다릅니다. 세무·노무 자문이 아닙니다.",
+  body: () => `<section class="hero">
+    <span class="eyebrow">식당·카페 사장님용</span>
+    <h1>식당 운영 가이드</h1>
+    <p class="lede">원가와 식자재를 숫자로 관리하는 방법을 풀어 썼습니다. 글마다 바로 써 볼 수 있는 계산기를 이어 두었습니다.</p>
+  </section>
+  <section class="card">
+    <ul class="rows glist">${GUIDES.map((g) => `
+      <li><a href="${encodeURI(g.slug)}/"><b>${g.title}</b><span>${g.tile}</span></a></li>`).join("")}
+    </ul>
+  </section>`
+}, ...GUIDES.map((g) => ({
+  slug: "guides/" + g.slug, kind: "item", short: g.title, title: g.title, desc: g.desc, faq: g.faq, modified: GUIDE_DATE,
+  ld: [{ "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.desc, inLanguage: "ko", datePublished: GUIDE_DATE, dateModified: GUIDE_DATE, author: { "@type": "Organization", name: SITE, url: BASE_URL }, publisher: { "@type": "Organization", name: SITE, url: BASE_URL }, mainEntityOfPage: BASE_URL + "guides/" + encodeURI(g.slug) + "/" }],
+  foot: "이 글의 숫자 기준은 업계에서 흔히 쓰는 어림값이며 가게마다 다릅니다. 2026년 12월에 썼습니다.",
+  body: () => `<section class="hero">
+    <span class="eyebrow">운영 가이드</span>
+    <h1>${g.title}</h1>
+    <p class="lede">${g.desc}</p>
+  </section>
+  <article class="card prose article">
+${g.body}
+  </article>
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    ${g.faq.map(([q, a]) => `<div><h3>${q}</h3><p>${a}</p></div>`).join("\n    ")}
+  </section>
+  <section class="card">
+    <h2>다른 가이드</h2>
+    <ul class="rows glist">${GUIDES.filter((o) => o !== g).slice(0, 5).map((o) => `
+      <li><a href="../${encodeURI(o.slug)}/"><b>${o.title}</b><span>${o.tile}</span></a></li>`).join("")}
+    </ul>
+    <div class="chips"><a href="../">가이드 전체 보기</a></div>
+  </section>`
+})));
+
+/* ---------- 사이트 검색 ---------- */
+pages.push({
+  slug: "search", kind: "site", noindex: true, short: "검색", title: "검색",
+  desc: SITE + " 안에서 품목, 메뉴, 계산기, 가이드, 구매처를 찾습니다.",
+  foot: "검색은 이 사이트 안의 페이지만 찾습니다.",
+  body: () => `<section class="hero">
+    <h1 id="sh">검색</h1>
+    <p class="lede" id="ss">찾고 싶은 품목이나 메뉴, 계산기 이름을 위 검색창에 넣으세요.</p>
+  </section>
+  <section class="card" id="sres" hidden>
+    <ul class="rows slist" id="sl"></ul>
+  </section>
+  <section class="card" id="shot">
+    <h2>많이 찾는 것</h2>
+    <div class="chips">${["양파", "배추", "대파", "돼지", "계란", "고등어", "김치찌개", "제육볶음", "원가율", "발주", "배달 수수료", "인건비", "부가세", "식봄", "1kg 가격"].map((w) => `<a href="?q=${encodeURIComponent(w)}" data-q="${w}">${w}</a>`).join("")}</div>
+  </section>`,
+  rawScript: `(function () {
+  var inp = document.getElementById("sq"), form = inp.form, DATA = null;
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function run(q) {
+    q = String(q || "").trim();
+    if (!q) { $("sres").hidden = true; $("shot").hidden = false; $("sh").textContent = "검색"; $("ss").textContent = "찾고 싶은 품목이나 메뉴, 계산기 이름을 위 검색창에 넣으세요."; return; }
+    if (!DATA) { $("ss").textContent = "불러오는 중입니다."; return; }
+    var toks = q.toLowerCase().split(/\\s+/), out = [];
+    DATA.forEach(function (r) {
+      var t = r[0].toLowerCase(), all = (r[0] + " " + r[2] + " " + r[3]).toLowerCase(), sc = 0;
+      for (var i = 0; i < toks.length; i++) { if (all.indexOf(toks[i]) < 0) return; if (t.indexOf(toks[i]) >= 0) sc += 3; if (t.indexOf(toks[i]) === 0) sc += 2; }
+      if (t === q.toLowerCase()) sc += 5;
+      sc += r[4] || 0;
+      out.push([sc, r]);
+    });
+    out.sort(function (a, b) { return b[0] - a[0] || a[1][0].length - b[1][0].length; });
+    $("sh").textContent = "'" + q + "' 검색 결과";
+    $("ss").textContent = out.length ? out.length + "건을 찾았습니다." : "찾은 결과가 없습니다. 다른 말로 검색하거나 아래에서 골라 보세요.";
+    $("sres").hidden = !out.length; $("shot").hidden = !!out.length;
+    $("sl").innerHTML = out.slice(0, 60).map(function (x) { var r = x[1]; return '<li><a href="../' + r[1] + '"><span class="badge">' + esc(r[2]) + '</span><b>' + esc(r[0]) + '</b><span>' + esc(r[3]) + '</span></a></li>'; }).join("");
+  }
+  function go(q, push) {
+    inp.value = q; run(q);
+    if (push && history.pushState) history.pushState(null, "", q ? "?q=" + encodeURIComponent(q) : location.pathname);
+  }
+  function fromUrl() { var m = /[?&]q=([^&]*)/.exec(location.search); return m ? decodeURIComponent(m[1].replace(/\\+/g, " ")) : ""; }
+  form.addEventListener("submit", function (e) { e.preventDefault(); go(inp.value, true); inp.blur(); });
+  inp.addEventListener("input", function () { run(inp.value); });
+  document.addEventListener("click", function (e) { var q = e.target.getAttribute && e.target.getAttribute("data-q"); if (q) { e.preventDefault(); go(q, true); window.scrollTo(0, 0); } });
+  window.addEventListener("popstate", function () { go(fromUrl(), false); });
+  inp.value = fromUrl();
+  fetch("../assets/search.json").then(function (r) { return r.json(); }).then(function (d) { DATA = d; run(inp.value); }).catch(function () { $("ss").textContent = "검색 자료를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요."; });
+})();`
+});
 pages.push(...require("./pages-owner.js")({ money, stepper, TAX, won, SITE }));
 pages.push(...require("./market.js")({ won }));
 // 시세가 있으면 예전 품목 폴더를 지우고 새로 만든다
@@ -1028,6 +1161,13 @@ for (const p of pages) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), html);
 }
+/* 사이트 검색용 색인: [제목, 주소, 분류, 설명, 가중치] */
+const kindLabel = (p) => p.slug.startsWith("prices/") || p.slug === "prices" ? "시세" : p.slug.startsWith("menus") ? "메뉴 원가" : p.slug.startsWith("guides") ? "가이드"
+  : p.slug.startsWith("suppliers") ? "구매처" : p.slug.startsWith("briefing") ? "브리핑" : p.kind === "calc" ? "계산기" : "정보";
+const strip = (t) => String(t || "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+const sidx = pages.filter((p) => p.slug && !["search", "blog-post", "privacy"].includes(p.slug))
+  .map((p) => [strip(p.short || p.title), p.slug.split("/").map(encodeURIComponent).join("/") + "/", kindLabel(p), strip(p.desc).slice(0, 90), p.noindex ? 0 : p.kind === "calc" || p.kind === "info" ? 2 : 1]);
+fs.writeFileSync(path.join(ROOT, "assets", "search.json"), JSON.stringify(sidx));
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +

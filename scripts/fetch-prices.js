@@ -68,10 +68,18 @@ async function main() {
   }
   if (!day) { status.message = "최근 7일 안에 가격이 있는 날을 찾지 못했습니다. calls의 http와 errorCode를 확인하세요."; return; }
   const result = { date: day, fetchedAt: status.ranAt, source: "한국농수산식품유통공사 KAMIS 농산물유통정보", categories: CATS, wholesale: [], retail: [] };
+  /* 어떤 부류만 응답이 비면(KAMIS 일시 오류) 직전에 받아 둔 그 부류 자료를 그대로 둔다. 품목 페이지가 사라지지 않게 하기 위해서다 */
+  let prev = null;
+  try { prev = JSON.parse(fs.readFileSync(path.join(DATA, "prices.json"), "utf8")); } catch (e) { prev = null; }
+  status.carried = [];
   for (const cls of Object.keys(CLS)) {
     for (const cat of Object.keys(CATS)) {
-      const rows = await call(cls, cat, day);
-      result[CLS[cls]].push(...rows.filter((x) => x.today));
+      const rows = (await call(cls, cat, day)).filter((x) => x.today);
+      if (!rows.length && prev && Array.isArray(prev[CLS[cls]])) {
+        const old = prev[CLS[cls]].filter((x) => String(x.cat) === String(cat));
+        if (old.length) { result[CLS[cls]].push(...old.map((x) => Object.assign({}, x, { carried: x.carried || prev.date }))); status.carried.push(CLS[cls] + " " + CATS[cat]); continue; }
+      }
+      result[CLS[cls]].push(...rows);
     }
   }
   if (!result.wholesale.length && !result.retail.length) { status.message = "가격 항목이 비어 있습니다."; return; }
@@ -96,7 +104,9 @@ async function main() {
     for (const x of list) {
       const key = [tag, x.item, x.kind, x.rank].join("|");
       const arr = hist[key] || (hist[key] = []);
-      if (!arr.length || arr[arr.length - 1][0] !== day) arr.push([day, x.today]);
+      if (x.carried) continue;   // 이전 자료를 그대로 둔 줄은 기록에 다시 넣지 않는다
+      const at = arr.findIndex((r) => r[0] === day);
+      if (at >= 0) arr[at][1] = x.today; else { arr.push([day, x.today]); arr.sort((p, q) => (p[0] < q[0] ? -1 : 1)); }
       if (arr.length > 200) arr.splice(0, arr.length - 200);
     }
   }

@@ -12,7 +12,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XH398QXXSH"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag("js", new Date()); gtag("config", "G-XH398QXXSH");</script>
 <link rel="canonical" href="https://qudrhs7788.github.io/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"매일원가","url":"https://qudrhs7788.github.io/","inLanguage":"ko","description":"매일 갱신되는 식자재 도매·소매 시세, 구매처 비교, 메뉴 원가와 인건비 계산까지. 가게 운영에 필요한 숫자를 한곳에서 확인하세요."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"매일원가","url":"https://qudrhs7788.github.io/","inLanguage":"ko","description":"매일 갱신되는 식자재 도매·소매 시세, 구매처 비교, 메뉴 원가와 인건비 계산까지. 가게 운영에 필요한 숫자를 한곳에서 확인하세요.","potentialAction":{"@type":"SearchAction","target":"https://qudrhs7788.github.io/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="매일원가 | 오늘의 식자재 시세와 가게 운영 계산기">
 <meta property="og:description" content="매일 갱신되는 식자재 도매·소매 시세, 구매처 비교, 메뉴 원가와 인건비 계산까지. 가게 운영에 필요한 숫자를 한곳에서 확인하세요.">
@@ -30,20 +30,29 @@
 <body>
 <header class="top"><div class="top-in">
   <a class="brand" href="./"><i></i>매일원가</a>
-  <nav><a href="prices/">시세</a><a href="menus/">메뉴</a><a href="order-list/">발주</a><a href="my/">내 가게</a><a href="suppliers/">구매처</a></nav>
   <button type="button" class="fz" id="fz" aria-pressed="false">글자 크게</button>
-</div></header>
+</div>
+<form class="sbar" action="search/" method="get" role="search">
+  <div class="sbox"><input type="search" name="q" id="sq" placeholder="품목·메뉴·계산기 검색" aria-label="사이트 검색" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.500 3a7.500 7.500 0 0 1 5.900 12.100l4.300 4.300-1.400 1.400-4.300-4.300A7.500 7.500 0 1 1 10.500 3zm0 2a5.500 5.500 0 1 0 0 11 5.500 5.500 0 0 0 0-11z"/></svg></button></div>
+</form>
+</header>
+<nav class="gnb" aria-label="분류"><div class="gnb-in"><a href="./" aria-current="page">홈</a><a href="prices/">시세</a><a href="menus/">메뉴 원가</a><a href="order-list/">발주</a><a href="my/">내 가게</a><a href="guides/">가이드</a><a href="menu-cost/">원가 계산기</a><a href="suppliers/">구매처</a><a href="briefing/">주간 브리핑</a></div></nav>
 <main class="wrap">
 <section class="hero">
     <span class="eyebrow">2026년 12월 18일 조사 · 매일 갱신</span>
-    <h1>오늘 식자재 시세,<br>오른 것과 내린 것</h1>
-    <p class="lede">농수축산물 88개 품목의 도매·소매 가격을 매일 아침 정리합니다. 가게 운영에 필요한 계산기도 함께 쓰세요.</p>
+    <h1>오늘 식자재 시세와 메뉴 원가</h1>
+    <p class="lede">농수축산물 88개 품목의 가격을 매일 받아 메뉴 원가와 발주량으로 계산합니다.</p>
+    <div class="chips hot"><a href="search/?q=%EC%96%91%ED%8C%8C">양파</a><a href="search/?q=%EB%8C%80%ED%8C%8C">대파</a><a href="search/?q=%EC%82%BC%EA%B2%B9%EC%82%B4">삼겹살</a><a href="search/?q=%EA%B3%84%EB%9E%80">계란</a><a href="search/?q=%EC%A0%9C%EC%9C%A1%EB%B3%B6%EC%9D%8C%20%EC%9B%90%EA%B0%80">제육볶음 원가</a><a href="search/?q=%EC%9B%90%EA%B0%80%EC%9C%A8">원가율</a><a href="search/?q=%EB%B0%B0%EB%8B%AC%20%EC%88%98%EC%88%98%EB%A3%8C">배달 수수료</a><a href="search/?q=%EC%8B%9D%EB%B4%84">식봄</a></div>
   </section>
-  <nav class="bigbtns" aria-label="바로 가기">
-    <a href="prices/"><b>오늘 시세</b><span>품목별 가격과 등락</span></a>
-    <a href="menus/"><b>메뉴별 원가</b><span>오늘 시세로 계산</span></a>
-    <a href="order-list/"><b>발주 목록</b><span>메뉴별 인분 → 재료 합계</span></a>
-    <a href="my/"><b>내 가게</b><span>내 메뉴 원가율 점검</span></a>
+  <nav class="svc" aria-label="바로 가기">
+    <a href="prices/"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 20V10h3v10zM10.500 20V4h3v16zM17 20v-7h3v7z"/></svg></i>오늘 시세</a>
+    <a href="menus/"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11h18a9 8 0 0 1-18 0zM9 20h6v1.500H9z"/><path d="M8 8c-1-1 1-2 0-3.500M12 8c-1-1 1-2 0-3.500M16 8c-1-1 1-2 0-3.500" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round"/></svg></i>메뉴 원가</a>
+    <a href="order-list/"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2h12a1 1 0 0 1 1 1v18l-3-2-2 2-2-2-2 2-2-2-3 2V3a1 1 0 0 1 1-1zm2 5v2h8V7zm0 4v2h8v-2zm0 4v2h5v-2z" fill-rule="evenodd"/></svg></i>발주 목록</a>
+    <a href="my/"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9l1.500-5h15L21 9a3 3 0 0 1-2 2.800V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8.200A3 3 0 0 1 3 9zm4 4v6h4v-4h2v4h4v-6z" fill-rule="evenodd"/></svg></i>내 가게</a>
+    <a href="menu-cost/"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1.500 2.500v4h9v-4zM8 12.500v2h2v-2zm3 0v2h2v-2zm3 0v2h2v-2zM8 16v2h2v-2zm3 0v2h2v-2zm3 0v2h2v-2z" fill-rule="evenodd"/></svg></i>원가 계산기</a>
+    <a href="guides/"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h10a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3zm3 13a1 1 0 0 0 0 2h8v-2zM8 7v2h7V7zm0 4v2h5v-2z" fill-rule="evenodd"/></svg></i>가이드</a>
+    <a href="suppliers/"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></i>구매처</a>
+    <a href="briefing/"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2zm3 3v4h7V7zm0 6v2h7v-2zm11-4h2v9a1 1 0 0 1-2 0z" fill-rule="evenodd"/></svg></i>주간 브리핑</a>
   </nav>
   <section class="card install" id="install" hidden>
     <div class="install-row">
@@ -103,6 +112,17 @@
     <div class="chips"><a href="menus/">메뉴 46개 전체 보기</a></div>
   </section>
   <section class="card">
+    <h2>읽을거리 <small class="mut">식당 운영 가이드</small></h2>
+    <ul class="rows glist">
+      <li><a href="guides/%EC%9B%90%EA%B0%80%EC%9C%A8-%EA%B3%84%EC%82%B0/"><b>식당 원가율 계산하는 법과 흔히 쓰는 기준</b><span>원가율의 뜻, 메뉴별·월별 계산법, 숫자 읽는 법을 예시로 설명합니다.</span></a></li>
+      <li><a href="guides/%EB%A9%94%EB%89%B4-%EA%B0%80%EA%B2%A9-%EC%A0%95%ED%95%98%EA%B8%B0/"><b>메뉴 가격 정하는 법: 원가에서 판매가까지</b><span>원가 기준, 남는 금액 기준, 주변 시세 기준으로 판매가를 정하는 방법입니다.</span></a></li>
+      <li><a href="guides/%EB%8F%84%EB%A7%A4%EA%B0%80-%EC%86%8C%EB%A7%A4%EA%B0%80/"><b>도매가격과 소매가격은 왜 다른가: 식자재 시세 읽는 법</b><span>도매가와 소매가의 조사 방식, 식당 구매가와의 차이, 시세 활용법입니다.</span></a></li>
+      <li><a href="guides/%EB%B0%9C%EC%A3%BC-%EC%A3%BC%EA%B8%B0%EC%99%80-%EB%B0%9C%EC%A3%BC%EB%9F%89/"><b>식자재 발주 주기와 발주량 정하는 법</b><span>재료 종류별 발주 주기와 기준 재고를 이용한 발주량 계산법입니다.</span></a></li>
+      <li><a href="guides/%EC%86%90%EC%A7%88-%EC%86%90%EC%8B%A4%EB%A5%A0/"><b>손질 손실률(수율)을 원가에 넣는 법</b><span>다듬으며 버리는 양을 원가에 넣는 계산법과 재료별 대략적인 손실 범위입니다.</span></a></li>
+    </ul>
+    <div class="chips"><a href="guides/">가이드 10편 전체 보기</a></div>
+  </section>
+  <section class="card">
     <div class="field">
       <label for="q">품목 찾기</label>
       <div class="inputwrap"><input id="q" type="search" placeholder="예: 양파, 삼겹살, 고등어" autocomplete="off" style="text-align:left;font-size:17px;font-weight:600"></div>
@@ -118,6 +138,7 @@
   <h2 class="section-title" id="calc">식자재와 메뉴</h2>
   <ul class="tiles">
     <li><a class="tile" href="menus/"><span class="tag">메뉴</span><strong>메뉴별 원가</strong><span class="d">제육볶음, 된장찌개 등 46개 메뉴의 1인분 주재료비를 오늘 시세로 계산하고 1주 전과 비교합니다.</span></a></li>
+    <li><a class="tile" href="guides/"><span class="tag">가이드</span><strong>식당 운영 가이드</strong><span class="d">원가율, 메뉴 가격, 발주, 손질 손실, 재고 조사처럼 원가와 식자재를 다루는 방법을 풀어 쓴 글입니다.</span></a></li>
     <li><a class="tile" href="order-list/"><span class="tag">발주</span><strong>발주 목록 만들기</strong><span class="d">내일 팔 메뉴와 인분을 넣으면 재료별 필요량과 예상 금액을 합쳐 발주 목록으로 만들어 줍니다.</span></a></li>
     <li><a class="tile" href="menu-cost/"><span class="tag">계산기</span><strong>메뉴 원가·마진 계산기</strong><span class="d">재료 단가와 1인분 사용량을 넣으면 메뉴 원가율과 마진, 목표 원가율에 맞는 판매가를 계산합니다.</span></a></li>
     <li><a class="tile" href="my/"><span class="tag">내 가게</span><strong>내 가게</strong><span class="d">저장한 메뉴의 오늘 원가율과 목표 초과 여부, 관심 품목 가격을 한 화면에서 봅니다.</span></a></li>
@@ -164,6 +185,9 @@
   function paint() { var on = h.classList.contains("big"); b.setAttribute("aria-pressed", on ? "true" : "false"); b.textContent = on ? "글자 보통" : "글자 크게"; }
   b.addEventListener("click", function () { var on = h.classList.toggle("big"); try { localStorage.setItem("big-text", on ? "1" : "0"); } catch (e) {} paint(); });
   paint();
+  /* 지금 보는 분류 탭이 화면 안에 오도록 옆으로 민다 */
+  var cur = document.querySelector(".gnb a[aria-current]");
+  if (cur && cur.scrollIntoView) { var g = document.querySelector(".gnb"); g.scrollLeft = Math.max(0, cur.offsetLeft - 16); }
   /* 화면보다 넓은 표에는 옆으로 밀어 보라는 안내를 붙인다 */
   function hints() {
     Array.prototype.forEach.call(document.querySelectorAll(".tablewrap"), function (w) {

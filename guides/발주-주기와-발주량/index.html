@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>식자재 발주 주기와 발주량 정하는 법 | 매일원가</title>
+<meta name="description" content="재료를 얼마나 자주, 얼마나 주문해야 하는지 정하는 방법을 재료 종류별 주기, 기준 재고, 발주량 계산 순서로 정리했습니다.">
+<meta name="google-site-verification" content="2Y_k-1xH0o_hJFX5LqlXi3c5dYWXifCvO_8VsIPym78">
+<meta name="naver-site-verification" content="d7eef8fa942895db8be284f56f6bc8d4748539f9">
+<meta name="msvalidate.01" content="09BE47281511CA4E8264E2A9A2AA27EB">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7978871626352573" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XH398QXXSH"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag("js", new Date()); gtag("config", "G-XH398QXXSH");</script>
+<link rel="canonical" href="https://qudrhs7788.github.io/guides/%EB%B0%9C%EC%A3%BC-%EC%A3%BC%EA%B8%B0%EC%99%80-%EB%B0%9C%EC%A3%BC%EB%9F%89/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"식자재 발주 주기와 발주량 정하는 법","description":"재료를 얼마나 자주, 얼마나 주문해야 하는지 정하는 방법을 재료 종류별 주기, 기준 재고, 발주량 계산 순서로 정리했습니다.","url":"https://qudrhs7788.github.io/guides/%EB%B0%9C%EC%A3%BC-%EC%A3%BC%EA%B8%B0%EC%99%80-%EB%B0%9C%EC%A3%BC%EB%9F%89/","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"매일원가","url":"https://qudrhs7788.github.io/"},"dateModified":"2026-12-21"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"식자재 발주량은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"재료의 하루 사용량에 다음 배송까지의 날수와 여유 하루를 곱해 기준 재고를 정하고, 거기서 지금 남은 재고를 뺀 만큼 주문합니다."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"식자재 발주 주기와 발주량 정하는 법","description":"재료를 얼마나 자주, 얼마나 주문해야 하는지 정하는 방법을 재료 종류별 주기, 기준 재고, 발주량 계산 순서로 정리했습니다.","inLanguage":"ko","datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@type":"Organization","name":"매일원가","url":"https://qudrhs7788.github.io/"},"publisher":{"@type":"Organization","name":"매일원가","url":"https://qudrhs7788.github.io/"},"mainEntityOfPage":"https://qudrhs7788.github.io/guides/%EB%B0%9C%EC%A3%BC-%EC%A3%BC%EA%B8%B0%EC%99%80-%EB%B0%9C%EC%A3%BC%EB%9F%89/"}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="식자재 발주 주기와 발주량 정하는 법">
+<meta property="og:description" content="재료를 얼마나 자주, 얼마나 주문해야 하는지 정하는 방법을 재료 종류별 주기, 기준 재고, 발주량 계산 순서로 정리했습니다.">
+<meta property="og:url" content="https://qudrhs7788.github.io/guides/%EB%B0%9C%EC%A3%BC-%EC%A3%BC%EA%B8%B0%EC%99%80-%EB%B0%9C%EC%A3%BC%EB%9F%89/">
+<meta property="og:site_name" content="매일원가">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#56651b">
+<link rel="icon" href="../../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../../assets/icon-192.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>try { if (localStorage.getItem("big-text") === "1") document.documentElement.classList.add("big"); } catch (e) {}</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../../"><i></i>매일원가</a>
+  <button type="button" class="fz" id="fz" aria-pressed="false">글자 크게</button>
+</div>
+<form class="sbar" action="../../search/" method="get" role="search">
+  <div class="sbox"><input type="search" name="q" id="sq" placeholder="품목·메뉴·계산기 검색" aria-label="사이트 검색" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.500 3a7.500 7.500 0 0 1 5.900 12.100l4.300 4.300-1.400 1.400-4.300-4.300A7.500 7.500 0 1 1 10.500 3zm0 2a5.500 5.500 0 1 0 0 11 5.500 5.500 0 0 0 0-11z"/></svg></button></div>
+</form>
+</header>
+<nav class="gnb" aria-label="분류"><div class="gnb-in"><a href="../../">홈</a><a href="../../prices/">시세</a><a href="../../menus/">메뉴 원가</a><a href="../../order-list/">발주</a><a href="../../my/">내 가게</a><a href="../../guides/" aria-current="page">가이드</a><a href="../../menu-cost/">원가 계산기</a><a href="../../suppliers/">구매처</a><a href="../../briefing/">주간 브리핑</a></div></nav>
+<main class="wrap">
+<section class="hero">
+    <span class="eyebrow">운영 가이드</span>
+    <h1>식자재 발주 주기와 발주량 정하는 법</h1>
+    <p class="lede">재료를 얼마나 자주, 얼마나 주문해야 하는지 정하는 방법을 재료 종류별 주기, 기준 재고, 발주량 계산 순서로 정리했습니다.</p>
+  </section>
+  <article class="card prose article">
+<h2>발주가 중요한 이유</h2>
+<p>재료가 모자라면 메뉴를 못 팔고, 남으면 버립니다. 버린 재료는 고스란히 원가율을 올립니다. 발주를 감으로 하면 바쁜 날과 한가한 날의 차이만큼 손실이 생깁니다. 기준을 숫자로 정해 두면 누가 발주해도 비슷한 결과가 나옵니다.</p>
+<h2>재료 종류별 발주 주기</h2>
+<ul>
+<li><b>매일 또는 격일</b>: 잎채소(상추, 깻잎, 부추, 시금치), 생선, 조개, 두부, 콩나물처럼 2~3일 안에 품질이 떨어지는 재료입니다.</li>
+<li><b>주 2~3회</b>: 양파, 대파, 무, 배추, 당근 같은 채소와 냉장 고기입니다.</li>
+<li><b>주 1회 또는 2주 1회</b>: 쌀, 계란, 냉동 재료, 장류, 식용유, 건어물입니다.</li>
+<li><b>월 1회</b>: 조미료, 포장 용기, 세제 같은 비품입니다.</li>
+</ul>
+<p>배송비 조건도 함께 봐야 합니다. 무료배송 기준이 10만원인 거래처에 매일 5만원씩 주문하면 배송비가 재료값 차이보다 커집니다. 주기를 맞춰 묶어 주문하는 편이 유리합니다.</p>
+<h2>기준 재고로 발주량 구하기</h2>
+<p>재료마다 "이만큼은 있어야 한다"는 기준 재고를 정하고, 발주할 때 지금 있는 양을 뺀 만큼만 주문하는 방법입니다.</p>
+<ol>
+<li><b>하루 사용량</b>을 구합니다. 메뉴별 하루 판매 그릇 수에 1인분 사용량을 곱해 더합니다.</li>
+<li><b>기준 재고</b> = 하루 사용량 × (다음 배송까지 날수 + 여유 1일). 주 3회 받는 양파를 하루 5kg 쓴다면 5 × (2 + 1) = 15kg입니다.</li>
+<li><b>발주량</b> = 기준 재고 − 지금 재고. 지금 4kg이 있다면 11kg을 주문합니다. 실제로는 포장 단위에 맞춰 15kg 한 망을 받습니다.</li>
+</ol>
+<h2>요일과 날씨를 반영하세요</h2>
+<p>금·토요일 매출이 평일의 1.5배라면 목요일 발주에 그만큼을 더합니다. 비 오는 날, 명절 전후, 주변 행사도 판매량을 바꿉니다. 지난 몇 주의 요일별 판매 수량을 적어 두면 감이 숫자로 바뀝니다.</p>
+<h2>손질 손실과 여유분</h2>
+<p>발주량은 사 오는 무게로 계산해야 합니다. 대파 5kg이 필요하다면 다듬으며 버리는 20%를 생각해 6kg 넘게 주문해야 합니다. 품목별 손실 범위는 <a href="../손질-손실률/">손질 손실률</a> 글과 각 <a href="../../prices/">품목 페이지</a>에 적어 두었습니다.</p>
+<h2>발주 목록 도구</h2>
+<p><a href="../../order-list/">발주 목록 만들기</a>에 메뉴와 인분을 넣으면 겹치는 재료를 합쳐 재료별 필요량과 예상 금액을 계산해 줍니다. 여유분 비율을 넣을 수 있고, 목록을 복사해 거래처에 문자로 보내거나 인쇄할 수 있습니다.</p>
+<h2>값이 쌀 때 많이 사 두는 것은</h2>
+<p>쌀, 냉동 재료, 건어물, 장류처럼 오래 두어도 되는 재료는 값이 내렸을 때 넉넉히 받는 것이 도움이 됩니다. 다만 보관 공간과 묶이는 돈을 함께 따져야 합니다. 채소와 생물은 싸다고 많이 받으면 버리는 양이 늘어 오히려 손해입니다.</p>
+  </article>
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <div><h3>식자재 발주량은 어떻게 계산하나요?</h3><p>재료의 하루 사용량에 다음 배송까지의 날수와 여유 하루를 곱해 기준 재고를 정하고, 거기서 지금 남은 재고를 뺀 만큼 주문합니다.</p></div>
+  </section>
+  <section class="card">
+    <h2>다른 가이드</h2>
+    <ul class="rows glist">
+      <li><a href="../%EC%9B%90%EA%B0%80%EC%9C%A8-%EA%B3%84%EC%82%B0/"><b>식당 원가율 계산하는 법과 흔히 쓰는 기준</b><span>원가율의 뜻, 메뉴별·월별 계산법, 숫자 읽는 법을 예시로 설명합니다.</span></a></li>
+      <li><a href="../%EB%A9%94%EB%89%B4-%EA%B0%80%EA%B2%A9-%EC%A0%95%ED%95%98%EA%B8%B0/"><b>메뉴 가격 정하는 법: 원가에서 판매가까지</b><span>원가 기준, 남는 금액 기준, 주변 시세 기준으로 판매가를 정하는 방법입니다.</span></a></li>
+      <li><a href="../%EB%8F%84%EB%A7%A4%EA%B0%80-%EC%86%8C%EB%A7%A4%EA%B0%80/"><b>도매가격과 소매가격은 왜 다른가: 식자재 시세 읽는 법</b><span>도매가와 소매가의 조사 방식, 식당 구매가와의 차이, 시세 활용법입니다.</span></a></li>
+      <li><a href="../%EC%86%90%EC%A7%88-%EC%86%90%EC%8B%A4%EB%A5%A0/"><b>손질 손실률(수율)을 원가에 넣는 법</b><span>다듬으며 버리는 양을 원가에 넣는 계산법과 재료별 대략적인 손실 범위입니다.</span></a></li>
+      <li><a href="../%EC%8B%9D%EC%9E%90%EC%9E%AC%EA%B0%92-%EC%98%A4%EB%A5%BC-%EB%95%8C/"><b>식자재 값이 오를 때 식당이 할 수 있는 일</b><span>값이 뛴 재료를 확인하고 메뉴, 대체 재료, 구매 방식으로 대응하는 순서입니다.</span></a></li>
+    </ul>
+    <div class="chips"><a href="../">가이드 전체 보기</a></div>
+  </section>
+<nav class="related" aria-label="다른 페이지"><a href="../../suppliers/">식자재 구매처 비교</a><a href="../../menu-cost/">메뉴 원가·마진 계산기</a><a href="../../salary/">연봉 실수령액 계산기</a><a href="../../year-end-tax/">연말정산 환급액 계산기</a><a href="../../freelancer-tax/">프리랜서 3.3% 세금 계산기</a><a href="../../parental-leave/">육아휴직 급여 계산기</a><a href="../../salary-table/">2026 연봉 실수령액 표</a><a href="../../salary-2027/">2027 연봉 실수령액 예상</a><a href="../../insurance-rates/">2026 4대보험 요율표</a><a href="../../guides/">식당 운영 가이드</a><a href="../../labor-cost/">알바 인건비 계산기</a><a href="../../weekly-holiday-pay/">주휴수당 계산기</a><a href="../../minimum-wage-2027/">2027년 최저임금 월급표</a><a href="../../vat/">부가세 계산기</a><a href="../../break-even/">손익분기점 계산기</a><a href="../../delivery-fee/">배달앱 수수료 계산기</a><a href="../../monthly-profit/">식당 월 손익 계산기</a><a href="../../severance/">퇴직금 계산기</a><a href="../../prices/">오늘의 식자재 시세</a><a href="../../menus/">메뉴별 원가</a><a href="../../order-list/">발주 목록 만들기</a><a href="../../prices/regions/">지역별 식자재 시세</a><a href="../../briefing/">주간 시세 브리핑</a></nav>
+<footer class="foot">
+  <p>이 글의 숫자 기준은 업계에서 흔히 쓰는 어림값이며 가게마다 다릅니다. 2026년 12월에 썼습니다.</p>
+  <p>기준: 2026년 12월 현재 시행 중인 요율과 세법 · <a href="../../">매일원가 전체 보기</a></p>
+  <p><a href="../../about/">사이트 소개</a> · <a href="../../privacy/">개인정보처리방침</a> · <a href="../../contact/">문의</a></p>
+</footer>
+</main>
+<nav class="tabbar" aria-label="주요 메뉴"><a href="../../"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>홈</a><a href="../../prices/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 20V10h3v10zM10.500 20V4h3v16zM17 20v-7h3v7z"/></svg>시세</a><a href="../../menus/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11h18a9 8 0 0 1-18 0zM9 20h6v1.500H9zM8 8c-1-1 1-2 0-3.500M12 8c-1-1 1-2 0-3.500M16 8c-1-1 1-2 0-3.500" stroke="currentColor" stroke-width="1.200" stroke-linecap="round"/></svg>메뉴</a><a href="../../order-list/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2h12a1 1 0 0 1 1 1v18l-3-2-2 2-2-2-2 2-2-2-3 2V3a1 1 0 0 1 1-1zm2 5v2h8V7zm0 4v2h8v-2zm0 4v2h5v-2z" fill-rule="evenodd"/></svg>발주</a><a href="../../my/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9l1.500-5h15L21 9a3 3 0 0 1-2 2.800V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8.200A3 3 0 0 1 3 9zm4 4v6h4v-4h2v4h4v-6z" fill-rule="evenodd"/></svg>내 가게</a></nav>
+<script>(function () {
+  var b = document.getElementById("fz"), h = document.documentElement;
+  function paint() { var on = h.classList.contains("big"); b.setAttribute("aria-pressed", on ? "true" : "false"); b.textContent = on ? "글자 보통" : "글자 크게"; }
+  b.addEventListener("click", function () { var on = h.classList.toggle("big"); try { localStorage.setItem("big-text", on ? "1" : "0"); } catch (e) {} paint(); });
+  paint();
+  /* 지금 보는 분류 탭이 화면 안에 오도록 옆으로 민다 */
+  var cur = document.querySelector(".gnb a[aria-current]");
+  if (cur && cur.scrollIntoView) { var g = document.querySelector(".gnb"); g.scrollLeft = Math.max(0, cur.offsetLeft - 16); }
+  /* 화면보다 넓은 표에는 옆으로 밀어 보라는 안내를 붙인다 */
+  function hints() {
+    Array.prototype.forEach.call(document.querySelectorAll(".tablewrap"), function (w) {
+      var wide = w.scrollWidth > w.clientWidth + 4, prev = w.previousElementSibling, has = prev && prev.className === "hint swipe";
+      if (wide && !has) { var n = document.createElement("p"); n.className = "hint swipe"; n.textContent = "표를 옆으로 밀면 나머지 칸이 보입니다 →"; w.parentNode.insertBefore(n, w); }
+      if (!wide && has) prev.parentNode.removeChild(prev);
+    });
+  }
+  hints(); window.addEventListener("resize", hints); b.addEventListener("click", hints);
+})();</script>
+
+<script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("../../sw.js").catch(function () {}); }</script>
+</body>
+</html>

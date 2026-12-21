@@ -209,6 +209,7 @@ module.exports = function (h) {
   paint();
 })();`;
 
+  const NOTES = require("./item-notes.js");
   /* ---------- 메뉴별 원가 ---------- */
   const menu = require("./menu-pages.js")({ won, esc, d, D, dateK, dir, hrefOfItem: (name) => items.has(name) ? "prices/" + hrefOf(items.get(name)) : "" });
 
@@ -233,13 +234,16 @@ module.exports = function (h) {
     const sent = summary(x);
     const siblings = g.kind ? g.parent.kinds.filter((o) => o !== g) : itemList.filter((o) => String(o.cat) === String(g.cat) && o !== g);
     const reg = regions.length ? regionTable(g.wholesale, (r) => esc(kindOf(r) || r.item)) : "";
-    const p1 = per1(x), uses = menu.byItem[g.item] || [];
+    const p1 = per1(x), uses = menu.byItem[g.item] || [], note = NOTES[g.item];
     const faq = [[`${what} 가격은 얼마인가요?`, `${dateK} 조사 기준 전국 평균 ${label}가격은 ${won(x.today)}원입니다.`]];
     if (p1) faq.push([`${g.name} ${p1.l} 가격은 얼마인가요?`, `${x.unit} ${label}가격 ${won(x.today)}원을 나누어 계산하면 ${p1.l}에 약 ${won(Math.round(p1.v))}원입니다(${dateK} 조사, ${x.rank && x.rank !== k ? x.rank + " " : ""}기준).`]);
     if (sent) faq.push([`${g.name} 가격은 올랐나요, 내렸나요?`, `${what} ${label}가격은 ${sent}`]);
     const r0 = g.retail.find((r) => r.rank === "상품") || g.retail[0];
     if (g.wholesale.length && r0) faq.push([`${g.name} 소매가격은 얼마인가요?`, `마트와 전통시장에서 조사한 ${g.item}${kindOf(r0) ? " " + kindOf(r0) : ""} ${r0.unit} 소매가격은 ${won(r0.today)}원입니다(${dateK} 조사).`]);
+    if (note) faq.push([`${g.item}의 제철과 값이 오르는 때는 언제인가요?`, note.s], [`${g.item} 보관은 어떻게 하나요?`, note.k]);
     return {
+      /* 품종·부위별 세부 페이지는 품목 페이지와 내용이 겹쳐 검색에서 뺀다 */
+      noindex: !!g.kind,
       faq, modified: d.date, source: "https://www.kamis.or.kr/",
       rawScript: watchScript,
       slug: slugOf(g), kind: "item", short: g.name + " 시세",
@@ -286,6 +290,14 @@ module.exports = function (h) {
     <h2>지역별 도매가격</h2>
     ${reg}
     <p class="hint">단위: 원. 푸른색은 가장 싼 지역, 붉은색은 가장 비싼 지역입니다. <a href="../regions/">전체 지역별 시세</a></p>
+  </section>` : ""}
+  ${note ? `<section class="card prose" id="note">
+    <h2>${esc(g.item)} 고르는 법과 보관</h2>
+    <h3>제철과 가격이 움직이는 때</h3><p>${esc(note.s)}</p>
+    <h3>고르는 법</h3><p>${esc(note.p)}</p>
+    <h3>보관</h3><p>${esc(note.k)}</p>
+    <h3>식당에서 쓸 때</h3><p>${esc(note.u)}</p>
+    <p class="hint">일반적으로 알려진 내용을 정리한 것으로 산지와 해, 품질에 따라 다를 수 있습니다. 손질로 줄어드는 양은 대략적인 범위입니다. <a href="../../guides/${encodeURIComponent("손질-손실률")}/">손실률을 원가에 넣는 법</a></p>
   </section>` : ""}
   ${uses.length ? `<section class="card">
     <h2>${esc(g.item)}${/[가-힣]$/.test(g.item) && (g.item.charCodeAt(g.item.length - 1) - 44032) % 28 ? "을" : "를"} 쓰는 메뉴</h2>

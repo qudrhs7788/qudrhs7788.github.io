@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>사이트 소개 | 매일원가</title>
-<meta name="description" content="매일원가는 식당·카페 사장님이 식자재 구매처와 가게 운영에 필요한 숫자를 한곳에서 확인하도록 만든 무료 사이트입니다.">
+<meta name="description" content="매일원가는 매일 바뀌는 식자재 시세로 메뉴 원가와 발주량을 계산하도록 만든 무료 사이트입니다. 누가 왜 만들었는지, 자료는 어디서 오는지 소개합니다.">
 <meta name="google-site-verification" content="2Y_k-1xH0o_hJFX5LqlXi3c5dYWXifCvO_8VsIPym78">
 <meta name="naver-site-verification" content="d7eef8fa942895db8be284f56f6bc8d4748539f9">
 <meta name="msvalidate.01" content="09BE47281511CA4E8264E2A9A2AA27EB">
@@ -12,10 +12,10 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XH398QXXSH"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag("js", new Date()); gtag("config", "G-XH398QXXSH");</script>
 <link rel="canonical" href="https://qudrhs7788.github.io/about/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"사이트 소개","description":"매일원가는 식당·카페 사장님이 식자재 구매처와 가게 운영에 필요한 숫자를 한곳에서 확인하도록 만든 무료 사이트입니다.","url":"https://qudrhs7788.github.io/about/","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"매일원가","url":"https://qudrhs7788.github.io/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"사이트 소개","description":"매일원가는 매일 바뀌는 식자재 시세로 메뉴 원가와 발주량을 계산하도록 만든 무료 사이트입니다. 누가 왜 만들었는지, 자료는 어디서 오는지 소개합니다.","url":"https://qudrhs7788.github.io/about/","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"매일원가","url":"https://qudrhs7788.github.io/"}}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="사이트 소개">
-<meta property="og:description" content="매일원가는 식당·카페 사장님이 식자재 구매처와 가게 운영에 필요한 숫자를 한곳에서 확인하도록 만든 무료 사이트입니다.">
+<meta property="og:description" content="매일원가는 매일 바뀌는 식자재 시세로 메뉴 원가와 발주량을 계산하도록 만든 무료 사이트입니다. 누가 왜 만들었는지, 자료는 어디서 오는지 소개합니다.">
 <meta property="og:url" content="https://qudrhs7788.github.io/about/">
 <meta property="og:site_name" content="매일원가">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -30,39 +30,59 @@
 <body>
 <header class="top"><div class="top-in">
   <a class="brand" href="../"><i></i>매일원가</a>
-  <nav><a href="../prices/">시세</a><a href="../menus/">메뉴</a><a href="../order-list/">발주</a><a href="../my/">내 가게</a><a href="../suppliers/">구매처</a></nav>
   <button type="button" class="fz" id="fz" aria-pressed="false">글자 크게</button>
-</div></header>
+</div>
+<form class="sbar" action="../search/" method="get" role="search">
+  <div class="sbox"><input type="search" name="q" id="sq" placeholder="품목·메뉴·계산기 검색" aria-label="사이트 검색" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.500 3a7.500 7.500 0 0 1 5.900 12.100l4.300 4.300-1.400 1.400-4.300-4.300A7.500 7.500 0 1 1 10.500 3zm0 2a5.500 5.500 0 1 0 0 11 5.500 5.500 0 0 0 0-11z"/></svg></button></div>
+</form>
+</header>
+<nav class="gnb" aria-label="분류"><div class="gnb-in"><a href="../">홈</a><a href="../prices/">시세</a><a href="../menus/">메뉴 원가</a><a href="../order-list/">발주</a><a href="../my/">내 가게</a><a href="../guides/">가이드</a><a href="../menu-cost/">원가 계산기</a><a href="../suppliers/">구매처</a><a href="../briefing/">주간 브리핑</a></div></nav>
 <main class="wrap">
 <section class="hero">
     <h1>매일원가 소개</h1>
-    <p class="lede">식당과 카페를 운영하는 사장님이 식자재 구매처와 가게 운영에 필요한 숫자를 한곳에서 확인하도록 만든 무료 사이트입니다.</p>
+    <p class="lede">매일 바뀌는 식자재 시세를 메뉴 원가와 발주량으로 바로 이어 주는 무료 사이트입니다.</p>
   </section>
   <section class="card prose">
-    <h2>무엇을 제공하나요</h2>
+    <h2>왜 만들었나요</h2>
+    <p>식자재 값은 매일 바뀌는데, 메뉴 원가는 개업할 때 한 번 계산하고 그대로 두는 가게가 많습니다. 양파와 대파 값이 두 배가 되어도 메뉴판은 그대로이고, 원가율이 얼마나 올랐는지는 월말에 통장을 보고서야 압니다.</p>
+    <p>매일원가는 식자재 유통 분야에서 일하는 운영자가 이 간격을 줄이려고 만들었습니다. 공개된 시세를 매일 받아 와 메뉴 원가로 다시 계산하고, 어느 메뉴가 얼마나 영향을 받는지 보여줍니다. 회원가입 없이 누구나 무료로 씁니다.</p>
+  </section>
+  <section class="card prose">
+    <h2>무엇을 할 수 있나요</h2>
     <ul>
-      <li>식자재 구매처의 배송 조건과 특징 비교</li>
-      <li>메뉴 원가, 손익분기점, 부가세 계산기</li>
-      <li>직원 급여, 주휴수당, 4대보험, 퇴직금 계산기</li>
-      <li>최저임금, 보험 요율처럼 해마다 바뀌는 기준 정리</li>
+      <li><a href="../prices/">오늘의 식자재 시세</a>: 농수축산물의 도매·소매가격과 1주·1개월·1년 전 비교, 품목별 고르는 법과 보관법</li>
+      <li><a href="../menus/">메뉴별 원가</a>: 자주 파는 메뉴의 1인분 재료비를 오늘 시세로 계산하고 기본 조리법과 함께 제공</li>
+      <li><a href="../menu-cost/">원가 계산기</a>와 <a href="../my/">내 가게</a>: 내 메뉴를 저장하면 시세가 바뀔 때마다 원가율을 다시 계산</li>
+      <li><a href="../order-list/">발주 목록</a>: 메뉴와 인분을 넣으면 재료별 필요량과 예상 금액을 합산</li>
+      <li><a href="../guides/">운영 가이드</a>: 원가율, 가격 책정, 발주, 손질 손실, 재고 조사를 풀어 쓴 글</li>
+      <li><a href="../suppliers/">구매처 비교</a>와 인건비·세금·배달 수수료 계산기</li>
+    </ul>
+  </section>
+  <section class="card prose">
+    <h2>자료는 어디서 오나요</h2>
+    <ul>
+      <li><b>시세</b>: 한국농수산식품유통공사(aT) KAMIS 농산물유통정보의 공개 조사가격입니다. 하루 세 번 자동으로 받아 오며, 페이지마다 조사일을 표시합니다. 주말과 공휴일에는 조사가 없어 직전 조사일 가격이 유지됩니다.</li>
+      <li><b>메뉴 분량과 조리법</b>: 성인 1인분을 가정해 운영자가 정리한 예시입니다. 공식 기준이나 특정 업소의 레시피가 아니며, 화면에서 직접 고쳐 쓸 수 있습니다.</li>
+      <li><b>품목 해설과 가이드</b>: 일반적으로 알려진 내용을 운영자가 정리해 쓴 글입니다.</li>
+      <li><b>구매처 정보</b>: 각 업체의 공식 안내, 앱 소개, 언론 보도를 확인해 출처와 확인 날짜를 함께 적습니다.</li>
+      <li><b>세금·보험·임금 기준</b>: 법령과 정부 고시를 따릅니다.</li>
     </ul>
   </section>
   <section class="card prose">
     <h2>정보를 다루는 원칙</h2>
     <ul>
-      <li>법령, 정부 고시, 각 업체의 공식 안내처럼 공개된 자료에 근거합니다.</li>
-      <li>업체 정보에는 출처와 조사한 날짜를 함께 적습니다.</li>
       <li>직접 써 보지 않은 것을 써 본 것처럼 쓰지 않습니다. 구매처 비교는 공개 자료 정리이며 이용 후기가 아닙니다.</li>
-      <li>확정되지 않은 내용은 예상이라고 표시합니다.</li>
-      <li>현재 어느 업체로부터도 대가를 받지 않습니다. 광고나 제휴 링크가 생기면 해당 위치에 표시합니다.</li>
+      <li>예시와 어림값은 그렇다고 표시합니다. 확정되지 않은 내용은 예상이라고 적습니다.</li>
+      <li>현재 어느 업체로부터도 대가를 받지 않습니다. 광고는 내용과 구분해 표시하고, 제휴 링크가 생기면 해당 위치에 밝힙니다.</li>
+      <li>입력한 숫자와 저장한 메뉴는 사용자의 기기에만 저장되며 서버로 보내지 않습니다.</li>
     </ul>
   </section>
   <section class="card prose">
     <h2>이용할 때 유의할 점</h2>
-    <p>계산 결과는 입력한 값과 일반적인 기준에 따른 예상 금액입니다. 실제 세금, 보험료, 임금은 개별 사정에 따라 달라질 수 있으니 중요한 결정은 홈택스, 4대보험 공단, 세무사나 노무사를 통해 확인하세요.</p>
-    <p>틀린 내용을 발견하면 <a href="../contact/">문의 페이지</a>로 알려주세요.</p>
+    <p>시세는 전국 평균 조사가격이어서 실제 구매 가격과 다릅니다. 계산 결과는 입력한 값과 일반적인 기준에 따른 예상 금액입니다. 세금, 보험료, 임금처럼 중요한 결정은 홈택스, 4대보험 공단, 세무사나 노무사를 통해 확인하세요.</p>
+    <p>틀린 내용이나 바뀐 조건을 발견하면 <a href="mailto:lion77q@naver.com">lion77q@naver.com</a> 또는 <a href="../contact/">문의 페이지</a>로 알려주세요. 확인해서 고치겠습니다.</p>
   </section>
-<nav class="related" aria-label="다른 페이지"><a href="../suppliers/">식자재 구매처 비교</a><a href="../menu-cost/">메뉴 원가·마진 계산기</a><a href="../salary/">연봉 실수령액 계산기</a><a href="../year-end-tax/">연말정산 환급액 계산기</a><a href="../freelancer-tax/">프리랜서 3.3% 세금 계산기</a><a href="../parental-leave/">육아휴직 급여 계산기</a><a href="../salary-table/">2026 연봉 실수령액 표</a><a href="../salary-2027/">2027 연봉 실수령액 예상</a><a href="../insurance-rates/">2026 4대보험 요율표</a><a href="../labor-cost/">알바 인건비 계산기</a><a href="../weekly-holiday-pay/">주휴수당 계산기</a><a href="../minimum-wage-2027/">2027년 최저임금 월급표</a><a href="../vat/">부가세 계산기</a><a href="../break-even/">손익분기점 계산기</a><a href="../delivery-fee/">배달앱 수수료 계산기</a><a href="../monthly-profit/">식당 월 손익 계산기</a><a href="../severance/">퇴직금 계산기</a><a href="../prices/">오늘의 식자재 시세</a><a href="../menus/">메뉴별 원가</a><a href="../order-list/">발주 목록 만들기</a><a href="../prices/regions/">지역별 식자재 시세</a><a href="../briefing/">주간 시세 브리핑</a></nav>
+<nav class="related" aria-label="다른 페이지"><a href="../suppliers/">식자재 구매처 비교</a><a href="../menu-cost/">메뉴 원가·마진 계산기</a><a href="../salary/">연봉 실수령액 계산기</a><a href="../year-end-tax/">연말정산 환급액 계산기</a><a href="../freelancer-tax/">프리랜서 3.3% 세금 계산기</a><a href="../parental-leave/">육아휴직 급여 계산기</a><a href="../salary-table/">2026 연봉 실수령액 표</a><a href="../salary-2027/">2027 연봉 실수령액 예상</a><a href="../insurance-rates/">2026 4대보험 요율표</a><a href="../guides/">식당 운영 가이드</a><a href="../labor-cost/">알바 인건비 계산기</a><a href="../weekly-holiday-pay/">주휴수당 계산기</a><a href="../minimum-wage-2027/">2027년 최저임금 월급표</a><a href="../vat/">부가세 계산기</a><a href="../break-even/">손익분기점 계산기</a><a href="../delivery-fee/">배달앱 수수료 계산기</a><a href="../monthly-profit/">식당 월 손익 계산기</a><a href="../severance/">퇴직금 계산기</a><a href="../prices/">오늘의 식자재 시세</a><a href="../menus/">메뉴별 원가</a><a href="../order-list/">발주 목록 만들기</a><a href="../prices/regions/">지역별 식자재 시세</a><a href="../briefing/">주간 시세 브리핑</a></nav>
 <footer class="foot">
   <p>이 사이트의 정보는 참고용이며 법률·세무·노무 자문이 아닙니다.</p>
   <p>기준: 2026년 12월 현재 시행 중인 요율과 세법 · <a href="../">매일원가 전체 보기</a></p>
@@ -75,6 +95,9 @@
   function paint() { var on = h.classList.contains("big"); b.setAttribute("aria-pressed", on ? "true" : "false"); b.textContent = on ? "글자 보통" : "글자 크게"; }
   b.addEventListener("click", function () { var on = h.classList.toggle("big"); try { localStorage.setItem("big-text", on ? "1" : "0"); } catch (e) {} paint(); });
   paint();
+  /* 지금 보는 분류 탭이 화면 안에 오도록 옆으로 민다 */
+  var cur = document.querySelector(".gnb a[aria-current]");
+  if (cur && cur.scrollIntoView) { var g = document.querySelector(".gnb"); g.scrollLeft = Math.max(0, cur.offsetLeft - 16); }
   /* 화면보다 넓은 표에는 옆으로 밀어 보라는 안내를 붙인다 */
   function hints() {
     Array.prototype.forEach.call(document.querySelectorAll(".tablewrap"), function (w) {
