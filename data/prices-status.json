@@ -1,9 +1,19 @@
 {
- "ranAt": "2026-12-26T14:56:13.303Z",
+ "ranAt": "2026-12-27T00:40:57.739Z",
  "ok": true,
  "date": "2026-12-24",
  "message": "도매 192건, 소매 166건, 지역 5곳",
  "calls": [
+  {
+   "date": "2026-12-27",
+   "cls": "wholesale",
+   "cat": 200,
+   "region": "전국",
+   "http": 200,
+   "errorCode": "001",
+   "count": 0,
+   "note": ""
+  },
   {
    "date": "2026-12-26",
    "cls": "wholesale",
