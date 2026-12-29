@@ -202,7 +202,7 @@ ${[30, 35, 40].map((t) => `      <li><span class="k">원가율 ${t}%에 맞는 �
     modified: d.date,
     slug: "menus", kind: "info", short: "메뉴별 원가",
     title: `메뉴별 원가 (${D.short} 시세 기준)`,
-    tile: `제육볶음, 된장찌개 등 ${all.length}개 메뉴의 1인분 주재료비를 오늘 시세로 계산하고 1주 전과 비교합니다.`,
+    tile: `찌개, 볶음, 구이부터 급식 반찬과 후식까지 ${all.length}개 메뉴의 1인분 주재료비를 오늘 시세로 계산하고 1주 전과 비교합니다.`,
     desc: `${dateK} 식자재 시세로 계산한 ${all.length}개 메뉴의 1인분 주재료비. 제육볶음, 된장찌개, 삼겹살구이, 비빔밥 등 메뉴별 원가와 1주 전 대비 변동, 원가율을 확인하세요.`,
     foot,
     body: () => `<section class="hero">
@@ -408,17 +408,18 @@ ${cats.map((c) => `  <section class="card" id="${c.id}">
   /* 하루 한 끼의 재료비. 일품(밥·면) 요리를 고른 날은 일품 + 부찬 둘 + 김치, 그 밖은 밥 + 국 + 주찬 + 부찬 둘 + 김치 */
   function mealCost(D, o, x) {
     var c = function (k) { return D.m[k] ? D.m[k][0] : 0; };
-    var sides = (c(x.s1) + c(x.s2)) * o.r2 / 100 + o.kim;
+    var sides = (c(x.s1) + c(x.s2)) * o.r2 / 100 + o.kim + (o.ds && x.ds ? c(x.ds) : 0);
     return D.m[x.main] && D.m[x.main][1] === "sp" ? c(x.main) + sides : D.rice + (c(x.soup) + c(x.main)) * o.r1 / 100 + sides;
   }
   /* 식단 자동 구성: 한 주 안에서 국과 주찬이 겹치지 않게 고르고, 1식 평균이 목표 금액에 가까워지도록 주찬과 국을 바꿔 맞춘다 */
   function mealGen(D, o, rnd) {
     function sh(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-    var by = { soup: [], main: [], side: [], sp: [] };
+    var by = { soup: [], main: [], side: [], sp: [], ds: [] };
     Object.keys(D.m).forEach(function (k) { by[D.m[k][1]].push(k); });
     function c(k) { return D.m[k][0]; }
+    var dss = sh(by.ds);
     var soups = sh(by.soup), mains = sh(by.main), sps = sh(by.sp), sides = sh(by.side), plan = [], spDay = o.sp && sps.length ? Math.floor(rnd() * o.days) : -1;
-    for (var i = 0; i < o.days; i++) plan.push({ soup: soups[i % soups.length], main: i === spDay ? sps[0] : mains[i % mains.length], s1: sides[(2 * i) % sides.length], s2: sides[(2 * i + 1) % sides.length] });
+    for (var i = 0; i < o.days; i++) plan.push({ soup: soups[i % soups.length], main: i === spDay ? sps[0] : mains[i % mains.length], s1: sides[(2 * i) % sides.length], s2: sides[(2 * i + 1) % sides.length], ds: dss.length ? dss[i % dss.length] : "" });
     function avg() { var t = 0; plan.forEach(function (x) { t += mealCost(D, o, x); }); return t / plan.length; }
     function swap(slot, pool, cheaper) {
       var used = plan.map(function (x) { return x[slot]; }), days = plan.filter(function (x) { return D.m[x.main][1] !== "sp"; });
@@ -436,13 +437,13 @@ ${cats.map((c) => `  <section class="card" id="${c.id}">
     }
     return plan;
   }
-  const SOUP_NOT = ["닭볶음탕", "굴국밥"], SIDE_MORE = ["계란찜", "잡채"], SP_MORE = ["굴국밥"], SKIP = ["공깃밥", "떡볶이", "김밥", "후라이드치킨"];
-  const roleOf = (m) => SKIP.includes(m.n) ? null : SIDE_MORE.includes(m.n) || m.cat === "side" ? "side" : SP_MORE.includes(m.n) || m.cat === "rice" || m.cat === "noodle" ? "sp"
-    : m.cat === "stew" && !SOUP_NOT.includes(m.n) ? "soup" : ["stew", "stirfry", "grill", "braise"].includes(m.cat) ? "main" : null;
+  const SOUP_NOT = ["닭볶음탕", "굴국밥"], SIDE_MORE = ["계란찜", "잡채"], SP_MORE = ["굴국밥", "떡국", "만둣국"], SKIP = ["공깃밥", "떡볶이", "김밥", "후라이드치킨"];
+  const roleOf = (m) => SKIP.includes(m.n) ? null : m.cat === "dessert" ? "ds" : SIDE_MORE.includes(m.n) || m.cat === "side" ? "side" : SP_MORE.includes(m.n) || m.cat === "rice" || m.cat === "noodle" ? "sp"
+    : m.cat === "stew" && !SOUP_NOT.includes(m.n) ? "soup" : ["stew", "stirfry", "grill", "braise", "fry"].includes(m.cat) ? "main" : null;
   const riceMenu = all.find((m) => m.n === "공깃밥");
   const mealData = { date: dateK, rice: riceMenu ? Math.round(riceMenu.cost) : 300, m: {} };
   all.forEach((m) => { const r = roleOf(m); if (r) mealData.m[m.n] = [Math.round(m.cost + m.x), r]; });
-  const mealOpt = { days: 5, target: 4500, r1: 70, r2: 50, kim: 300, sp: true };
+  const mealOpt = { days: 5, target: 4500, r1: 70, r2: 50, kim: 300, sp: true, ds: false };
   /* 검색엔진과 AI가 읽을 수 있도록 이번 주 예시 식단을 페이지에 미리 적어 둔다. 주마다 같은 결과가 나오게 날짜로 난수를 고정한다 */
   const seedRnd = (seed) => () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
   const wk = (() => { const [y, mo, dd] = d.date.split("-").map(Number); const t = new Date(Date.UTC(y, mo - 1, dd)); const day = (t.getUTCDay() + 6) % 7; t.setUTCDate(t.getUTCDate() - day); return t; })();
@@ -461,27 +462,30 @@ ${cats.map((c) => `  <section class="card" id="${c.id}">
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function get() { try { return JSON.parse(localStorage.getItem(K) || "null"); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(K, JSON.stringify(v)); } catch (e) {} }
-  var by = { soup: [], main: [], side: [], sp: [] };
+  var by = { soup: [], main: [], side: [], sp: [], ds: [] };
   Object.keys(D.m).forEach(function (k) { by[D.m[k][1]].push(k); });
   Object.keys(by).forEach(function (r) { by[r].sort(function (a, b) { return a < b ? -1 : 1; }); });
   var st = get();
   if (!st || !st.plan || st.plan.some(function (x) { return !D.m[x.soup] || !D.m[x.main] || !D.m[x.s1] || !D.m[x.s2]; })) st = null;
-  function opts() { return { days: Number($("days").value) || 5, target: n($("target").value), r1: n($("r1").value), r2: n($("r2").value), kim: n($("kim").value), sp: $("sp").checked }; }
-  if (st) { $("people").value = st.people; $("days").value = st.o.days; $("target").value = st.o.target.toLocaleString("ko-KR"); $("r1").value = st.o.r1; $("r2").value = st.o.r2; $("kim").value = st.o.kim.toLocaleString("ko-KR"); $("sp").checked = !!st.o.sp; }
+  function opts() { return { days: Number($("days").value) || 5, target: n($("target").value), r1: n($("r1").value), r2: n($("r2").value), kim: n($("kim").value), sp: $("sp").checked, ds: $("ds").checked }; }
+  if (st) { $("people").value = st.people; $("days").value = st.o.days; $("target").value = st.o.target.toLocaleString("ko-KR"); $("r1").value = st.o.r1; $("r2").value = st.o.r2; $("kim").value = st.o.kim.toLocaleString("ko-KR"); $("sp").checked = !!st.o.sp; $("ds").checked = !!st.o.ds; }
   else st = { people: n($("people").value), o: opts(), plan: D.sample };
   function sel(i, slot, list, groups) {
     var cur = st.plan[i][slot];
-    function o(k) { return '<option value="' + esc(k) + '"' + (k === cur ? ' selected' : '') + '>' + esc(k) + ' · ' + won(D.m[k][0]) + '</option>'; }
-    return '<select class="msel" data-i="' + i + '" data-s="' + slot + '" aria-label="' + DAYS[i] + '요일 ' + ({ soup: "국", main: "주찬", s1: "부찬 1", s2: "부찬 2" })[slot] + '">' +
+    function o(k) { return '<option value="' + esc(k) + '"' + (k === cur ? ' selected' : '') + '>' + esc(k.replace("후식 ", "")) + ' · ' + won(D.m[k][0]) + '</option>'; }
+    return '<select class="msel" data-i="' + i + '" data-s="' + slot + '" aria-label="' + DAYS[i] + '요일 ' + ({ soup: "국", main: "주찬", s1: "부찬 1", s2: "부찬 2", ds: "후식" })[slot] + '">' +
       (groups ? groups.map(function (g) { return '<optgroup label="' + g[0] + '">' + g[1].map(o).join("") + '</optgroup>'; }).join("") : list.map(o).join("")) + '</select>';
   }
   function draw() {
+    st.o = opts();
+    if (st.o.ds && by.ds.length) st.plan.forEach(function (x, i) { if (!D.m[x.ds]) x.ds = by.ds[Math.floor(Math.random() * by.ds.length)]; });
     $("plan").innerHTML = st.plan.map(function (x, i) {
       var sp = D.m[x.main][1] === "sp";
       return '<div class="mday"><h3>' + DAYS[i] + '요일 <small data-c="' + i + '"></small></h3>' +
         '<label><span>주찬</span>' + sel(i, "main", null, [["주찬", by.main], ["일품 (밥·면)", by.sp]]) + '</label>' +
         (sp ? '<p class="hint">일품 요리를 고른 날은 밥과 국을 따로 넣지 않습니다.</p>' : '<label><span>국</span>' + sel(i, "soup", by.soup) + '</label>') +
-        '<label><span>부찬 1</span>' + sel(i, "s1", by.side) + '</label><label><span>부찬 2</span>' + sel(i, "s2", by.side) + '</label></div>';
+        '<label><span>부찬 1</span>' + sel(i, "s1", by.side) + '</label><label><span>부찬 2</span>' + sel(i, "s2", by.side) + '</label>' +
+        (st.o.ds && by.ds.length ? '<label><span>후식</span>' + sel(i, "ds", by.ds) + '</label>' : '') + '</div>';
     }).join("");
   }
   var text = "";
@@ -491,7 +495,7 @@ ${cats.map((c) => `  <section class="card" id="${c.id}">
     st.plan.forEach(function (x, i) {
       var c = mealCost(D, o, x), sp = D.m[x.main][1] === "sp"; tot += c;
       var el = document.querySelector('[data-c="' + i + '"]'); if (el) el.textContent = "1식 " + won(c);
-      lines.push(DAYS[i] + ": " + (sp ? x.main : "밥, " + x.soup + ", " + x.main) + ", " + x.s1 + ", " + x.s2 + ", 김치 (" + won(c) + ")");
+      lines.push(DAYS[i] + ": " + (sp ? x.main : "밥, " + x.soup + ", " + x.main) + ", " + x.s1 + ", " + x.s2 + ", 김치" + (o.ds && x.ds ? ", " + x.ds.replace("후식 ", "") : "") + " (" + won(c) + ")");
     });
     var avg = tot / st.plan.length, week = tot * st.people, gap = avg - o.target;
     $("avg").textContent = won(avg);
@@ -505,6 +509,7 @@ ${cats.map((c) => `  <section class="card" id="${c.id}">
     var t = e.target;
     if (t.classList && t.classList.contains("msel")) { var i = Number(t.getAttribute("data-i")), s = t.getAttribute("data-s"); st.plan[i][s] = t.value; if (s === "main") draw(); render(); return; }
     if (t.id === "days") { make(); return; }
+    if (t.id === "ds") { draw(); render(); return; }
     render();
   });
   document.addEventListener("input", function (e) {
@@ -527,6 +532,7 @@ ${cats.map((c) => `  <section class="card" id="${c.id}">
         var sp = D.m[x.main][1] === "sp";
         if (sp) add(x.main, st.people); else { add("공깃밥", st.people); add(x.soup, st.people * o.r1 / 100); add(x.main, st.people * o.r1 / 100); }
         add(x.s1, st.people * o.r2 / 100); add(x.s2, st.people * o.r2 / 100);
+        if (o.ds && x.ds) add(x.ds, st.people);
       });
       try { localStorage.setItem("order-v1", JSON.stringify({ rows: Object.keys(m).map(function (k) { return [k, Math.round(m[k])]; }), extra: 10, sea: false })); location.href = "../order-list/"; }
       catch (err) { say("이 브라우저에서는 저장할 수 없어 보내지 못했습니다."); }
@@ -566,7 +572,8 @@ ${cats.map((c) => `  <section class="card" id="${c.id}">
     </div>
     <p class="hint">단품 메뉴 1인분을 100%로 본 비율입니다. 여러 반찬을 함께 내는 급식은 단품보다 적게 담으므로 기본값을 낮게 두었습니다.</p>
     <div class="field"><label for="kim">김치·기본찬 (1식)</label><div class="inputwrap"><input id="kim" class="mny" type="text" inputmode="numeric" value="300" autocomplete="off"><span class="unit">원</span></div></div>
-    <label class="check"><input type="checkbox" id="sp" checked> 주 1회 일품 요리 넣기 (비빔밥, 면 등)</label>
+    <label class="check"><input type="checkbox" id="sp" checked> 주 1회 일품 요리 넣기 (비빔밥, 카레, 면 등)</label>
+    <label class="check"><input type="checkbox" id="ds"> 후식 넣기 (과일, 요구르트, 떡 등)</label>
     <button type="button" class="btn" id="make">식단 새로 짜기</button>
     <p class="hint" id="said" aria-live="polite">아래는 이번 주 예시입니다. "식단 새로 짜기"를 누르면 조건에 맞춰 다시 구성합니다.</p>
   </section>
@@ -600,7 +607,7 @@ ${cats.map((c) => `  <section class="card" id="${c.id}">
     <h2>어떻게 짜고 계산하나요</h2>
     <ul>
       <li><b>구성</b>: 한 끼를 밥, 국, 주찬, 부찬 두 가지, 김치로 봅니다. 일품 요리(비빔밥, 면)를 고른 날은 일품과 부찬, 김치로 구성합니다.</li>
-      <li><b>겹침 방지</b>: 한 주 안에서 국과 주찬이 겹치지 않게 고릅니다. 국 ${Object.values(mealData.m).filter((v) => v[1] === "soup").length}가지, 주찬 ${Object.values(mealData.m).filter((v) => v[1] === "main").length}가지, 부찬 ${Object.values(mealData.m).filter((v) => v[1] === "side").length}가지, 일품 ${Object.values(mealData.m).filter((v) => v[1] === "sp").length}가지 가운데 고릅니다.</li>
+      <li><b>겹침 방지</b>: 한 주 안에서 국과 주찬이 겹치지 않게 고릅니다. 국 ${Object.values(mealData.m).filter((v) => v[1] === "soup").length}가지, 주찬 ${Object.values(mealData.m).filter((v) => v[1] === "main").length}가지, 부찬 ${Object.values(mealData.m).filter((v) => v[1] === "side").length}가지, 일품 ${Object.values(mealData.m).filter((v) => v[1] === "sp").length}가지, 후식 ${Object.values(mealData.m).filter((v) => v[1] === "ds").length}가지 가운데 고릅니다.</li>
       <li><b>목표 금액 맞추기</b>: 1식 평균이 목표보다 높으면 비싼 주찬과 국을 더 싼 것으로, 낮으면 반대로 바꿉니다.</li>
       <li><b>원가</b>: 메뉴별 1인분 재료 분량에 오늘 시세를 곱합니다. 축산물은 소비자가격 조사라서 식당 납품가보다 높게 나올 수 있습니다. 메뉴별 재료와 분량은 <a href="../menus/">메뉴별 원가</a>에서 볼 수 있습니다.</li>
       <li><b>영양</b>: 열량이나 영양소 기준은 반영하지 않습니다. 영양 기준이 필요한 급식은 영양사의 식단을 따르세요.</li>
