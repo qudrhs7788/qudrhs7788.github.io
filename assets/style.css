@@ -413,3 +413,15 @@ details.more .tiles { margin-top: 12px; }
   .fz { min-height: 36px; font-size: 13px; }
 }
 @media print { .sbar, .gnb { display: none !important; } }
+/* 식단표 */
+.mplan { display: flex; flex-direction: column; gap: 0; }
+.mday { display: flex; flex-direction: column; gap: 8px; padding: 16px 0; border-top: 1px solid var(--line); }
+.mday:first-child { border-top: 0; padding-top: 0; }
+.mday h3 { display: flex; justify-content: space-between; align-items: baseline; font-size: 18px; }
+.mday h3 small { font-size: 15px; font-weight: 700; color: var(--accent); }
+.mday p { font-size: 16px; line-height: 1.6; }
+.mday label { display: flex; align-items: center; gap: 10px; }
+.mday label span { flex: none; width: 52px; font-size: 14px; font-weight: 700; color: var(--muted); }
+select.msel { flex: 1; min-width: 0; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink); background: var(--field); border: 1.5px solid transparent; border-radius: 12px; padding: 11px 10px; min-height: 46px; }
+select.msel:focus-visible { outline: 0; border-color: var(--accent); }
+@media print { .mday label span { width: 60px; } select.msel { border: 0; background: transparent; padding: 2px 0; min-height: 0; -webkit-appearance: none; appearance: none; } .mday { padding: 8px 0; } }

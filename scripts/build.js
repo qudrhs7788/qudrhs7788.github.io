@@ -104,7 +104,7 @@ ${ldHtml}
 </form>
 </header>
 <nav class="gnb" aria-label="분류"><div class="gnb-in">${[
-  ["", "홈"], ["prices/", "시세"], ["menus/", "메뉴 원가"], ["order-list/", "발주"], ["my/", "내 가게"], ["guides/", "가이드"], ["menu-cost/", "원가 계산기"], ["suppliers/", "구매처"], ["briefing/", "주간 브리핑"]
+  ["", "홈"], ["prices/", "시세"], ["menus/", "메뉴 원가"], ["order-list/", "발주"], ["meal-plan/", "식단표"], ["my/", "내 가게"], ["guides/", "가이드"], ["menu-cost/", "원가 계산기"], ["suppliers/", "구매처"], ["briefing/", "주간 브리핑"]
 ].map(([h, t]) => {
   const here = h === "" ? !p.slug : p.slug === h.slice(0, -1) || p.slug.startsWith(h);
   return `<a href="${(up + h) || "./"}"${here ? ' aria-current="page"' : ""}>${t}</a>`;
@@ -225,7 +225,7 @@ const pages = [
     <span class="eyebrow">${pp.home.dateK} 조사 · 매일 갱신</span>
     <h1>오늘 식자재 시세와 메뉴 원가</h1>
     <p class="lede">농수축산물 ${pp.home.count}개 품목의 가격을 매일 받아 메뉴 원가와 발주량으로 계산합니다.</p>
-    <div class="chips hot">${["양파", "대파", "삼겹살", "계란", "제육볶음 원가", "원가율", "배달 수수료", "식봄"].map((w) => `<a href="search/?q=${encodeURIComponent(w)}">${w}</a>`).join("")}</div>
+    <div class="chips hot">${["양파", "대파", "삼겹살", "계란", "제육볶음 원가", "원가율", "식단표", "배달 수수료"].map((w) => `<a href="search/?q=${encodeURIComponent(w)}">${w}</a>`).join("")}</div>
   </section>
   <nav class="svc" aria-label="바로 가기">
     <a href="prices/"><i>${svg("price")}</i>오늘 시세</a>
@@ -235,7 +235,7 @@ const pages = [
     <a href="menu-cost/"><i>${svg("calc")}</i>원가 계산기</a>
     <a href="guides/"><i>${svg("guide")}</i>가이드</a>
     <a href="suppliers/"><i>${svg("shop")}</i>구매처</a>
-    <a href="briefing/"><i>${svg("brief")}</i>주간 브리핑</a>
+    <a href="meal-plan/"><i>${svg("brief")}</i>식단표</a>
   </nav>
   ${INSTALL_HTML}
   ${pp.home.mine}
@@ -263,7 +263,7 @@ const pages = [
       const has = (slug) => pages.find((x) => x.slug === slug);
       return `${top}
   <h2 class="section-title" id="calc">식자재와 메뉴</h2>
-  <ul class="tiles">${has("menus") ? tile("menus", "메뉴") : ""}${tile("guides", "가이드")}${has("order-list") ? tile("order-list", "발주") : ""}${tile("menu-cost", "계산기")}${has("my") ? tile("my", "내 가게") : ""}${has("briefing") ? tile("briefing", "브리핑") : ""}${has("prices/regions") ? tile("prices/regions", "시세") : ""}${tile("suppliers", "비교")}
+  <ul class="tiles">${has("menus") ? tile("menus", "메뉴") : ""}${tile("guides", "가이드")}${has("order-list") ? tile("order-list", "발주") : ""}${has("meal-plan") ? tile("meal-plan", "식단") : ""}${tile("menu-cost", "계산기")}${has("my") ? tile("my", "내 가게") : ""}${has("briefing") ? tile("briefing", "브리핑") : ""}${has("prices/regions") ? tile("prices/regions", "시세") : ""}${tile("suppliers", "비교")}
   </ul>
   <h2 class="section-title">매출과 이익</h2>
   <ul class="tiles">${tile("monthly-profit", "계산기")}${tile("delivery-fee", "계산기")}${tile("break-even", "계산기")}${tile("vat", "계산기")}
