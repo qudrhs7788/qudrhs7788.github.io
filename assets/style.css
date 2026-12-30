@@ -425,3 +425,39 @@ details.more .tiles { margin-top: 12px; }
 select.msel { flex: 1; min-width: 0; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink); background: var(--field); border: 1.5px solid transparent; border-radius: 12px; padding: 11px 10px; min-height: 46px; }
 select.msel:focus-visible { outline: 0; border-color: var(--accent); }
 @media print { .mday label span { width: 60px; } select.msel { border: 0; background: transparent; padding: 2px 0; min-height: 0; -webkit-appearance: none; appearance: none; } .mday { padding: 8px 0; } }
+/* 월간 식단 달력 */
+table.cal { border-collapse: separate; border-spacing: 0; table-layout: fixed; width: 100%; min-width: 860px; font-size: 13px; }
+table.cal th { padding: 8px 4px; text-align: center; font-size: 14px; background: var(--field); border-bottom: 1px solid var(--line); }
+table.cal th.we { color: var(--up); }
+table.cal th.wk, table.cal td.wk { width: 84px; }
+table.cal td { vertical-align: top; padding: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); height: 122px; white-space: normal; text-align: left; }
+table.cal td:first-child, table.cal th:first-child { border-left: 1px solid var(--line); }
+table.cal th { border-right: 1px solid var(--line); border-top: 1px solid var(--line); }
+table.cal td.no { background: var(--field); }
+table.cal td.no em { display: block; padding: 6px 7px; font-style: normal; font-weight: 700; color: var(--muted); opacity: .6; }
+.cd { display: flex; flex-direction: column; gap: 1px; width: 100%; height: 100%; min-height: 122px; padding: 6px 7px; text-align: left; font: inherit; color: var(--ink); background: transparent; border: 0; box-sizing: border-box; }
+button.cd { cursor: pointer; }
+button.cd:hover, .cd.on { background: var(--accent-soft); }
+.cd.on { box-shadow: inset 0 0 0 2px var(--accent); }
+.cd em { font-style: normal; font-weight: 800; font-size: 14px; color: var(--muted); }
+.cd b { font-size: 13.500px; line-height: 1.3; }
+.cd span { font-size: 12.500px; line-height: 1.3; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cd i { font-style: normal; font-weight: 700; font-size: 12.500px; color: var(--accent); margin-top: auto; }
+.cd.off span { margin-top: 8px; font-weight: 700; }
+table.cal td.wk { padding: 6px; text-align: center; vertical-align: middle; background: var(--field); border-right: 1px solid var(--line); }
+table.cal td.wk i { display: block; font-style: normal; font-size: 12.500px; font-weight: 700; margin-bottom: 6px; }
+.wkb { font: inherit; font-size: 13px; font-weight: 700; color: var(--accent); background: var(--surface); border: 1.5px solid var(--accent); border-radius: 999px; padding: 5px 12px; min-height: 34px; cursor: pointer; }
+.editbox { border: 2px solid var(--accent); border-radius: 14px; padding: 14px; }
+.editbox:first-child { padding-top: 14px; }
+@media print {
+  .calcard { padding: 0 !important; }
+  .calcard .tablewrap { overflow: visible; }
+  table.cal { min-width: 0; font-size: 9pt; }
+  table.cal td { height: 30mm; } .cd { min-height: 30mm; padding: 2mm; color: #000; }
+  .cd b { font-size: 9.500pt; } .cd span, .cd i, .cd em { font-size: 8.500pt; color: #000; white-space: normal; }
+  table.cal th.wk, table.cal td.wk, .hint.swipe { display: none; }
+  table.cal td.no, table.cal th { background: #f2f2f2; }
+}
+table.cal td, table.cal td:first-child { font-weight: 400; color: var(--ink); background: var(--surface); }
+table.cal td.no, table.cal td.wk { background: var(--field); }
+table.cal tr:nth-child(even) td { background: var(--surface); } table.cal tr:nth-child(even) td.no, table.cal tr:nth-child(even) td.wk { background: var(--field); }

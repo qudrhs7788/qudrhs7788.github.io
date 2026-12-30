@@ -574,7 +574,10 @@ ${cats.map((c) => `  <section class="card" id="${c.id}">
     <div class="field"><label for="kim">김치·기본찬 (1식)</label><div class="inputwrap"><input id="kim" class="mny" type="text" inputmode="numeric" value="300" autocomplete="off"><span class="unit">원</span></div></div>
     <label class="check"><input type="checkbox" id="sp" checked> 주 1회 일품 요리 넣기 (비빔밥, 카레, 면 등)</label>
     <label class="check"><input type="checkbox" id="ds"> 후식 넣기 (과일, 요구르트, 떡 등)</label>
-    <button type="button" class="btn" id="make">식단 새로 짜기</button>
+    <div class="btnrow">
+      <button type="button" class="btn" id="make">식단 새로 짜기</button>
+      <a class="btn ghost" href="month/">한 달 식단표 (달력) →</a>
+    </div>
     <p class="hint" id="said" aria-live="polite">아래는 이번 주 예시입니다. "식단 새로 짜기"를 누르면 조건에 맞춰 다시 구성합니다.</p>
   </section>
   <section class="result" id="box" aria-live="polite">
@@ -612,14 +615,264 @@ ${cats.map((c) => `  <section class="card" id="${c.id}">
       <li><b>원가</b>: 메뉴별 1인분 재료 분량에 오늘 시세를 곱합니다. 축산물은 소비자가격 조사라서 식당 납품가보다 높게 나올 수 있습니다. 메뉴별 재료와 분량은 <a href="../menus/">메뉴별 원가</a>에서 볼 수 있습니다.</li>
       <li><b>영양</b>: 열량이나 영양소 기준은 반영하지 않습니다. 영양 기준이 필요한 급식은 영양사의 식단을 따르세요.</li>
     </ul>
+    <p>한 달 치를 달력으로 보려면 <a href="month/">${mLabel} 월간 식단표</a>를 쓰세요.</p>
     <p>식단 짜는 요령은 <a href="../guides/${enc("식단표-짜는-법")}/">식단표 짜는 법과 1식 재료비 잡기</a> 글에 정리했습니다.</p>
   </section>
   <script>window.MEAL = ${JSON.stringify(Object.assign({}, mealData, { sample }))};</script>`,
     rawScript: mealScript
   };
 
+  /* ---------- 월간 식단표 (달력) ---------- */
+  /* 한 달 치 자동 구성. slots는 배식하는 날의 주 번호 목록. 국·주찬·부찬을 차례로 돌려 가까운 날에 겹치지 않게 하고, 월 평균을 목표 금액에 맞춘다 */
+  function monthGen(D, o, slots, rnd) {
+    function sh(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    var by = { soup: [], main: [], side: [], sp: [], ds: [] };
+    Object.keys(D.m).forEach(function (k) { by[D.m[k][1]].push(k); });
+    function c(k) { return D.m[k][0]; }
+    var soups = sh(by.soup), mains = sh(by.main), sps = sh(by.sp), sides = sh(by.side), dss = sh(by.ds), plan = [], spAt = {}, weeks = {};
+    slots.forEach(function (w, i) { (weeks[w] = weeks[w] || []).push(i); });
+    if (o.sp && sps.length) Object.keys(weeks).forEach(function (w) { var l = weeks[w]; if (l.length >= 3) spAt[l[Math.floor(rnd() * l.length)]] = 1; });
+    var mi = 0, si = 0;
+    slots.forEach(function (w, i) {
+      plan.push({ soup: soups[i % soups.length], main: spAt[i] ? sps[si++ % sps.length] : mains[mi++ % mains.length], s1: sides[(2 * i) % sides.length], s2: sides[(2 * i + 1) % sides.length], ds: dss.length ? dss[i % dss.length] : "" });
+    });
+    function avg() { var t = 0; plan.forEach(function (x) { t += mealCost(D, o, x); }); return plan.length ? t / plan.length : 0; }
+    function swap(slot, pool, cheaper) {
+      var idx = []; plan.forEach(function (x, i) { if (D.m[x.main][1] !== "sp") idx.push(i); });
+      if (!idx.length) return false;
+      idx.sort(function (a, b) { return cheaper ? c(plan[b][slot]) - c(plan[a][slot]) : c(plan[a][slot]) - c(plan[b][slot]); });
+      for (var n = 0; n < Math.min(4, idx.length); n++) {
+        var i = idx[n], near = [];
+        for (var j = Math.max(0, i - 5); j <= Math.min(plan.length - 1, i + 5); j++) near.push(plan[j][slot]);
+        var cand = pool.filter(function (k) { return near.indexOf(k) < 0 && (cheaper ? c(k) < c(plan[i][slot]) : c(k) > c(plan[i][slot])); });
+        if (cand.length) { plan[i][slot] = cand[Math.floor(rnd() * cand.length)]; return true; }
+      }
+      return false;
+    }
+    for (var n = 0; n < 300; n++) {
+      var a = avg();
+      if (a > o.target * 1.02) { if (!swap("main", by.main, true) && !swap("soup", by.soup, true)) break; }
+      else if (a < o.target * 0.95) { if (!swap("main", by.main, false) && !swap("soup", by.soup, false)) break; }
+      else break;
+    }
+    return plan;
+  }
+  /* 달력 틀: 월요일부터 시작하는 주 단위 날짜 배열 (빈 칸은 0) */
+  function monthGrid(y, m) {
+    var first = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7, last = new Date(Date.UTC(y, m, 0)).getUTCDate(), rows = [], row = [];
+    for (var i = 0; i < first; i++) row.push(0);
+    for (var dd = 1; dd <= last; dd++) { row.push(dd); if (row.length === 7) { rows.push(row); row = []; } }
+    if (row.length) { while (row.length < 7) row.push(0); rows.push(row); }
+    return rows;
+  }
+  /* 이 달에 배식하는 날짜와 주 번호 */
+  function monthSlots(grid, days, off) {
+    var dates = [], weeks = [];
+    grid.forEach(function (row, w) { row.forEach(function (dd, col) { if (dd && col < days && off.indexOf(dd) < 0) { dates.push(dd); weeks.push(w); } }); });
+    return { dates: dates, weeks: weeks };
+  }
+  const mBase = (() => { const [y, mo, dd] = d.date.split("-").map(Number); const t = new Date(Date.UTC(y, mo - 1, dd + 10)); return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1 }; })();
+  const mGrid = monthGrid(mBase.y, mBase.m), mSl = monthSlots(mGrid, 5, []);
+  const mPlan = monthGen(mealData, mealOpt, mSl.weeks, seedRnd(mBase.y * 12 + mBase.m));
+  const mByDate = {}; mSl.dates.forEach((dd, i) => { mByDate[dd] = mPlan[i]; });
+  const mAvg = mPlan.reduce((s, x) => s + mealCost(mealData, mealOpt, x), 0) / mPlan.length;
+  const mLabel = `${mBase.y}년 ${mBase.m}월`;
+  const cellHtml = (x, o) => { const sp = isSp(x.main); return `<b>${esc(x.main)}</b>${sp ? "" : `<span>${esc(x.soup)}</span>`}<span>${esc(x.s1)}</span><span>${esc(x.s2)}</span><i>${won(Math.round(mealCost(mealData, o, x)))}원</i>`; };
+  const monthScript = `(function () {
+  var D = window.MEAL, B = window.MONTH, K = "meal-month-v1", DAYS = ["월", "화", "수", "목", "금", "토", "일"];
+  ${mealCost.toString()}
+  ${monthGen.toString()}
+  ${monthGrid.toString()}
+  ${monthSlots.toString()}
+  function $(id) { return document.getElementById(id); }
+  function n(s) { return Number(String(s).replace(/[^0-9.]/g, "")) || 0; }
+  function won(v) { return Math.round(v).toLocaleString("ko-KR") + "원"; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function nm(k) { return String(k).replace("후식 ", ""); }
+  function get() { try { return JSON.parse(localStorage.getItem(K) || "null"); } catch (e) { return null; } }
+  function save() { try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {} }
+  var by = { soup: [], main: [], side: [], sp: [], ds: [] };
+  Object.keys(D.m).forEach(function (k) { by[D.m[k][1]].push(k); });
+  Object.keys(by).forEach(function (r) { by[r].sort(function (a, b) { return a < b ? -1 : 1; }); });
+  /* 고를 수 있는 달: 기준 달부터 석 달 */
+  var months = [0, 1, 2].map(function (i) { var t = new Date(Date.UTC(B.y, B.m - 1 + i, 1)); return [t.getUTCFullYear(), t.getUTCMonth() + 1]; });
+  $("ym").innerHTML = months.map(function (v) { return '<option value="' + v[0] + '-' + v[1] + '">' + v[0] + '년 ' + v[1] + '월</option>'; }).join("");
+  function opts() { return { days: Number($("days").value) || 5, target: n($("target").value), r1: n($("r1").value), r2: n($("r2").value), kim: n($("kim").value), sp: $("sp").checked, ds: $("ds").checked }; }
+  function ok(x) { return x && D.m[x.soup] && D.m[x.main] && D.m[x.s1] && D.m[x.s2]; }
+  var st = get();
+  if (st && st.plan && Object.keys(st.plan).every(function (k) { return ok(st.plan[k]); }) && months.some(function (v) { return v[0] + "-" + v[1] === st.ym; })) {
+    $("ym").value = st.ym; $("people").value = st.people; $("days").value = st.o.days; $("target").value = st.o.target.toLocaleString("ko-KR"); $("r1").value = st.o.r1; $("r2").value = st.o.r2; $("kim").value = st.o.kim.toLocaleString("ko-KR"); $("sp").checked = !!st.o.sp; $("ds").checked = !!st.o.ds;
+  } else { st = { ym: B.y + "-" + B.m, people: n($("people").value), o: opts(), off: [], plan: B.plan }; }
+  var sel = 0, text = "";
+  function ym() { var p = st.ym.split("-"); return [Number(p[0]), Number(p[1])]; }
+  function make() {
+    var v = ym(), g = monthGrid(v[0], v[1]), sl = monthSlots(g, st.o.days, st.off), p = monthGen(D, st.o, sl.weeks, Math.random);
+    st.plan = {}; sl.dates.forEach(function (dd, i) { st.plan[dd] = p[i]; });
+  }
+  function fill(dd) {
+    /* 휴무를 풀거나 일수를 늘려 새로 생긴 날은 그날만 채운다 */
+    var p = monthGen(D, st.o, [0], Math.random)[0]; st.plan[dd] = p;
+  }
+  function draw() {
+    var v = ym(), g = monthGrid(v[0], v[1]), o = st.o, tot = 0, cnt = 0, lines = [];
+    $("mtitle").textContent = v[0] + "년 " + v[1] + "월 식단표";
+    var html = '<table class="cal"><thead><tr>' + DAYS.map(function (x, i) { return '<th' + (i >= 5 ? ' class="we"' : '') + '>' + x + '</th>'; }).join("") + '<th class="wk">주간</th></tr></thead><tbody>';
+    g.forEach(function (row, w) {
+      var wt = 0, wc = 0;
+      html += '<tr>' + row.map(function (dd, col) {
+        if (!dd) return '<td class="no"></td>';
+        var serve = col < o.days, off = st.off.indexOf(dd) >= 0, x = st.plan[dd];
+        if (serve && !off && !ok(x)) { fill(dd); x = st.plan[dd]; }
+        if (!serve) return '<td class="no"><em>' + dd + '</em></td>';
+        if (off) return '<td><button type="button" class="cd off' + (sel === dd ? ' on' : '') + '" data-d="' + dd + '"><em>' + dd + '</em><span>휴무</span></button></td>';
+        var c = mealCost(D, o, x), sp = D.m[x.main][1] === "sp"; tot += c; cnt++; wt += c; wc++;
+        lines.push(v[1] + "/" + dd + "(" + DAYS[col] + ") " + (sp ? x.main : "밥, " + x.soup + ", " + x.main) + ", " + x.s1 + ", " + x.s2 + ", 김치" + (o.ds && x.ds ? ", " + nm(x.ds) : "") + " · " + won(c));
+        return '<td><button type="button" class="cd' + (sel === dd ? ' on' : '') + '" data-d="' + dd + '"><em>' + dd + '</em><b>' + esc(x.main) + '</b>' + (sp ? '' : '<span>' + esc(x.soup) + '</span>') + '<span>' + esc(x.s1) + '</span><span>' + esc(x.s2) + '</span>' + (o.ds && x.ds ? '<span>' + esc(nm(x.ds)) + '</span>' : '') + '<i>' + won(c) + '</i></button></td>';
+      }).join("") + '<td class="wk">' + (wc ? '<i>평균 ' + won(wt / wc) + '</i><button type="button" class="wkb" data-w="' + w + '">발주</button>' : '') + '</td></tr>';
+    });
+    $("cal").innerHTML = html + '</tbody></table>';
+    var avg = cnt ? tot / cnt : 0, gap = avg - o.target;
+    $("avg").textContent = won(avg);
+    $("sub").textContent = (o.target > 0 && cnt ? (Math.abs(gap) < o.target * 0.03 ? "목표 " + won(o.target) + "에 맞습니다" : "목표 " + won(o.target) + "보다 " + won(Math.abs(gap)) + (gap > 0 ? " 높습니다" : " 낮습니다")) + " · " : "") + "배식 " + cnt + "일 · " + st.people.toLocaleString("ko-KR") + "명 한 달 재료비 약 " + won(tot * st.people);
+    $("box").className = o.target > 0 && gap > o.target * 0.03 ? "result minus" : "result";
+    text = "[" + v[0] + "년 " + v[1] + "월 식단표] " + D.date + " 시세 기준\\n" + lines.join("\\n") + "\\n\\n1식 평균 재료비 " + won(avg) + " · 배식 " + cnt + "일 · " + st.people + "명 약 " + won(tot * st.people);
+    edit(); save();
+  }
+  function opt(list, cur) { return list.map(function (k) { return '<option value="' + esc(k) + '"' + (k === cur ? ' selected' : '') + '>' + esc(nm(k)) + ' · ' + won(D.m[k][0]) + '</option>'; }).join(""); }
+  function edit() {
+    var box = $("edit");
+    if (!sel) { box.hidden = true; return; }
+    var v = ym(), col = (new Date(Date.UTC(v[0], v[1] - 1, sel)).getUTCDay() + 6) % 7, off = st.off.indexOf(sel) >= 0, x = st.plan[sel];
+    box.hidden = false;
+    var h = '<h3>' + v[1] + '월 ' + sel + '일 (' + DAYS[col] + ')' + (off || !ok(x) ? '' : ' <small>1식 ' + won(mealCost(D, st.o, x)) + '</small>') + '</h3>';
+    if (!off && ok(x)) {
+      var sp = D.m[x.main][1] === "sp";
+      h += '<label><span>주찬</span><select class="msel" data-s="main"><optgroup label="주찬">' + opt(by.main, x.main) + '</optgroup><optgroup label="일품 (밥·면)">' + opt(by.sp, x.main) + '</optgroup></select></label>' +
+        (sp ? '<p class="hint">일품 요리를 고른 날은 밥과 국을 따로 넣지 않습니다.</p>' : '<label><span>국</span><select class="msel" data-s="soup">' + opt(by.soup, x.soup) + '</select></label>') +
+        '<label><span>부찬 1</span><select class="msel" data-s="s1">' + opt(by.side, x.s1) + '</select></label><label><span>부찬 2</span><select class="msel" data-s="s2">' + opt(by.side, x.s2) + '</select></label>' +
+        (st.o.ds && by.ds.length ? '<label><span>후식</span><select class="msel" data-s="ds">' + opt(by.ds, D.m[x.ds] ? x.ds : by.ds[0]) + '</select></label>' : '');
+    }
+    h += '<label class="check"><input type="checkbox" id="offc"' + (off ? ' checked' : '') + '> 이 날은 휴무 (공휴일 등)</label><button type="button" class="del" id="closee">닫기</button>';
+    box.innerHTML = h;
+  }
+  function settings() { st.people = n($("people").value); st.o = opts(); }
+  $("make").addEventListener("click", function () { settings(); sel = 0; make(); draw(); $("said").textContent = "식단을 새로 짰습니다. 날짜를 누르면 그날 메뉴를 바꿀 수 있습니다."; });
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.classList && t.classList.contains("msel")) { st.plan[sel][t.getAttribute("data-s")] = t.value; draw(); return; }
+    if (t.id === "offc") { var i = st.off.indexOf(sel); if (t.checked && i < 0) st.off.push(sel); if (!t.checked && i >= 0) { st.off.splice(i, 1); if (!ok(st.plan[sel])) fill(sel); } draw(); return; }
+    if (t.id === "ym") { st.ym = t.value; st.off = []; settings(); sel = 0; make(); draw(); return; }
+    if (t.id === "days") { settings(); sel = 0; make(); draw(); return; }
+    if (t.id === "sp" || t.id === "ds") { settings(); if (st.o.ds) Object.keys(st.plan).forEach(function (k) { if (!D.m[st.plan[k].ds] && by.ds.length) st.plan[k].ds = by.ds[Math.floor(Math.random() * by.ds.length)]; }); draw(); return; }
+  });
+  document.addEventListener("input", function (e) {
+    var t = e.target;
+    if (t.classList && t.classList.contains("mny")) { var raw = String(t.value).replace(/[^0-9]/g, ""); t.value = raw === "" ? "" : Number(raw).toLocaleString("ko-KR"); }
+    if (t.tagName === "INPUT" && t.type !== "checkbox") { settings(); draw(); }
+  });
+  document.addEventListener("click", function (e) {
+    var t = e.target, b = t.closest ? t.closest(".cd") : null;
+    function say(m) { $("said2").textContent = m; }
+    if (b) { sel = Number(b.getAttribute("data-d")); draw(); $("edit").scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
+    if (t.id === "closee") { sel = 0; draw(); return; }
+    if (t.classList && t.classList.contains("wkb")) {
+      var v = ym(), g = monthGrid(v[0], v[1]), row = g[Number(t.getAttribute("data-w"))], o = st.o, m = {};
+      function add(k, q) { m[k] = (m[k] || 0) + q; }
+      row.forEach(function (dd, col) {
+        if (!dd || col >= o.days || st.off.indexOf(dd) >= 0 || !ok(st.plan[dd])) return;
+        var x = st.plan[dd], sp = D.m[x.main][1] === "sp";
+        if (sp) add(x.main, st.people); else { add("공깃밥", st.people); add(x.soup, st.people * o.r1 / 100); add(x.main, st.people * o.r1 / 100); }
+        add(x.s1, st.people * o.r2 / 100); add(x.s2, st.people * o.r2 / 100);
+        if (o.ds && x.ds && D.m[x.ds]) add(x.ds, st.people);
+      });
+      try { localStorage.setItem("order-v1", JSON.stringify({ rows: Object.keys(m).map(function (k) { return [k, Math.round(m[k])]; }), extra: 10, sea: false })); location.href = "../../order-list/"; }
+      catch (err) { say("이 브라우저에서는 저장할 수 없어 보내지 못했습니다."); }
+      return;
+    }
+    if (t.id === "copy") {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { say("식단표를 복사했습니다. 카카오톡이나 문자에 붙여 넣으세요."); }, function () { say("복사하지 못했습니다."); });
+      else say("이 브라우저에서는 복사할 수 없습니다. 인쇄를 이용해 주세요.");
+    }
+    if (t.id === "print") window.print();
+  });
+  draw();
+})();`;
+  const monthPage = {
+    slug: "meal-plan/month", kind: "item", short: `${mLabel} 식단표 (월간 달력)`, modified: d.date,
+    title: `${mLabel} 식단표 만들기: 한 달 식단 달력과 1식 원가`,
+    desc: `${mLabel} 한 달 식단표를 달력으로 자동 구성하고 1식 재료비와 월 재료비를 ${dateK} 식자재 시세로 계산하는 무료 도구. 구내식당, 단체급식, 백반집 월간 식단표 작성과 인쇄에 쓸 수 있습니다.`,
+    foot: `자료: ${esc(d.source || "한국농수산식품유통공사 KAMIS 농산물유통정보")}의 전국 평균 조사가격. 분량과 금액은 예시이며 영양 기준을 반영한 식단이 아닙니다. 공휴일은 자동으로 빠지지 않으니 날짜를 눌러 휴무로 표시하세요.`,
+    faq: [
+      [`${mLabel} 식단표 예시가 있나요?`, `이 페이지에 ${mLabel} 평일 ${mPlan.length}일 치 예시 식단표가 달력으로 실려 있습니다. 국과 주찬이 가까운 날에 겹치지 않게 구성했고, 1식 평균 재료비는 약 ${won(Math.round(mAvg))}원입니다(${dateK} 시세 기준).`],
+      ["한 달 식단표를 자동으로 짜 주는 무료 도구가 있나요?", "매일원가의 월간 식단표는 달과 식수, 1식 목표 재료비를 넣으면 한 달 식단을 달력 형태로 자동 구성합니다. 날짜를 눌러 메뉴를 바꾸거나 휴무로 표시할 수 있고, 인쇄와 복사, 주 단위 발주 목록 만들기를 지원합니다. 회원가입 없이 무료입니다."],
+      ["월간 식단표의 한 달 재료비는 어떻게 계산되나요?", `날마다 밥, 국, 주찬, 부찬 두 가지, 김치의 재료비를 오늘 시세로 계산해 1식 재료비를 구하고, 배식 일수와 식수를 곱합니다. 예시 식단을 100명에게 ${mPlan.length}일 제공하면 약 ${won(Math.round(mAvg * mPlan.length * 100 / 10000))}만원입니다.`],
+      ["공휴일은 어떻게 처리하나요?", "공휴일은 자동으로 빠지지 않습니다. 달력에서 해당 날짜를 누르고 '이 날은 휴무'를 선택하면 식단과 재료비 계산에서 빠집니다."]
+    ],
+    body: () => `<style>@media print { @page { size: A4 landscape; margin: 8mm; } }</style>
+  <section class="hero noprint">
+    <span class="eyebrow">${dateK} 시세 기준</span>
+    <h1>월간 식단표 만들기</h1>
+    <p class="lede">한 달 식단을 달력으로 자동 구성하고 1식 재료비와 한 달 재료비를 계산합니다. 날짜를 누르면 그날 메뉴를 바꿀 수 있습니다.</p>
+    <div class="chips"><a href="../">← 주간 식단표로</a></div>
+  </section>
+  <section class="card noprint">
+    <h2>조건</h2>
+    <div class="grid2">
+      <div class="field"><label for="ym">달</label><div class="inputwrap"><select id="ym" style="flex:1;font:inherit;font-size:18px;font-weight:700;border:0;background:transparent;color:inherit;padding:13px 0"><option value="${mBase.y}-${mBase.m}">${mLabel}</option></select></div></div>
+      <div class="field"><label for="days">제공 요일</label><div class="inputwrap"><select id="days" style="flex:1;font:inherit;font-size:18px;font-weight:700;border:0;background:transparent;color:inherit;padding:13px 0"><option value="5" selected>월~금</option><option value="6">월~토</option><option value="7">매일</option></select></div></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="people">식수 (인원)</label><div class="inputwrap"><input id="people" class="mny" type="text" inputmode="numeric" value="100" autocomplete="off"><span class="unit">명</span></div></div>
+      <div class="field"><label for="target">1식 목표 재료비</label><div class="inputwrap"><input id="target" class="mny" type="text" inputmode="numeric" value="4,500" autocomplete="off"><span class="unit">원</span></div></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="r1">국·주찬 분량</label><div class="inputwrap"><input id="r1" type="text" inputmode="numeric" value="70" autocomplete="off"><span class="unit">%</span></div></div>
+      <div class="field"><label for="r2">부찬 분량</label><div class="inputwrap"><input id="r2" type="text" inputmode="numeric" value="50" autocomplete="off"><span class="unit">%</span></div></div>
+    </div>
+    <div class="field"><label for="kim">김치·기본찬 (1식)</label><div class="inputwrap"><input id="kim" class="mny" type="text" inputmode="numeric" value="300" autocomplete="off"><span class="unit">원</span></div></div>
+    <label class="check"><input type="checkbox" id="sp" checked> 주 1회 일품 요리 넣기 (비빔밥, 카레, 면 등)</label>
+    <label class="check"><input type="checkbox" id="ds"> 후식 넣기 (과일, 요구르트, 떡 등)</label>
+    <button type="button" class="btn" id="make">한 달 식단 새로 짜기</button>
+    <p class="hint" id="said" aria-live="polite">아래는 ${mLabel} 예시입니다. "한 달 식단 새로 짜기"를 누르면 조건에 맞춰 다시 구성합니다.</p>
+  </section>
+  <section class="result" id="box" aria-live="polite">
+    <span class="label">1식 평균 재료비</span>
+    <span class="big" id="avg">${won(Math.round(mAvg))}원</span>
+    <span class="sub" id="sub">배식 ${mPlan.length}일 · 100명 한 달 재료비 약 ${won(Math.round(mAvg * mPlan.length * 100))}원</span>
+  </section>
+  <section class="card calcard">
+    <h2 id="mtitle">${mLabel} 식단표</h2>
+    <div class="tablewrap" id="cal"><table class="cal">
+      <thead><tr>${DAYS.map((x, i) => `<th${i >= 5 ? ' class="we"' : ""}>${x}</th>`).join("")}<th class="wk">주간</th></tr></thead>
+      <tbody>${mGrid.map((row) => { const cs = row.map((dd, col) => dd && col < 5 ? mealCost(mealData, mealOpt, mByDate[dd]) : null).filter((v) => v != null); return `
+        <tr>${row.map((dd, col) => !dd ? '<td class="no"></td>' : col >= 5 ? `<td class="no"><em>${dd}</em></td>` : `<td><div class="cd"><em>${dd}</em>${cellHtml(mByDate[dd], mealOpt)}</div></td>`).join("")}<td class="wk">${cs.length ? `<i>평균 ${won(Math.round(cs.reduce((a, b) => a + b, 0) / cs.length))}원</i>` : ""}</td></tr>`; }).join("")}
+      </tbody>
+    </table></div>
+    <div id="edit" class="mday editbox noprint" hidden></div>
+    <div class="btnrow noprint">
+      <button type="button" class="btn" id="print">달력 인쇄</button>
+      <button type="button" class="btn ghost" id="copy">식단표 복사</button>
+    </div>
+    <p class="hint noprint" id="said2" aria-live="polite">날짜를 누르면 메뉴를 바꾸거나 휴무로 표시할 수 있습니다. 주간 칸의 "발주"를 누르면 그 주 재료 필요량이 발주 목록으로 넘어갑니다. 인쇄는 가로 방향 A4에 맞춰집니다.</p>
+  </section>
+  <section class="card prose noprint">
+    <h2>${mLabel} 예시 식단표에 대해</h2>
+    <p>위 달력은 ${dateK} 조사된 식자재 시세로 계산한 ${mLabel} 평일 ${mPlan.length}일 치 예시입니다. 1식 평균 재료비는 약 <b>${won(Math.round(mAvg))}원</b>이고, 100명에게 제공하면 한 달 재료비는 약 ${won(Math.round(mAvg * mPlan.length * 100 / 10000))}만원입니다. 금액은 시세에 따라 매일 다시 계산됩니다.</p>
+    <ul>
+      <li><b>구성</b>: 한 끼는 밥, 국, 주찬, 부찬 두 가지, 김치입니다. 일품 요리를 고른 날은 일품과 부찬, 김치로 구성합니다.</li>
+      <li><b>겹침 방지</b>: 국과 주찬, 부찬을 차례로 돌려 가까운 날에 같은 메뉴가 나오지 않게 합니다.</li>
+      <li><b>분량</b>: 국·주찬은 단품 1인분의 70%, 부찬은 50%로 계산하며 바꿀 수 있습니다.</li>
+      <li><b>휴무</b>: 공휴일은 자동으로 빠지지 않습니다. 날짜를 눌러 휴무로 표시하세요.</li>
+      <li><b>영양</b>: 열량과 영양소 기준은 반영하지 않습니다. 영양 기준이 필요한 급식은 영양사의 식단을 따르세요.</li>
+    </ul>
+    <p>일주일 단위로 보려면 <a href="../">주간 식단표</a>를, 식단 짜는 요령은 <a href="../../guides/${enc("식단표-짜는-법")}/">식단표 짜는 법</a>을 보세요. 메뉴별 재료와 분량은 <a href="../../menus/">메뉴별 원가</a>에 있습니다.</p>
+  </section>
+  <script>window.MEAL = ${JSON.stringify(mealData)}; window.MONTH = ${JSON.stringify({ y: mBase.y, m: mBase.m, plan: mByDate })};</script>`,
+    rawScript: monthScript
+  };
+
   /* 품목별로 그 재료를 쓰는 메뉴 */
   const byItem = {};
   all.forEach((m) => m.ings.forEach((r) => { if (r.item) (byItem[r.item] = byItem[r.item] || []).push({ n: m.n, href: "menus/" + enc(m.n) + "/" }); }));
-  return { pages: [index, orderPage, mealPage, ...all.map(page)], home, byItem };
+  return { pages: [index, orderPage, mealPage, monthPage, ...all.map(page)], home, byItem };
 };
