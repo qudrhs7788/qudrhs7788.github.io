@@ -730,13 +730,40 @@ ${cats.map((c) => `  <section class="card" id="${c.id}">
         return '<td><button type="button" class="cd' + (sel === dd ? ' on' : '') + '" data-d="' + dd + '"><em>' + dd + '</em><b>' + esc(x.main) + '</b>' + (sp ? '' : '<span>' + esc(x.soup) + '</span>') + '<span>' + esc(x.s1) + '</span><span>' + esc(x.s2) + '</span>' + (o.ds && x.ds ? '<span>' + esc(nm(x.ds)) + '</span>' : '') + '<i>' + won(c) + '</i></button></td>';
       }).join("") + '<td class="wk">' + (wc ? '<i>평균 ' + won(wt / wc) + '</i><button type="button" class="wkb" data-w="' + w + '">발주</button>' : '') + '</td></tr>';
     });
+    /* 편집 칸은 목록을 다시 그리기 전에 제자리로 돌려놓는다 */
+    $("edithome").appendChild($("edit"));
     $("cal").innerHTML = html + '</tbody></table>';
+    /* 휴대폰용: 주찬만 적은 작은 달력과, 날짜별로 세로로 적은 목록 */
+    var mini = DAYS.slice(0, o.days).map(function (x) { return '<span class="hd">' + x + '</span>'; }).join(""), list = "";
+    g.forEach(function (row, w) {
+      var wt = 0, wc = 0, items = "";
+      row.forEach(function (dd, col) {
+        if (col >= o.days) return;
+        if (!dd) { mini += '<span class="mc no"></span>'; return; }
+        var off = st.off.indexOf(dd) >= 0, x = st.plan[dd], on = sel === dd ? ' on' : '';
+        if (off) {
+          mini += '<button type="button" class="mc off' + on + '" data-d="' + dd + '"><em>' + dd + '</em><b>휴무</b></button>';
+          items += '<button type="button" class="dayb off' + on + '" data-d="' + dd + '" id="d' + dd + '"><span class="dt">' + v[1] + '월 ' + dd + '일 (' + DAYS[col] + ')<i>휴무</i></span></button>';
+          return;
+        }
+        var c = mealCost(D, o, x), sp = D.m[x.main][1] === "sp"; wt += c; wc++;
+        mini += '<button type="button" class="mc' + on + '" data-d="' + dd + '"><em>' + dd + '</em><b>' + esc(x.main) + '</b></button>';
+        items += '<button type="button" class="dayb' + on + '" data-d="' + dd + '" id="d' + dd + '"><span class="dt">' + v[1] + '월 ' + dd + '일 (' + DAYS[col] + ')<i>' + won(c) + '</i></span><b>' + esc(x.main) + '</b>' +
+          (sp ? '' : '<span class="l">' + esc(x.soup) + '</span>') + '<span class="l">' + esc(x.s1) + '</span><span class="l">' + esc(x.s2) + '</span>' + (o.ds && x.ds ? '<span class="l">' + esc(nm(x.ds)) + '</span>' : '') + '</button>';
+      });
+      if (items) list += '<h3 class="wkh">' + (w + 1) + '주차' + (wc ? ' <small>1식 평균 ' + won(wt / wc) + '</small><button type="button" class="wkb" data-w="' + w + '">발주</button>' : '') + '</h3>' + items;
+    });
+    $("calm").style.gridTemplateColumns = "repeat(" + o.days + ", 1fr)";
+    $("calm").innerHTML = mini; $("mlist").innerHTML = list;
     var avg = cnt ? tot / cnt : 0, gap = avg - o.target;
     $("avg").textContent = won(avg);
     $("sub").textContent = (o.target > 0 && cnt ? (Math.abs(gap) < o.target * 0.03 ? "목표 " + won(o.target) + "에 맞습니다" : "목표 " + won(o.target) + "보다 " + won(Math.abs(gap)) + (gap > 0 ? " 높습니다" : " 낮습니다")) + " · " : "") + "배식 " + cnt + "일 · " + st.people.toLocaleString("ko-KR") + "명 한 달 재료비 약 " + won(tot * st.people);
     $("box").className = o.target > 0 && gap > o.target * 0.03 ? "result minus" : "result";
     text = "[" + v[0] + "년 " + v[1] + "월 식단표] " + D.date + " 시세 기준\\n" + lines.join("\\n") + "\\n\\n1식 평균 재료비 " + won(avg) + " · 배식 " + cnt + "일 · " + st.people + "명 약 " + won(tot * st.people);
     edit(); save();
+    /* 휴대폰에서는 고른 날짜 바로 아래에 편집 칸을 둔다 */
+    var at = sel && window.matchMedia && window.matchMedia("(max-width: 700px)").matches ? $("d" + sel) : null;
+    if (at) at.parentNode.insertBefore($("edit"), at.nextSibling);
   }
   function opt(list, cur) { return list.map(function (k) { return '<option value="' + esc(k) + '"' + (k === cur ? ' selected' : '') + '>' + esc(nm(k)) + ' · ' + won(D.m[k][0]) + '</option>'; }).join(""); }
   function edit() {
@@ -771,9 +798,15 @@ ${cats.map((c) => `  <section class="card" id="${c.id}">
     if (t.tagName === "INPUT" && t.type !== "checkbox") { settings(); draw(); }
   });
   document.addEventListener("click", function (e) {
-    var t = e.target, b = t.closest ? t.closest(".cd") : null;
+    var t = e.target, b = t.closest ? t.closest(".cd, .dayb, .mc") : null;
     function say(m) { $("said2").textContent = m; }
-    if (b) { sel = Number(b.getAttribute("data-d")); draw(); $("edit").scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
+    if (b && b.getAttribute("data-d")) {
+      var same = sel === Number(b.getAttribute("data-d")) && !b.classList.contains("mc");
+      sel = same ? 0 : Number(b.getAttribute("data-d")); draw();
+      var go = b.classList.contains("mc") ? $("d" + sel) : $("edit");
+      if (sel && go) go.scrollIntoView({ block: b.classList.contains("mc") ? "start" : "nearest", behavior: "smooth" });
+      return;
+    }
     if (t.id === "closee") { sel = 0; draw(); return; }
     if (t.classList && t.classList.contains("wkb")) {
       var v = ym(), g = monthGrid(v[0], v[1]), row = g[Number(t.getAttribute("data-w"))], o = st.o, m = {};
@@ -848,12 +881,14 @@ ${cats.map((c) => `  <section class="card" id="${c.id}">
         <tr>${row.map((dd, col) => !dd ? '<td class="no"></td>' : col >= 5 ? `<td class="no"><em>${dd}</em></td>` : `<td><div class="cd"><em>${dd}</em>${cellHtml(mByDate[dd], mealOpt)}</div></td>`).join("")}<td class="wk">${cs.length ? `<i>평균 ${won(Math.round(cs.reduce((a, b) => a + b, 0) / cs.length))}원</i>` : ""}</td></tr>`; }).join("")}
       </tbody>
     </table></div>
-    <div id="edit" class="mday editbox noprint" hidden></div>
+    <div id="calm" class="calm noprint"></div>
+    <div id="mlist" class="mlist noprint"></div>
+    <div id="edithome"><div id="edit" class="mday editbox noprint" hidden></div></div>
     <div class="btnrow noprint">
       <button type="button" class="btn" id="print">달력 인쇄</button>
       <button type="button" class="btn ghost" id="copy">식단표 복사</button>
     </div>
-    <p class="hint noprint" id="said2" aria-live="polite">날짜를 누르면 메뉴를 바꾸거나 휴무로 표시할 수 있습니다. 주간 칸의 "발주"를 누르면 그 주 재료 필요량이 발주 목록으로 넘어갑니다. 인쇄는 가로 방향 A4에 맞춰집니다.</p>
+    <p class="hint noprint" id="said2" aria-live="polite">날짜를 누르면 메뉴를 바꾸거나 휴무로 표시할 수 있습니다. 주마다 있는 "발주"를 누르면 그 주 재료 필요량이 발주 목록으로 넘어갑니다. 인쇄는 가로 방향 A4에 맞춰집니다.</p>
   </section>
   <section class="card prose noprint">
     <h2>${mLabel} 예시 식단표에 대해</h2>

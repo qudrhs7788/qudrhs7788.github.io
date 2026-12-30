@@ -461,3 +461,29 @@ table.cal td.wk i { display: block; font-style: normal; font-size: 12.500px; fon
 table.cal td, table.cal td:first-child { font-weight: 400; color: var(--ink); background: var(--surface); }
 table.cal td.no, table.cal td.wk { background: var(--field); }
 table.cal tr:nth-child(even) td { background: var(--surface); } table.cal tr:nth-child(even) td.no, table.cal tr:nth-child(even) td.wk { background: var(--field); }
+/* 월간 식단: 휴대폰에서는 작은 달력과 세로 목록으로 */
+.calm, .mlist { display: none; }
+@media (max-width: 700px) {
+  #cal { display: none; }
+  .calm { display: grid; gap: 4px; }
+  .mlist { display: block; }
+  .calm .hd { text-align: center; font-size: 13px; font-weight: 700; color: var(--muted); padding-bottom: 2px; }
+  .mc { min-height: 62px; min-width: 0; padding: 5px 4px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); font: inherit; text-align: left; display: flex; flex-direction: column; gap: 2px; overflow: hidden; cursor: pointer; }
+  span.mc.no { background: transparent; border-color: transparent; cursor: default; }
+  .mc em { font-style: normal; font-weight: 800; font-size: 12px; color: var(--accent); }
+  .mc b { font-size: 12px; font-weight: 700; line-height: 1.25; word-break: break-all; }
+  .mc.off b { color: var(--muted); font-weight: 500; }
+  .mc.on { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+  .wkh { display: flex; align-items: center; gap: 8px; font-size: 17px; margin: 22px 0 2px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .wkh small { margin-right: auto; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .dayb { display: block; width: 100%; box-sizing: border-box; text-align: left; font: inherit; color: var(--ink); background: var(--field); border: 0; border-radius: 14px; padding: 13px 15px; margin-top: 8px; cursor: pointer; scroll-margin-top: 60px; }
+  .dayb .dt { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: 800; color: var(--accent); }
+  .dayb .dt i { font-style: normal; font-size: 14px; }
+  .dayb b { display: block; font-size: 19px; line-height: 1.4; margin: 5px 0 2px; }
+  .dayb b::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: 3px; }
+  .dayb .l { display: block; font-size: 16px; line-height: 1.55; color: var(--muted); padding-left: 16px; }
+  .dayb.on { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); }
+  .dayb.off .dt i { color: var(--muted); }
+  .mlist .editbox { margin-top: 8px; background: var(--surface); }
+}
+@media print { .calm, .mlist { display: none !important; } #cal { display: block !important; } }
